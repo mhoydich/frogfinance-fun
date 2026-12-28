@@ -1,0 +1,62 @@
+[
+  {
+    "width": 1440,
+    "errors": [],
+    "mediaAndCaptionTracks": 4,
+    "verifiedPostViews": 20,
+    "verifiedClipboardActions": 60,
+    "chartModes": 3,
+    "artGroups": [
+      105,
+      19,
+      51,
+      35
+    ],
+    "noExternalRequests": true
+  },
+  {
+    "width": 820,
+    "errors": [],
+    "mediaAndCaptionTracks": 4,
+    "verifiedPostViews": 6,
+    "verifiedClipboardActions": 0,
+    "chartModes": 3,
+    "artGroups": [
+      105,
+      19,
+      51,
+      35
+    ],
+    "noExternalRequests": true
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "mediaAndCaptionTracks": 4,
+    "verifiedPostViews": 6,
+    "verifiedClipboardActions": 0,
+    "chartModes": 3,
+    "artGroups": [
+      105,
+      19,
+      51,
+      35
+    ],
+    "noExternalRequests": true
+  },
+  {
+    "width": 320,
+    "errors": [],
+    "mediaAndCaptionTracks": 4,
+    "verifiedPostViews": 20,
+    "verifiedClipboardActions": 0,
+    "chartModes": 3,
+    "artGroups": [
+      105,
+      19,
+      51,
+      35
+    ],
+    "noExternalRequests": true
+  }
+]

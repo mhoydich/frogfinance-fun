@@ -1,0 +1,53 @@
+[
+  {
+    "width": 1440,
+    "initial": "A fax machine lives here.",
+    "second": "A frog lives here.",
+    "singlePixel": true,
+    "validCodec": true,
+    "noNetwork": true,
+    "originalPngRoundtrip": true,
+    "export": [
+      1024,
+      1024
+    ],
+    "undo": true,
+    "emptyAndNamingGuards": true,
+    "keyboard": true,
+    "promptSelector": true
+  },
+  {
+    "width": 390,
+    "initial": "A fax machine lives here.",
+    "second": "A frog lives here.",
+    "singlePixel": true,
+    "validCodec": true,
+    "noNetwork": true,
+    "originalPngRoundtrip": true,
+    "export": [
+      1024,
+      1024
+    ],
+    "undo": true,
+    "emptyAndNamingGuards": true,
+    "keyboard": true,
+    "promptSelector": true
+  },
+  {
+    "width": 330,
+    "initial": "A fax machine lives here.",
+    "second": "A frog lives here.",
+    "singlePixel": true,
+    "validCodec": true,
+    "noNetwork": true,
+    "originalPngRoundtrip": true,
+    "export": [
+      1024,
+      1024
+    ],
+    "undo": true,
+    "emptyAndNamingGuards": true,
+    "keyboard": true,
+    "promptSelector": true
+  }
+]

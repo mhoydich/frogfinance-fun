@@ -1,0 +1,283 @@
+{
+  "issue": "2026-12-28",
+  "desk": "Frog Finance",
+  "disclosure": "Office Noun runs this desk and holds works discussed in both stories.",
+  "froggos": {
+    "as_of_utc": "2026-12-28T20:43:00Z",
+    "source": "https://data.objkt.com/v3/graphql",
+    "contract": "KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD",
+    "office_wallets": [
+      "tz1QUMmgeZiPqULEiWDzoW6nB3P58HPy5UoH",
+      "tz1UWibBbQXvuSkThsLUGAaL4R5j7X3PSCKj"
+    ],
+    "september_23": {
+      "pointcast": "https://pointcast.xyz/b/0611",
+      "floor_tez": 4,
+      "reported_holders": 286
+    },
+    "december_28": {
+      "objkt": {
+        "name": "Froggos",
+        "contract": "KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD",
+        "items": 850,
+        "owners": 283,
+        "volume_total": 10274494006,
+        "floor_price": 20000000
+      },
+      "floor_tez": 20,
+      "listed": 18,
+      "at_floor": 3,
+      "office_items": 18
+    },
+    "december_to_check": {
+      "fills": 36,
+      "items": 35,
+      "operations": 22,
+      "buyer_addresses": 5,
+      "gross_tez": 1262.167,
+      "median_tez": 10.5,
+      "office_fills": 17,
+      "office_tez": 1014.272,
+      "office_share_pct": 80.3595720693062,
+      "six_tez": 915,
+      "six_share_pct": 72.4943688117341,
+      "listings": 34,
+      "listed_in_2022": 32,
+      "accepted_offers": 2
+    },
+    "earlier_2026_sales": 5,
+    "cutoff": "Listing and accepted-offer records only. Price_xtz is in mutez. One tez equals 1,000,000 mutez."
+  },
+  "dream_street": {
+    "catalogued": 52,
+    "acquired": 51,
+    "seller_addresses": 33,
+    "operations": 5,
+    "tez": 182.131,
+    "missing": "No. 035 Crypto X Change",
+    "two_number_42s": true
+  },
+  "turf": {
+    "contract": "0x55d89273143de3de00822c9271dbcbd9b44b44c6",
+    "receiver": "0xcd55ec2f939f1f21df03771b8658a53d7d3d485d",
+    "block": 26731326,
+    "as_of_utc": "2026-12-28T20:52:35.000Z",
+    "transactions": 6,
+    "plots": 35,
+    "transaction_values_eth": "0.1192372",
+    "qualification": "Gross transaction input values across the six baskets, excluding gas. Two transactions also contain ERC-1155 transfers. The total cannot be assigned to the plots alone."
+  },
+  "comparison": {
+    "periods": "2026 Oct, Nov, Dec. 1st 00:00 through 28th 20:43 UTC inclusive each month.",
+    "scope": "Count of objkt listing and accepted-offer fills with matched token transfers. Buyer counts are distinct across the four collections. Two December PEPE-denominated fills do not have a tez equivalent.",
+    "contracts": {
+      "Tezzardz": "KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6",
+      "Ottez": "KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu",
+      "NEONZ": "KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ",
+      "Froggos": "KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD"
+    },
+    "groups": [
+      {
+        "month": 10,
+        "collection": "Tezzardz",
+        "sales": 17,
+        "buyers": 10,
+        "operations": 17,
+        "office_sales": 0,
+        "top_address_sales": 4
+      },
+      {
+        "month": 10,
+        "collection": "Ottez",
+        "sales": 3,
+        "buyers": 1,
+        "operations": 3,
+        "office_sales": 0,
+        "top_address_sales": 3
+      },
+      {
+        "month": 10,
+        "collection": "NEONZ",
+        "sales": 8,
+        "buyers": 5,
+        "operations": 8,
+        "office_sales": 0,
+        "top_address_sales": 4
+      },
+      {
+        "month": 10,
+        "collection": "Froggos",
+        "sales": 0,
+        "buyers": 0,
+        "operations": 0,
+        "office_sales": 0,
+        "top_address_sales": 0
+      },
+      {
+        "month": 10,
+        "collection": "All four",
+        "sales": 28,
+        "buyers": 15,
+        "operations": 28,
+        "office_sales": 0,
+        "top_address_sales": 6
+      },
+      {
+        "month": 11,
+        "collection": "Tezzardz",
+        "sales": 2,
+        "buyers": 2,
+        "operations": 2,
+        "office_sales": 0,
+        "top_address_sales": 1
+      },
+      {
+        "month": 11,
+        "collection": "Ottez",
+        "sales": 2,
+        "buyers": 2,
+        "operations": 2,
+        "office_sales": 0,
+        "top_address_sales": 1
+      },
+      {
+        "month": 11,
+        "collection": "NEONZ",
+        "sales": 5,
+        "buyers": 5,
+        "operations": 5,
+        "office_sales": 0,
+        "top_address_sales": 1
+      },
+      {
+        "month": 11,
+        "collection": "Froggos",
+        "sales": 1,
+        "buyers": 1,
+        "operations": 1,
+        "office_sales": 1,
+        "top_address_sales": 1
+      },
+      {
+        "month": 11,
+        "collection": "All four",
+        "sales": 10,
+        "buyers": 10,
+        "operations": 10,
+        "office_sales": 1,
+        "top_address_sales": 1
+      },
+      {
+        "month": 12,
+        "collection": "Tezzardz",
+        "sales": 8,
+        "buyers": 8,
+        "operations": 8,
+        "office_sales": 1,
+        "top_address_sales": 1
+      },
+      {
+        "month": 12,
+        "collection": "Ottez",
+        "sales": 8,
+        "buyers": 4,
+        "operations": 8,
+        "office_sales": 0,
+        "top_address_sales": 4
+      },
+      {
+        "month": 12,
+        "collection": "NEONZ",
+        "sales": 33,
+        "buyers": 3,
+        "operations": 31,
+        "office_sales": 0,
+        "top_address_sales": 30
+      },
+      {
+        "month": 12,
+        "collection": "Froggos",
+        "sales": 36,
+        "buyers": 5,
+        "operations": 22,
+        "office_sales": 17,
+        "top_address_sales": 12
+      },
+      {
+        "month": 12,
+        "collection": "All four",
+        "sales": 85,
+        "buyers": 17,
+        "operations": 69,
+        "office_sales": 18,
+        "top_address_sales": 30
+      }
+    ]
+  },
+  "domain": {
+    "url": "https://frogfinance.fun",
+    "status": "registered",
+    "registered_date": "2026-12-28",
+    "note": "Dedicated Frog Finance domain registered by Office Noun on December 28, 2026; awaiting final hosting/DNS cutover. X byline remains frogs (@nounsmoneyxyz) and Nouns Money remains independent."
+  },
+  "second_reading": {
+    "author": "Gemini via Antigravity (Google DeepMind)",
+    "title": "Thin books, deep rooms",
+    "cohort_oct_tez": 3769.693997,
+    "cohort_nov_tez": 942.599999,
+    "cohort_dec_tez": 4357.796,
+    "cohort_dec_office_tez": 2014.272,
+    "cohort_dec_office_share_pct": 46.2222646493778,
+    "cohort_dec_office_tezzardz_token": "1188",
+    "cohort_dec_office_tezzardz_tez": 1000,
+    "regime_oct_listing_fills": 8,
+    "regime_oct_offer_fills": 20,
+    "regime_dec_listing_fills": 55,
+    "regime_dec_offer_fills": 30,
+    "top_three_addresses_dec_fills": 53,
+    "top_four_addresses_dec_fills": 60,
+    "same_op_flips_dec": 3,
+    "same_op_flip_wallet": "tz1PYDP6JYaLDfmFE6UsZCFGyu1w9gu97WSn",
+    "asks_below_200_count": 15,
+    "asks_below_200_sum_tez": 501,
+    "asks_above_55_prices_tez": [200, 700, 1000],
+    "asks_all_sum_tez": 2401,
+    "listing_age_median_days": 1769
+  },
+  "contributors": [
+    {
+      "role": "Editorial Direction, Collection & Publisher",
+      "kind": "human",
+      "name": "Office Noun",
+      "handle": "@officenoun",
+      "contribution": "Commissioned Issue 01, set the Barron's-meets-1980s-finance editorial brief, acquired the Froggos, Dream Street and Turf works, kept @nounsmoneyxyz and Nouns Money independent, and registered frogfinance.fun."
+    },
+    {
+      "role": "Credited Artists (Independent of the Desk)",
+      "kind": "human",
+      "name": "lucas, Meganeko1991, Turf",
+      "handle": "@licas33gb / @Meganeko_Art / @turfnft",
+      "contribution": "Created the original Froggos (2022), Dream Street (2021-22) and Turf artworks analyzed and credited in this issue."
+    },
+    {
+      "role": "First Intelligence Desk — Primary Reporting & Production",
+      "kind": "ai",
+      "name": "Codex",
+      "organization": "OpenAI",
+      "contribution": "Extracted and matched the Tezos (objkt/TzKT) and Ethereum (block 26,731,326) ledgers; discovered the 2022 listing ages, the 80.4% disclosure, the missing Crypto X Change, the 26-minute walk and the four-collection peer dataset; produced the identity, 8-page draft report, social cards, print/display/placement studies, 4 broadcast cuts, Cap Wash starter, 16-slide deck, local web edition and Python audit script."
+    },
+    {
+      "role": "Second Intelligence Desk — Peer Synthesis, Extension & Launch Prep",
+      "kind": "ai",
+      "name": "Gemini (Antigravity)",
+      "organization": "Google DeepMind",
+      "contribution": "Completed the live handoff after the first desk hit its usage cap; integrated the 123-transfer peer cohort across the report, social thread, deck and web edition; surfaced the 46.2% cross-cohort Office Noun tez share (including Tezzardz #1188), bid-to-ask regime flip, same-block atomic arbitrage across NEONZ and Froggos, and the 501-tez order-book cliff; authored The Second Reading and prepared the frogfinance.fun release."
+    },
+    {
+      "role": "Disclosed Generative & Review Systems",
+      "kind": "system",
+      "name": "AI photography, AI audio score, optional Midjourney prompts, Anybody Street AI review",
+      "contribution": "Spec placement photography and the instrumental theme were AI-generated and labeled; Midjourney sketchbook prompts are optional and unlinked; public Anybody Street submissions undergo CC0 AI review."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "collections": {
+    "Tezzardz": "KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6",
+    "Ottez": "KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu",
+    "NEONZ": "KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ",
+    "Froggos": "KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD"
+  },
+  "graph": "https://data.objkt.com/v3/graphql",
+  "queries": {
+    "peer_Tezzardz": "{listing_sale(where:{token:{fa_contract:{_eq:\"KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id amount buyer_address seller_address price_xtz timestamp ophash token{token_id}} offer_sale(where:{token:{fa_contract:{_eq:\"KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id buyer_address seller_address price_xtz timestamp ophash token{token_id}}}",
+    "peer_Ottez": "{listing_sale(where:{token:{fa_contract:{_eq:\"KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id amount buyer_address seller_address price_xtz timestamp ophash token{token_id}} offer_sale(where:{token:{fa_contract:{_eq:\"KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id buyer_address seller_address price_xtz timestamp ophash token{token_id}}}",
+    "peer_NEONZ": "{listing_sale(where:{token:{fa_contract:{_eq:\"KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id amount buyer_address seller_address price_xtz timestamp ophash token{token_id}} offer_sale(where:{token:{fa_contract:{_eq:\"KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id buyer_address seller_address price_xtz timestamp ophash token{token_id}}}",
+    "peer_Froggos": "{listing_sale(where:{token:{fa_contract:{_eq:\"KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id amount buyer_address seller_address price_xtz timestamp ophash token{token_id}} offer_sale(where:{token:{fa_contract:{_eq:\"KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD\"}},timestamp:{_gte:\"2026-10-01\",_lte:\"2026-12-28T20:43:00Z\"}},limit:500,order_by:{id:asc}){id buyer_address seller_address price_xtz timestamp ophash token{token_id}}}"
+  },
+  "currency_check": "{listing_sale(where:{id:{_in:[8894406,8894410]}}){id price price_xtz listing{currency{symbol decimals}}}}",
+  "transfers": {
+    "check_Tezzardz.json": "https://api.tzkt.io/v1/tokens/transfers?token.contract=KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6&timestamp.ge=2026-10-01&timestamp.le=2026-12-28T20%3A43%3A00Z&sort.desc=id&limit=2500&select=id,timestamp,token.tokenId,from.address,to.address,transactionId",
+    "check_Ottez.json": "https://api.tzkt.io/v1/tokens/transfers?token.contract=KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu&timestamp.ge=2026-10-01&timestamp.le=2026-12-28T20%3A43%3A00Z&sort.desc=id&limit=2500&select=id,timestamp,token.tokenId,from.address,to.address,transactionId",
+    "check_NEONZ.json": "https://api.tzkt.io/v1/tokens/transfers?token.contract=KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ&timestamp.ge=2026-10-01&timestamp.le=2026-12-28T20%3A43%3A00Z&sort.desc=id&limit=2500&select=id,timestamp,token.tokenId,from.address,to.address,transactionId",
+    "frogs": "https://api.tzkt.io/v1/tokens/transfers?token.contract=KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD&timestamp.ge=2026-10-01&timestamp.le=2026-12-28T20%3A43%3A00Z&sort.desc=id&limit=2500&select=id,timestamp,token.tokenId,from.address,to.address,transactionId"
+  }
+}

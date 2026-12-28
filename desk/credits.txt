@@ -1,0 +1,24 @@
+FROG FINANCE
+The Market Letter, issue 01, 28 December 2026
+Published as a private prototype for Office Noun.
+
+Froggos by lucas · https://officenoun.xyz/by/lucas/
+Dream Street by Meganeko1991 · https://officenoun.xyz/dream-street/
+Turf by Turf · https://officenoun.xyz/turf/
+The original artwork files are identified individually in artworks.json.
+Collection ownership does not convey reproduction rights or imply an artist endorsement.
+This edition gives no license to reuse third-party artwork.
+
+The masthead, issue research, Cap Wash drawings, letter PDF, original broadcasts and transcripts
+come from the Office Noun production package for issue 01. The films use an AI-generated instrumental score.
+Cap Wash drawings are marked CC0.
+Office Noun owns works in the issue. The record cutoffs and links are included in issue.json.
+The reading desk, games, comparisons and invitations are made for this edition.
+
+Nouns Money's Extra Place is a copyable invitation with no monetary or redemption value.
+Its short codes carry artwork and stamps. They cannot identify a sender or prove a commitment.
+The code for a lunch stop can recur independently in the print shop.
+
+DM Sans and IBM Plex Mono are bundled under the SIL Open Font License.
+See fonts/fontsource-variable-dm-sans-6.0.1-LICENSE.txt and fonts/fontsource-ibm-plex-mono-6.0.1-LICENSE.txt.
+QR Code Generator for JavaScript by Kazuhiko Arase is provided under the MIT license in qr-license.txt.

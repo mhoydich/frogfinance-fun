@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-same-hat-30.mp4",
+    "duration": 30.0,
+    "size": "1920x1080",
+    "frames": 900,
+    "audio": "AAC 48 kHz stereo",
+    "codec": "H.264 30p BT.709 4:2:0",
+    "lufs": -17.9,
+    "true_peak_dbtp": -4.0,
+    "description_cues": 11
+  },
+  {
+    "file": "02-next-door-15.mp4",
+    "duration": 15.0,
+    "size": "1920x1080",
+    "frames": 450,
+    "audio": "AAC 48 kHz stereo",
+    "codec": "H.264 30p BT.709 4:2:0",
+    "lufs": -18.9,
+    "true_peak_dbtp": -4.3,
+    "description_cues": 6
+  },
+  {
+    "file": "03-frog-in-a-frog-06.mp4",
+    "duration": 6.0,
+    "size": "1920x1080",
+    "frames": 180,
+    "audio": "AAC 48 kHz stereo",
+    "codec": "H.264 30p BT.709 4:2:0",
+    "lufs": -19.9,
+    "true_peak_dbtp": -6.3,
+    "description_cues": 3
+  },
+  {
+    "file": "04-same-hat-vertical-15.mp4",
+    "duration": 15.0,
+    "size": "1080x1920",
+    "frames": 450,
+    "audio": "AAC 48 kHz stereo",
+    "codec": "H.264 30p BT.709 4:2:0",
+    "lufs": -18.9,
+    "true_peak_dbtp": -4.3,
+    "description_cues": 6
+  }
+]

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Next door · Frog Finance</title>
+<style>
+:root{--ink:#0a1633;--blue:#133fbd;--heat:#ff542d;--ice:#edf4f7;--sky:#88f0f2;--page:#f8f7f1;font:17px/1.43 Arial,sans-serif;color:var(--ink);background:var(--page)}*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(1180px,92vw);margin:auto}header,footer,.run{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid}header a,.logo{color:inherit;text-decoration:none;font:700 32px/.99 'Times New Roman',serif;letter-spacing:-1.7px;display:flex;gap:8px;align-items:center}header svg{width:34px;height:30px}small,.meta,header span,footer{font:bold 13px/1.35 Menlo,monospace;text-transform:uppercase;letter-spacing:.04em}h1,h2{font:700 clamp(3.4rem,7.8vw,6.6rem)/.91 'Times New Roman',serif;letter-spacing:-.059em;margin:.36em 0 .3em}h1 i,h2 i{color:var(--blue);font-weight:normal}h2{font-size:clamp(2.5rem,4vw,4.5rem)}a{color:var(--blue);text-underline-offset:.17em}p{margin:12px 0}button,.btn,input,select{font:inherit;color:inherit;border:1px solid var(--ink);display:inline-flex;padding:11px 15px;align-items:center;min-height:46px;background:transparent;border-radius:0;cursor:pointer;text-decoration:none}button,.btn{font-weight:600;font-size:16px}button:hover,.btn:hover,button:focus-visible,.btn:focus-visible{background:var(--ink);color:white}button:disabled,.btn[aria-disabled=true]{opacity:.5;pointer-events:none}button:focus-visible,a:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--heat);outline-offset:3px}.blue{background:var(--blue);color:white;border-color:var(--blue)}section{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6%;margin-bottom:46px}.board{background:var(--ice);border:1px solid var(--ink)}canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;cursor:crosshair;touch-action:none}figcaption{background:var(--ink);color:white;padding:15px 18px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:18px}figcaption small{color:var(--sky)}.pick{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:8px 0;margin:12px 0}.pick button{aspect-ratio:1;min-height:0;padding:0;display:block;border:1px solid #0a163345}.pick button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:2px}.pick button:first-child{background:linear-gradient(45deg,white 46%,var(--heat) 47% 53%,white 54%)}input{width:100%;cursor:text}label{display:block;margin:12px 0 5px}label>span{display:block;font-size:13px;margin-bottom:5px;font-weight:700}.compact{font-size:15px;line-height:1.4}.slot{display:grid;grid-template-columns:1fr 1fr;gap:12px}.run{gap:9px;margin:14px 0}.big{font:italic 27px/1.14 Georgia,serif;margin-top:0}.help{color:#3e4d67;font-size:14px}#msg{min-height:22px;margin:8px 0 0;color:var(--blue);overflow-wrap:anywhere}.mj{border-top:4px solid var(--heat);padding-top:18px}.prompt{background:var(--ink);color:var(--ice);padding:24px}.prompt p{font:17px/1.55 Menlo,monospace;overflow-wrap:anywhere;margin-bottom:17px}.prompt button,.prompt a{color:var(--sky);border-color:var(--sky)}.prompt button:hover{background:var(--blue)}select{width:100%;background:white}.upload{display:block;width:100%;font-size:15px}footer{border-top:1px solid var(--ink);border-bottom:none;gap:12px;margin-top:34px}#ready{max-width:580px}.aside{border-left:3px solid var(--blue);padding:0 0 0 12px}#fallback{width:100%;height:84px;font:14px Menlo,monospace}.legend{color:var(--blue)}@media(max-width:790px){section{grid-template-columns:1fr;gap:24px;margin-bottom:26px}h1{margin-top:.44em}header span{max-width:95px;text-align:right;font-size:11px}.pick{gap:6px}.pick button{height:32px;aspect-ratio:auto}button,.btn{font-size:15px;padding:9px 10px}.prompt p{font-size:15px}.slot{grid-template-columns:1fr}.big{font-size:23px}.mj{margin-top:36px}.slot label{margin:4px 0}figcaption{padding:9px 14px}figcaption small{font-size:11px}}
+</style></head><body>
+<header><a href="../index.html"><svg viewBox="0 0 58 48" aria-hidden=true><path fill="#ff542d" d="M9 0h9v8H9zM40 0h9v8h-9z"/><path fill="#0a1633" d="M0 11h27v8H9v3h12v8H9v18H0zM31 11h27v8H40v3h12v8H40v18h-9z"/></svg>Frog Finance</a><span>The art of social &nbsp; 2026</span></header>
+<main><h1>What goes <i>next door?</i></h1>
+<section><div>
+<div class=board><canvas id=board width=768 height=768 tabindex=0 aria-label="Pixel shop, 32 by 32. Arrow keys move. Space paints. Backspace erases."></canvas><figcaption><strong id=tenant aria-live=polite></strong><small id=counter></small></figcaption></div>
+<div class=run><button id=switch>Change one brick</button><button id=restore>Cap Wash</button><button id=clear>Blank lot</button><button id=undo>Undo</button></div>
+<p class=help>Draw with a finger or mouse. With the board focused, use the arrow keys and Space. Backspace erases. Undo works on a whole stroke.</p>
+</div>
+<div id=ready><p class=big>A laundromat for fishing hats needs a neighbor.</p>
+<p>Try <strong>Change one brick</strong>. The white tile between the washers turns red. A fax machine moves out. A frog moves in. Anybody Street picks its tenants from the drawing.</p>
+<p class="meta legend">01 &nbsp; Pick a color or erase</p>
+<div id=colors class=pick role=group aria-label="Paint colors"></div>
+<div class=slot><label><span>Shop name</span><input id=name maxlength=22 value="Cap Wash"></label><label><span>Credit, if you like</span><input id=by maxlength=22 placeholder="Your name"></label></div>
+<div class=run><button class=blue id=save>Save PNG</button><button id=copy>Copy preview link</button><a class=btn id=preview target=_blank rel=noreferrer>Preview on the street ↗</a></div>
+<p class="compact" id=msg role=status></p><textarea id=fallback hidden readonly aria-label="Copy this text"></textarea>
+<p class="meta legend">02 &nbsp; Join the street</p>
+<p class=compact>Your work stays here until you choose to share it. A preview link carries a copy of the drawing and credit. Anyone with it can see them. Opening a link does not publish a building.</p>
+<p class="aside compact">For the public street, draw an original in the <a href="https://officenoun.xyz/lot/" target=_blank rel=noreferrer>Office Noun editor</a>. Choose <b>Put it on the street</b> there. The front desk reviews submissions with AI. Accepted drawings are public and CC0. Leave out logos and real people.</p>
+</div></section>
+<section class=mj id=prompt-room><div><small>Optional &nbsp; / &nbsp; Midjourney</small><h2>Start with <i>an idea.</i></h2>
+<p>Choose a shop, copy the prompt, then paste it into Midjourney’s Imagine bar if you have access. Its <a href="https://docs.midjourney.com/hc/en-us/articles/28014645615373-Keeping-Your-Creations-Private">default visibility is public</a>. Keep private material out. The <a href="https://docs.midjourney.com/hc/en-us/articles/31894244298125-Aspect-Ratio">square format</a> fits the board.</p>
+<label><span>Neighbor</span><select id=shop><option>a tiny bait shop with a worm-shaped awning and a bucket</option><option>a late-night library for weather reports with a cloud on the roof</option><option>a little skateboard wheel repair shop inside a quarter pipe</option><option>a one-window bakery that makes bread for ducks</option><option>a coin laundry for fishing hats with two front-loading washers</option></select></label>
+<p class=compact>For a private study, load an image you can use. The browser fits it to 32×32 and the street’s palette. Try a flat background. Draw a fresh original for public use. No Midjourney account is needed to draw above.</p>
+<label><span>Optional image from your device</span><input class=upload type=file id=file accept="image/png,image/jpeg,image/webp"></label><label class="compact run"><input type=checkbox id=wipe checked style="width:20px;min-height:20px;margin:0">Remove flat outer background</label></div>
+<div class=prompt><small>Copy to Imagine</small><p id=prompt></p><div class=run><button id=promptcopy>Copy prompt</button><a href="https://www.midjourney.com/imagine" target=_blank rel=noreferrer>Open Midjourney ↗</a></div><small role=status id=note></small></div>
+</section>
+</main>
+<footer><span>Cap Wash &nbsp; / &nbsp; CC0 starter</span><a href="https://officenoun.xyz/lot/draw.js">Street drawing rules</a><a href="https://officenoun.xyz/links/">@officenoun</a></footer>
+<script>
+'use strict';
+const B=(()=>{ // What a building is: 32 squares by 32, the same as a Noun, in eleven paints. How one gets packed into a link, and who moves in.
+// There's no page in here, so the tests and the front desk can use it too. cc0, like everything else on the street.
+const SIZE = 32, HERE = "https://officenoun.xyz/lot/", ROOM = "#lot";
+
+// A link only knows a paint by its place in this list, so don't move any of them.
+const PAINTS = [["nothing", ""], ["after dark", "#13204d"], ["copier white", "#fffdf2"], ["filing cabinet", "#a9adb8"], ["cardboard", "#b5793f"], ["stapler red", "#d8281e"],
+  ["late afternoon", "#f58a2b"], ["sticky note", "#ffc110"], ["office plant", "#4fae5a"], ["inbox blue", "#3f86e0"], ["grape soda", "#8a4fc0"], ["eraser pink", "#ff9fb0"]];
+const NOTHING = 0, INK = 1, WHITE = 2, GRAY = 3, BROWN = 4, RED = 5, YELLOW = 7, RAINBOW = [5, 6, 4, 7, 8, 9, 10, 11, 2, 3, 1]; // red to black, for lining them up
+
+// ---- drawing ----
+const blank = () => new Uint8Array(SIZE * SIZE);
+const on = (n) => Math.max(0, Math.min(SIZE - 1, n));
+function block(art, x0, y0, x1, y1, paint) {
+  for (let y = Math.max(0, Math.min(y0, y1)); y <= Math.min(SIZE - 1, Math.max(y0, y1)); y++) for (let x = Math.max(0, Math.min(x0, x1)); x <= Math.min(SIZE - 1, Math.max(x0, x1)); x++) art[y * SIZE + x] = paint;
+  return art;
+}
+function line(art, x0, y0, x1, y1, paint) {
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+  for (let i = 0; i <= n; i++) art[on(Math.round(y0 + (y1 - y0) * i / n)) * SIZE + on(Math.round(x0 + (x1 - x0) * i / n))] = paint;
+  return art;
+}
+// A door goes where your finger is, and stands on the ground if it's anywhere near it.
+function door(art, x, y, paint) {
+  const left = Math.max(0, Math.min(SIZE - 6, x - 3)), top = y > SIZE - 13 ? SIZE - 9 : Math.max(0, y - 4), wood = paint === NOTHING || paint === INK ? RED : paint;
+  block(art, left, top, left + 5, top + 8, INK); block(art, left + 1, top + 1, left + 4, top + 8, wood);
+  return block(art, left + 4, top + 5, left + 4, top + 5, wood === YELLOW ? INK : YELLOW);
+}
+function pane(art, x, y, paint) {
+  const left = Math.max(0, Math.min(SIZE - 4, x - 2)), top = Math.max(0, Math.min(SIZE - 4, y - 2));
+  block(art, left, top, left + 3, top + 3, INK);
+  return block(art, left + 1, top + 1, left + 2, top + 2, paint === NOTHING || paint === INK ? YELLOW : paint);
+}
+
+const painted = (art) => art.reduce((n, c) => n + (c !== NOTHING), 0);
+function tall(art) { const top = art.findIndex((c) => c !== NOTHING); return top < 0 ? 0 : SIZE - Math.floor(top / SIZE); }
+// which paint there's most of, as its place from red to black
+function shade(art) { const n = Array(PAINTS.length).fill(0); for (const c of art) n[c]++; n[NOTHING] = -1; return RAINBOW.indexOf(n.indexOf(Math.max(...n))); }
+
+// ---- a wall to begin with, for anybody who doesn't like an empty page ----
+function start(roll = Math.random) {
+  const pick = (list) => list[Math.floor(roll() * list.length)], art = blank(), wall = pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), roof = pick([1, 2, 5, 6, 7, 8, 9, 10, 11].filter((c) => c !== wall)), G = SIZE - 1;
+  const row = (y, half, c) => block(art, 16 - half, y, 15 + half, y, c), slope = (from, to, a, b, c) => { for (let y = from; y <= to; y++) row(y, Math.max(1, Math.min(16, Math.round(a + (b - a) * (y - from) / (to - from)))), c); };
+  ({
+    box() { const h = 14 + Math.floor(roll() * 8), w = 11 + Math.floor(roll() * 4); slope(G - h, G, w, w, wall); slope(G - h - 2, G - h - 1, w + 1, w + 1, roof); },
+    tower() { const w = 5 + Math.floor(roll() * 3), top = 3 + Math.floor(roll() * 5); slope(top, G, w, w, wall); slope(top - 2, top - 1, w + 1, w + 1, roof); },
+    house() { const w = 10 + Math.floor(roll() * 3); slope(17, G, w, w, wall); slope(6, 17, 1, w + 2, roof); },
+    dome() { for (let y = 16; y <= G; y++) row(y, Math.max(1, Math.round(15 * Math.sqrt(1 - ((G - y) / 16) ** 2))), wall); block(art, 15, 11, 16, 15, roof); },
+    steps() { [[15, 25], [11, 18], [7, 11], [3, 5]].forEach(([w, y], i) => slope(y, y + 6, w, w, i % 2 ? roof : wall)); },
+    tent() { slope(6, G, 1, 15, wall); slope(14, G, 0, 5, roof); },
+    pot() { slope(12, G, 12, 8, wall); slope(9, 12, 13, 13, roof); },
+    castle() { slope(18, G, 14, 14, wall); for (const x of [1, 23]) { block(art, x, 10, x + 7, G, wall); for (const d of [0, 3, 6]) block(art, x + d, 8, x + d + 1, 9, wall); } for (let x = 10; x < 22; x += 4) block(art, x, 16, x + 1, 17, wall); for (const x of [4, 26]) block(art, x, 2, x, 7, INK), block(art, x + 1, 2, x + 3, 4, roof); },
+  })[pick(["box", "tower", "house", "dome", "steps", "tent", "pot", "castle"])]();
+  return art;
+}
+
+// ---- signs ----
+const LETTERS = { Y: "101101111010010", O: "111101101101111", U: "101101101101111", R: "110101110101101", S: "111100111001111", F: "111100111100100", E: "111100111100111" };
+function sign(word) {
+  const art = blank(), wide = word.length * 4 + 5, left = Math.round((SIZE - wide) / 2);
+  for (const x of [left + 3, left + wide - 5]) block(art, x, 20, x + 1, SIZE - 1, BROWN);
+  block(art, left, 11, left + wide - 1, 21, RED); block(art, left + 1, 12, left + wide - 2, 20, WHITE);
+  [...word].forEach((l, i) => [...LETTERS[l]].forEach((dot, n) => { if (dot === "1") art[(14 + Math.floor(n / 3)) * SIZE + left + 3 + i * 4 + n % 3] = INK; }));
+  return art;
+}
+// what everybody else sees while somebody's building is waiting to be looked at
+function scaffold() {
+  const art = blank();
+  block(art, 5, 7, 26, 31, GRAY);
+  for (let y = 7; y < 32; y++) for (let x = 5; x < 27; x++) if ((x + y) % 4 === 0) art[y * SIZE + x] = WHITE;
+  for (const y of [5, 13, 21, 29]) block(art, 1, y, 30, y + 1, YELLOW);
+  for (const x of [2, 11, 20, 28]) block(art, x, 3, x + 1, 31, BROWN);
+  block(art, 11, 24, 20, 31, INK); block(art, 12, 25, 19, 31, WHITE);
+  [[14, 26, 17, 26], [13, 27, 14, 27], [17, 27, 18, 27], [16, 28, 17, 28], [15, 29, 16, 29], [15, 31, 16, 31]].forEach((b) => block(art, ...b, RED));
+  return art;
+}
+
+// ---- packing. 60 of the 64 letters are a paint and how many squares of it, and the other four say "the same as the row above" ----
+const CODE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", RUNS = [16, 8, 4, 2, 1], SAME = [8, 4, 2, 1];
+function pack(art) {
+  let out = "", same = 0;
+  const again = () => SAME.forEach((n, i) => { while (same >= n) { out += CODE[60 + i]; same -= n; } });
+  for (let y = 0; y < SIZE; y++) {
+    const row = art.subarray(y * SIZE, (y + 1) * SIZE);
+    if (y && row.every((c, x) => c === art[(y - 1) * SIZE + x])) { same++; continue; }
+    again();
+    for (let x = 0; x < SIZE;) {
+      let n = 1;
+      while (x + n < SIZE && row[x + n] === row[x]) n++;
+      RUNS.forEach((run, i) => { while (n >= run) { out += CODE[row[x] * RUNS.length + i]; x += run; n -= run; if (x >= SIZE || !n) break; } });
+    }
+  }
+  again();
+  return out;
+}
+function unpack(text) {
+  if (typeof text !== "string" || !/^[\w-]{2,1100}$/.test(text)) return null;
+  const art = blank();
+  let at = 0;
+  for (const letter of text) {
+    const n = CODE.indexOf(letter);
+    if (n >= 60) {
+      const end = at + SAME[n - 60] * SIZE;
+      if (!at || at % SIZE || end > art.length) return null;
+      for (; at < end; at++) art[at] = art[at - SIZE];
+    } else {
+      const run = RUNS[n % RUNS.length];
+      if (at + run > art.length || at % SIZE + run > SIZE) return null;
+      art.fill(Math.floor(n / RUNS.length), at, at + run);
+      at += run;
+    }
+  }
+  return at === art.length ? art : null;
+}
+
+// ---- who lives there. The drawing decides, so the same building always gets the same Noun. They're in the order they stand in track/nouns.png ----
+const NOUNS = ["a fox", "a mug", "a speech bubble", "a crocodile in a hat", "an island", "a fax machine", "a mailbox", "an index card", "a fire hydrant", "a calendar", "a doughnut", "a lightning bolt", "an owl", "a panda", "a snowman", "a duck", "a robot", "a capybara", "a fir tree", "a zebra", "a frog", "a cloud", "a camcorder", "a hot dog", "a flamingo", "a bear", "a sunset", "a cat", "a goat", "a UFO", "an orca", "a birthday cake", "a horse", "the moon", "a tuba", "a rabbit", "a slice of pizza", "a whale", "a gnome", "a cow", "a pineapple", "a sailboat", "a beanie", "a mushroom", "a boombox", "a tiger", "a house", "a thumbs up"];
+function who(art) { let h = 2166136261; for (const c of art) h = Math.imul(h ^ (c + 1), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) % NOUNS.length; }
+
+// ---- what it says over the door. The same rules as a horse's brass plate ----
+const LONG = 22;
+const NAMES = ["Mostly ladders", "The other post office", "Soup of some kind", "Hats for indoors", "Quiet karaoke", "The long lunch", "Museum of lids", "Half a cinema", "Chairs, probably", "Boats (no water)", "A bank for leaves", "Socks and soup", "Open late, sorry", "The wrong hotel", "Lamps by the hour", "Second-hand stairs", "One big room", "Grandma’s gym", "The slow bakery", "Keys for no doors", "Library of menus", "Cat parking", "A small airport", "Repairs and cake", "House of Tuesday", "A very tall shed", "Warm laundry", "Nap club", "Extra windows", "Left shoes only", "Ask upstairs", "Back in ten", "Cheese upstairs", "The last bookshop", "Pigeon hotel", "Rain storage", "Good doors", "The echo school", "Pizza, eventually", "Owl insurance", "Room for one more", "The spare house", "Slow elevators", "Mild sauce", "Lost property", "The night garden", "Big umbrella", "Snacks and maps", "Somebody’s aunt’s", "The fog shop", "Two-minute museum", "Ferns and loans", "A shy theater", "Ducks welcome", "The bell factory", "Plan B", "Not a bank", "Tall enough", "Bring a friend", "Under the stairs"];
+const RUDE = /n[i1!]gg|f[a@]gg?[o0]t|k[i1]ke|\bch[i1]nks?\b|\bsp[i1]cs?\b|tr[a@]nn[iy]|h[i1]tler|\bnazi|\br[a@]p(?:e[ds]?|ist|ing)\b|\bcunt|\bped[o0]s?\b|pedoph|\bf+u+c+k|\bsh[i1]t|\bd[i1]ck\b|\bc[o0]ck\b|\bpuss(?:y|ies)|\bwhore|\bslut/i, SELLING = /[$#]|https?:|www\.|\.(?:com|xyz|io|fun|net|org)\b/i;
+const tidy = (text, most) => [...String(text ?? "").normalize("NFC").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim()].slice(0, most).join("").trim();
+const wrong = (name, by) => !name ? "It needs a name first. “Give me one” will do it." : RUDE.test(name) || RUDE.test(by) ? "Let’s not put that over the door. Try another one?" : SELLING.test(name) || /@/.test(name) || SELLING.test(by) ? "Just a name over the door, please. No links, no coins and no @." : "";
+
+// ---- a whole building in one link ----
+const toLink = ({ art, name = "", by = "" }) => HERE + "#" + new URLSearchParams({ a: pack(art), ...(name && { n: name }), ...(by && { b: by }) });
+function fromLink(text) {
+  const q = new URLSearchParams(String(text).replace(/^[^#]*#/, "")), art = unpack(q.get("a"));
+  if (!art) return null;
+  const name = tidy(q.get("n"), LONG), by = tidy(q.get("b"), LONG).replace(/^@+/, "");
+  return { art, ...(wrong(name || "x", by) ? { name: "", by: "" } : { name, by }) };
+}
+// how it's said out loud
+const cap = (text) => text.replace(/^\p{L}/u, (l) => l.toUpperCase());
+const lives = (art) => `${cap(NOUNS[who(art)])} lives here.`;
+const note = ({ art, name, by }) => `a building called “${name}”.${by ? ` built by ${by}.` : ""}\n${toLink({ art, name, by })}`;
+ 
+return {SIZE,PAINTS,blank,painted,line,block,tidy,pack,unpack,who,lives,wrong,toLink,fromLink};})();
+const examples=[
+  {
+    "label": "Cap Wash",
+    "by": "Frog Finance",
+    "code": "AABCDcABCHIBCDBDIJMIJBCBDJwMNJBCBIJwMNIJBDBJvNwNxOJBDCDEIvOxNwNIBECDEJvxLOJBECDEJvxGHCDECDEHIJacICDDFHJbIJDDJKMOHOJDDJtuwJDDFGHDEFGHIEEJbMbMbMbJE_EJcdJSTJcdJSTJcdJSTJcdIEDEJKLJDEDEJKOHIOJDEDEJOHIJOHIJOJlJOJDEDEJOJNOndJOJNOndJOHIOJDEDEJOJTIJTJOJTIJTJOHIOJDEDEJOIOwIOIOwIOJvJOJDEDEJOIxNIOIxNIOJOwxJOJDEDEJOIwxIOIwxIOJNwJOJDEDEJOJTIJTJOJTIJTJOJbJOJDEDEJxHIJxHIJxJcdnJxJDEDEJPTJcdnJTJDEDEJtxJbJxJDEEFHJRHJE",
+    "tenant": "a fax machine",
+    "preview": "https://officenoun.xyz/lot/#a=AABCDcABCHIBCDBDIJMIJBCBDJwMNJBCBIJwMNIJBDBJvNwNxOJBDCDEIvOxNwNIBECDEJvxLOJBECDEJvxGHCDECDEHIJacICDDFHJbIJDDJKMOHOJDDJtuwJDDFGHDEFGHIEEJbMbMbMbJE_EJcdJSTJcdJSTJcdJSTJcdIEDEJKLJDEDEJKOHIOJDEDEJOHIJOHIJOJlJOJDEDEJOJNOndJOJNOndJOHIOJDEDEJOJTIJTJOJTIJTJOHIOJDEDEJOIOwIOIOwIOJvJOJDEDEJOIxNIOIxNIOJOwxJOJDEDEJOIwxIOIwxIOJNwJOJDEDEJOJTIJTJOJTIJTJOJbJOJDEDEJxHIJxHIJxJcdnJxJDEDEJPTJcdnJTJDEDEJtxJbJxJDEEFHJRHJE&n=Cap+Wash&b=Frog+Finance",
+    "source": "https://officenoun.xyz/lot/",
+    "license": "CC0",
+    "edit": {
+      "x": 12,
+      "y": 21,
+      "z": 5
+    }
+  },
+  {
+    "label": "Cap Wash",
+    "by": "Frog Finance",
+    "code": "AABCDcABCHIBCDBDIJMIJBCBDJwMNJBCBIJwMNIJBDBJvNwNxOJBDCDEIvOxNwNIBECDEJvxLOJBECDEJvxGHCDECDEHIJacICDDFHJbIJDDJKMOHOJDDJtuwJDDFGHDEFGHIEEJbMbMbMbJE_EJcdJSTJcdJSTJcdJSTJcdIEDEJKLJDEDEJKOHIOJDEDEJOHIJdHIJOJlJOJDEDEJOJNOndJOJNOndJOHIOJDEDEJOJTIJTJOJTIJTJOHIOJDEDEJOIOwIOIOwIOJvJOJDEDEJOIxNIOIxNIOJOwxJOJDEDEJOIwxIOIwxIOJNwJOJDEDEJOJTIJTJOJTIJTJOJbJOJDEDEJxHIJxHIJxJcdnJxJDEDEJPTJcdnJTJDEDEJtxJbJxJDEEFHJRHJE",
+    "tenant": "a frog",
+    "preview": "https://officenoun.xyz/lot/#a=AABCDcABCHIBCDBDIJMIJBCBDJwMNJBCBIJwMNIJBDBJvNwNxOJBDCDEIvOxNwNIBECDEJvxLOJBECDEJvxGHCDECDEHIJacICDDFHJbIJDDJKMOHOJDDJtuwJDDFGHDEFGHIEEJbMbMbMbJE_EJcdJSTJcdJSTJcdJSTJcdIEDEJKLJDEDEJKOHIOJDEDEJOHIJdHIJOJlJOJDEDEJOJNOndJOJNOndJOHIOJDEDEJOJTIJTJOJTIJTJOHIOJDEDEJOIOwIOIOwIOJvJOJDEDEJOIxNIOIxNIOJOwxJOJDEDEJOIwxIOIwxIOJNwJOJDEDEJOJTIJTJOJTIJTJOJbJOJDEDEJxHIJxHIJxJcdnJxJDEDEJPTJcdnJTJDEDEJtxJbJxJDEEFHJRHJE&n=Cap+Wash&b=Frog+Finance",
+    "source": "https://officenoun.xyz/lot/",
+    "license": "CC0",
+    "edit": {
+      "x": 12,
+      "y": 21,
+      "z": 5
+    }
+  }
+]
+;
+const $=id=>document.getElementById(id),board=$('board'),g=board.getContext('2d');
+let art=B.unpack(examples[0].code),historyStack=[],pen=5,drag=null,pos=[12,21],usingKeys=false;
+const paints=B.PAINTS,preview=$('preview'),msg=$('msg');
+function changed(){return B.pack(art)===examples[1].code}
+function draw(){
+ g.clearRect(0,0,768,768);g.fillStyle='#e4eff4';g.fillRect(0,0,768,768);
+ for(let i=0;i<1024;i++){if(art[i]){g.fillStyle=paints[art[i]][1];g.fillRect(i%32*24,Math.floor(i/32)*24,24,24)}}
+ g.beginPath();for(let j=1;j<32;j++){g.moveTo(j*24+.5,0);g.lineTo(j*24+.5,768);g.moveTo(0,j*24+.5);g.lineTo(768,j*24+.5)}
+ g.strokeStyle='#0a16331e';g.lineWidth=1;g.stroke();
+ if(usingKeys){g.strokeStyle='#ff542d';g.lineWidth=4;g.strokeRect(pos[0]*24+2,pos[1]*24+2,20,20)}
+ let n=B.painted(art);$('tenant').textContent=n?B.lives(art):'A vacant lot.';$('counter').textContent=n+' pixels';$('switch').textContent=changed()?'Change it back':'Change one brick';$('undo').disabled=!historyStack.length;fields()
+}
+function fields(){
+ const name=B.tidy($('name').value,22),by=B.tidy($('by').value,22).replace(/^@+/,''),w=B.wrong(name,by),isEmpty=B.painted(art)===0;
+ $('save').disabled=isEmpty;$('copy').disabled=!!w||isEmpty;msg.textContent=isEmpty?'Try a door and two windows.':w;preview.setAttribute('aria-disabled',String(!!w||isEmpty));if(w||isEmpty)preview.removeAttribute('href');else preview.href=B.toLink({name,by,art});
+}
+function remember(){historyStack.push({art:art.slice(),name:$('name').value,by:$('by').value});if(historyStack.length>64)historyStack.shift();$('fallback').hidden=true}
+function preset(i){remember();art=i===-1?B.blank():B.unpack(examples[i].code);$('name').value=i===-1?'':'Cap Wash';$('by').value='';usingKeys=false;draw()}
+$('restore').onclick=()=>preset(0);$('switch').onclick=()=>preset(changed()?0:1);$('clear').onclick=()=>preset(-1);
+$('undo').onclick=()=>{let s=historyStack.pop();if(s){art=s.art;$('name').value=s.name;$('by').value=s.by;draw()}};
+for(let [i,[label,paint]]of paints.entries()){let b=document.createElement('button');if(paint)b.style.background=paint;b.setAttribute('aria-label',b.title=i?label:'Eraser');b.setAttribute('aria-pressed',String(i===pen));b.onclick=()=>{pen=i;for(let t of $('colors').children)t.setAttribute('aria-pressed',String(t===b))};$('colors').append(b)}
+function at(e){let r=board.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top].map((v,i)=>Math.min(31,Math.max(0,Math.floor(32*v/(i?r.height:r.width)))))}
+board.onpointerdown=e=>{if(e.button!==0||drag!==null)return;e.preventDefault();remember();usingKeys=false;drag=e.pointerId;board.setPointerCapture(drag);pos=at(e);art[pos[1]*32+pos[0]]=pen;draw()};
+board.onpointermove=e=>{if(drag!==e.pointerId)return;let n=at(e);B.line(art,...pos,...n,pen);pos=n;draw()};
+board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{if(e.pointerId===drag)drag=null};
+board.onkeydown=e=>{let move={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(move)pos=pos.map((x,i)=>Math.min(31,Math.max(0,x+move[i])));else if([' ','Backspace','Delete'].includes(e.key)){remember();art[32*pos[1]+pos[0]]=e.key===' '?pen:0}else return;e.preventDefault();usingKeys=true;draw()};
+$('name').oninput=$('by').oninput=fields;
+async function copy(s,where){try{await navigator.clipboard.writeText(s);where.textContent='Copied.'}catch{let el=$('fallback');where.textContent='Select and copy below.';where.after(el);el.hidden=false;el.value=s;el.focus();el.select()}}
+$('copy').onclick=()=>copy(preview.href,msg);
+$('save').onclick=()=>{let x=document.createElement('canvas');x.width=x.height=1024;let g=x.getContext('2d');art.forEach((k,i)=>{if(k){g.fillStyle=paints[k][1];g.fillRect(i%32*32,Math.floor(i/32)*32,32,32)}});let a=document.createElement('a');a.download='my-shop.png';a.href=x.toDataURL('image/png');a.click();msg.textContent='PNG prepared with a transparent background.'};
+function prompt(){ $('prompt').textContent=$('shop').value+', original pixel art storefront, front elevation, one centered building visible in full on a flat white background, simple silhouette, cobalt blue, cream, ink, one vermilion detail, large square pixels, clear doorway at the bottom, playful late 1980s financial district after hours --ar 1:1 --no text, logos, people, vehicles, perspective';$('note').textContent=''}
+$('shop').onchange=prompt;$('promptcopy').onclick=()=>copy($('prompt').textContent,$('note'));
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;
+ try{
+ if(f.size>12000000||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('Choose a PNG, WebP or JPEG under 12 MB.');
+ let im=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=32;
+ let ctx=c.getContext('2d'),a=Math.min(32/im.width,32/im.height),w=Math.max(1,Math.round(im.width*a)),h=Math.max(1,Math.round(im.height*a)),x=Math.floor((32-w)/2),y=32-h;
+ ctx.imageSmoothingQuality='high';ctx.drawImage(im,x,y,w,h);im.close();let d=ctx.getImageData(0,0,32,32).data;let pal=paints.map(([,s])=>s?s.substring(1).match(/../g).map(h=>parseInt(h,16)):null),b=B.blank();
+ for(let i=0;i<1024;i++){if(d[4*i+3]<90)continue;let best=1e6;for(let j=1;j<pal.length;j++){let dx=pal[j].reduce((n,v,k)=>n+(d[4*i+k]-v)**2,0);if(dx<best){best=dx;b[i]=j}}}
+ if($('wipe').checked){let q=[x+y*32,x+w-1+y*32];let k=b[q[0]];
+ if(k&&k===b[q[1]]){while(q.length){let i=q.pop();if(b[i]!==k)continue;b[i]=0;if(i%32!==0)q.push(i-1);if(i%32!==31)q.push(i+1);if(i>31)q.push(i-32);if(i<992)q.push(i+32)}}
+ }
+ if(!B.painted(b))throw Error('No colored pixels remain. Turn off background removal and try again.');
+ remember();art=b;$('name').value='New shop';$('by').value='';draw();board.scrollIntoView({block:'center'});msg.textContent='Imported on this device. Check the outline and finish by hand.';
+ }catch(err){$('note').textContent=err.message||'Try a different file.'}finally{e.target.value=''}};
+prompt();draw();
+</script></body></html>
