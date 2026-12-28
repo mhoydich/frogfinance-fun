@@ -123,6 +123,7 @@ Four Tezos collections across October, November and December through the 28th. S
 art by @licas33gb
 https://officenoun.xyz/by/lucas/
 
+report https://frogfinance.fun
 @officenoun https://officenoun.xyz/links/
 pond https://pointcast.xyz/froggos/
 nouns money https://nounsmoney.xyz/links/

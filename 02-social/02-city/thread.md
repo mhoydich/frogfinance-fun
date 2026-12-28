@@ -119,11 +119,12 @@ An original pixel laundromat for fishing caps beside a vacant space. A question 
 
 ## 10 of 10
 
-10/10  what would you open next door? reply with a shop name or draw it here.
+10/10  what would you open next door? name a shop or draw it:
 https://officenoun.xyz/lot/
 
-originals only. the street is public, CC0 and reviewed by AI. skip real people and logos.
+originals only. public, CC0, AI-reviewed. no real people or logos.
 
+report https://frogfinance.fun
 @officenoun https://officenoun.xyz/links/
 nouns money https://nounsmoney.xyz/links/
 
