@@ -1,4 +1,4 @@
-name: Frog Finance Daily Tape
+name: Frog Finance Daily Tape & Morning Wire
 
 on:
   schedule:
@@ -27,20 +27,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch live Tezos & Anybody Street tape and build daily edition
-        run: python3 scripts/build_daily.py
+      - name: Build daily NFT tape, Pump.fun & multi-chain coin wire, and master feeds
+        run: |
+          python3 scripts/build_daily.py
+          python3 scripts/build_wire.py
+          python3 scripts/build_daily.py --rebuild-feeds-only
 
-      - name: Commit and publish updated daily tape
+      - name: Commit and publish updated editions
         run: |
           git config user.name "Frog Finance Desk"
           git config user.email "desk@frogfinance.fun"
-          git add daily/ feed.xml feed.json index.html
+          git add daily/ wire/ feed.xml feed.json index.html
           if git diff --staged --quiet; then
             echo "No changes to publish."
             exit 0
           fi
-          DATE_STR=$(python3 -c 'import json; print(json.load(open("daily/latest.json"))["date"])')
-          HEADLINE=$(python3 -c 'import json; print(json.load(open("daily/latest.json"))["headline"])')
-          git commit -m "Daily tape ${DATE_STR}: ${HEADLINE}"
+          DATE_STR=$(python3 -c 'import json; print(json.load(open("wire/latest.json"))["date"])')
+          git commit -m "Daily tape & morning wire ${DATE_STR}"
           git pull --rebase origin main
           git push origin main

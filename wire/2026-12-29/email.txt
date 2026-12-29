@@ -1,0 +1,41 @@
+FROG FINANCE MORNING WIRE — NO. 01 (2026-12-29)
+Five desks. $6.70K real SOL. $293.97 real ETH.
+Pump ecosystem flow jumped +46.6% to $260.42M ($2.29M in fees), $OFFICENOUN rallied +46.9% to $37.80K on $14.77K PumpSwap volume, and $OFFICEDESK opened on Robinhood Chain, BNB, Base, and Ethereum.
+SPOT: BTC $47,971 | ETH $1,531 | BNB $457 | SOL $58.96 | XTZ $0.1763
+
+01 / THE OPENING READ
+Same name on the door, completely different balance sheets underneath. Across the broader Solana meme complex, DeFiLlama recorded $260.42M in 24-hour Pump ecosystem volume ($175.58M, or 67.4%, on graduated PumpSwap pools) and $2.29M in protocol fees. Inside Office Noun's own 80-token multi-chain tower, Solana flagship $OFFICENOUN accounted for 97.9% of all house trading volume ($14.77K across 134 buys and 157 sells, backed by $6.70K of real SOL in PumpSwap). On the four new unbridged $OFFICEDESK chains, DexScreener prints $4.1K–$7.8K of headline pool liquidity — yet reading the actual pool reserves shows ~0.064 ETH (~$98) of withdrawable ETH each on Robinhood Chain, Ethereum, and Base ($293.97 combined). Robinhood Chain (Pons) is the first EVM desk with live two-way trading (4 buys / 3 sells, $115.60 vol); BNB Chain (Flap, 1% tax for 1 year) sits on its bonding curve with 1B supply verified on BSC.
+
+02 / OUR FIVE MULTI-CHAIN DESKS (UNBRIDGED)
+- Solana          | $OFFICENOUN | mcap  $37.80K | 24h vol  $14.77K | backing: ~$6.70K SOL side | CA: 8eR2JE36nE1J4DDYJugm5yCE4nxEtkfkoS5eCmcg8UKu
+- Robinhood Chain | $OFFICEDESK | mcap   $7.75K | 24h vol  $115.60 | backing: 0.0643 ETH ($98.40) | CA: 0xAf3316C86C926D21CE0D256c5f3DAB212d187248
+- BNB Chain       | $OFFICEDESK | mcap        — | 24h vol    $0.00 | backing: Flap curve (1B supply) | CA: 0x5E66Fd62679aD783FCBA41a7165A985231A17777
+- Base            | $OFFICEDESK | mcap   $4.13K | 24h vol   $99.11 | backing: 0.0635 ETH ($97.22) | CA: 0xF96cf55B53FAF7075c8B90a40f4d663E46C1CCCc
+- Ethereum        | $OFFICEDESK | mcap   $5.17K | 24h vol  $100.08 | backing: 0.0642 ETH ($98.35) | CA: 0x6c42F53da48E1BE0E58a6fCB09dB8f5c26375141
+
+03 / PUMP.FUN & PUMPSWAP MACRO (DEFILLAMA + DEXSCREENER + GECKOTERMINAL)
+- Pump 24h DEX volume: $260.42M (+46.6% d/d) — PumpSwap AMM $175.58M (67.4%) vs curves $84.84M
+- Pump 24h protocol fees: $2.29M (+22.7%; 7d $16.25M; all-time $2.57B)
+- $PUMP      | mcap   $1.18B | top-pool 24h vol   $3.74M | 24h +7.8%
+- $FARTCOIN  | mcap  $68.14M | top-pool 24h vol $309.85K | 24h +6.5%
+- $MOODENG   | mcap  $23.14M | top-pool 24h vol  $12.78K | 24h +1.6%
+- $CHILLGUY  | mcap   $7.02M | top-pool 24h vol $127.73K | 24h +6.7%
+- $ACT       | mcap   $6.51M | top-pool 24h vol  $20.58K | 24h +1.1%
+- $PNUT      | mcap   $4.62M | top-pool 24h vol  $42.08K | 24h -0.6%
+
+Top Active Real-Liquidity PumpSwap Runners (reserve >= $20K):
+- 2027       (PumpSwap) | 24h vol   $6.35M | liq $136.52K | fdv   $2.62M | 24h +583.6%
+- TROLL      (PumpSwap) | 24h vol   $1.00M | liq   $1.98M | fdv  $29.63M | 24h +8.0%
+- FIDEL      (PumpSwap) | 24h vol   $3.52M | liq  $24.57K | fdv $102.30K | 24h +344.7%
+- PCT        (PumpSwap) | 24h vol   $1.21M | liq  $44.25K | fdv $307.14K | 24h -26.3%
+- QUANT      (PumpSwap) | 24h vol   $3.01M | liq  $39.66K | fdv $296.61K | 24h +1804.5%
+- baton      (PumpSwap) | 24h vol $492.50K | liq $449.96K | fdv   $6.33M | 24h +27.0%
+
+04 / OUR NFTS (DATA SUMMARY — SEPARATE FROM COINS)
+- Tezos (2,209 positions): Froggos 20 tez (0 fills, 18/18 from 2022) | Tezzardz 242 tez | Dream #35 unlisted | Anybody Street 13 (0 outside)
+- Ethereum (0xcd55...485d): 35 Turf plots | Invisible Friends #3674 held
+
+DISCLOSURE: Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Copycats exist on Robinhood Chain & Base; nothing is bridged. Promises nothing; not financial advice.
+Web Wire: https://frogfinance.fun/wire/2026-12-29/
+NFT Tape: https://frogfinance.fun/daily/2026-12-29/
+Wire RSS: https://frogfinance.fun/wire/feed.xml | JSON: https://frogfinance.fun/wire/feed.json

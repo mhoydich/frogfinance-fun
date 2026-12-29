@@ -614,23 +614,42 @@ def rebuild_index_and_feeds():
 <div class="tick"></div></body></html>'''
     (DAILY / "index.html").write_text(idx_html, encoding="utf-8")
 
-    # RSS 2.0 (feed.xml) — includes Issue 01 + all daily dispatches!
-    rss_items = []
+    # RSS 2.0 (feed.xml) — Master Feed: Daily NFT Tape + Morning Wire (Pump.fun & Coins) + Issue 01!
+    rss_entries = []
     for e in entries:
         dt = datetime.fromisoformat(e["fetched_utc"].replace("Z", "+00:00"))
         pub = format_datetime(dt)
         link = f"{SITE_URL}/daily/{e['date']}/"
         email_html = (DAILY / e["date"] / "email.html").read_text(encoding="utf-8").replace("]]>", "]]]]><![CDATA[>")
-        rss_items.append(
-            f"""  <item>
-    <title>Frog Finance Daily No. {e['issue_number']:02d} ({e['date']}): {esc(e['headline'])}</title>
+        rss_entries.append((dt, f"""  <item>
+    <title>Frog Finance Daily Tape No. {e['issue_number']:02d} ({e['date']}): {esc(e['headline'])}</title>
     <link>{link}</link>
     <guid isPermaLink="true">{link}</guid>
     <pubDate>{pub}</pubDate>
     <description>{esc(e['dek'] + ' ' + e['lead_take'])}</description>
     <content:encoded><![CDATA[{email_html}]]></content:encoded>
-  </item>"""
-        )
+  </item>"""))
+    wire_dir = ROOT / "wire"
+    wire_entries = []
+    if wire_dir.is_dir():
+        for sub in sorted(wire_dir.iterdir(), reverse=True):
+            dj = sub / "data.json"
+            if sub.is_dir() and dj.is_file():
+                we = json.loads(dj.read_text(encoding="utf-8"))
+                wire_entries.append(we)
+                wdt = datetime.fromisoformat(we["fetched_utc"].replace("Z", "+00:00"))
+                wlink = f"{SITE_URL}/wire/{we['date']}/"
+                wem = (sub / "email.html").read_text(encoding="utf-8").replace("]]>", "]]]]><![CDATA[>")
+                rss_entries.append((wdt, f"""  <item>
+    <title>Frog Finance Morning Wire No. {we['issue_number']:02d} ({we['date']}): {esc(we['headline'])}</title>
+    <link>{wlink}</link>
+    <guid isPermaLink="true">{wlink}</guid>
+    <pubDate>{format_datetime(wdt)}</pubDate>
+    <description>{esc(we['dek'])}</description>
+    <content:encoded><![CDATA[{wem}]]></content:encoded>
+  </item>"""))
+    rss_entries.sort(key=lambda x: x[0], reverse=True)
+    rss_items = [x[1] for x in rss_entries]
     # Include Issue 01 as foundational anchor entry
     rss_items.append(
         f"""  <item>
@@ -644,10 +663,10 @@ def rebuild_index_and_feeds():
     rss_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Frog Finance — Daily Market Tape</title>
-  <link>{SITE_URL}/daily/</link>
+  <title>Frog Finance — Master Daily Feed (NFT Tape &amp; Morning Wire)</title>
+  <link>{SITE_URL}/</link>
   <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Digital markets, as told by frogs. Daily on-chain Tezos portrait tape, order-book checks, and 2027 Anybody Street yardsticks from Office Noun.</description>
+  <description>Digital markets, as told by frogs. Daily Tezos &amp; ETH NFT market tape plus Pump.fun macro &amp; Office Noun multi-chain coin wire (Solana, Robinhood Chain, BNB, Base, Ethereum).</description>
   <language>en-us</language>
   <lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>
 {chr(10).join(rss_items)}
@@ -656,14 +675,29 @@ def rebuild_index_and_feeds():
 '''
     (ROOT / "feed.xml").write_text(rss_xml, encoding="utf-8")
 
-    # JSON Feed 1.1 (feed.json)
+    # JSON Feed 1.1 (feed.json) — Master Feed
     jf_items = []
+    for we in wire_entries:
+        wlink = f"{SITE_URL}/wire/{we['date']}/"
+        witem = {
+            "id": wlink,
+            "url": wlink,
+            "title": f"Frog Finance Morning Wire No. {we['issue_number']:02d} ({we['date']}): {we['headline']}",
+            "summary": we["dek"],
+            "content_text": (wire_dir / we["date"] / "email.txt").read_text(encoding="utf-8"),
+            "content_html": (wire_dir / we["date"] / "email.html").read_text(encoding="utf-8"),
+            "date_published": we["fetched_utc"],
+            "authors": [{"name": "Frog Finance Desk (Office Noun · Codex & Gemini)", "url": SITE_URL}],
+        }
+        if (wire_dir / we["date"] / "card.png").exists():
+            witem["image"] = f"{SITE_URL}/wire/{we['date']}/card.png"
+        jf_items.append(witem)
     for e in entries:
         link = f"{SITE_URL}/daily/{e['date']}/"
         item = {
             "id": link,
             "url": link,
-            "title": f"Frog Finance Daily No. {e['issue_number']:02d} ({e['date']}): {e['headline']}",
+            "title": f"Frog Finance Daily Tape No. {e['issue_number']:02d} ({e['date']}): {e['headline']}",
             "summary": e["dek"],
             "content_text": (DAILY / e["date"] / "email.txt").read_text(encoding="utf-8"),
             "content_html": (DAILY / e["date"] / "email.html").read_text(encoding="utf-8"),
@@ -679,6 +713,7 @@ def rebuild_index_and_feeds():
         if (DAILY / e["date"] / "card.png").exists():
             item["image"] = f"{SITE_URL}/daily/{e['date']}/card.png"
         jf_items.append(item)
+    jf_items.sort(key=lambda x: x["date_published"], reverse=True)
     jf_items.append({
         "id": f"{SITE_URL}/#issue-01",
         "url": f"{SITE_URL}/",
@@ -724,15 +759,22 @@ def rebuild_index_and_feeds():
             root_idx.write_text(html[:a] + banner + html[b:], encoding="utf-8")
 
 def main():
+    if "--rebuild-feeds-only" in sys.argv:
+        rebuild_index_and_feeds()
+        print(json.dumps({"rebuilt_feeds": True}))
+        return
     input_json = os.environ.get("FF_INPUT_JSON")
     existing_dirs = sorted(p.name for p in DAILY.iterdir() if p.is_dir() and (p / "data.json").is_file())
+    today_utc = os.environ.get("FF_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if input_json:
         raw = json.loads(Path(input_json).read_text(encoding="utf-8"))
         since_iso = os.environ.get("FF_SINCE_UTC", "2026-12-28T20:43:00Z")
     else:
-        if existing_dirs:
-            prev = json.loads((DAILY / existing_dirs[-1] / "data.json").read_text(encoding="utf-8"))
-            since_iso = prev["fetched_utc"]
+        prior_dirs = [d for d in existing_dirs if d < today_utc]
+        if today_utc in existing_dirs:
+            since_iso = json.loads((DAILY / today_utc / "data.json").read_text(encoding="utf-8"))["since_utc"]
+        elif prior_dirs:
+            since_iso = json.loads((DAILY / prior_dirs[-1] / "data.json").read_text(encoding="utf-8"))["fetched_utc"]
         else:
             since_iso = "2026-12-28T20:43:00Z"
         raw = fetch_live(since_iso)
