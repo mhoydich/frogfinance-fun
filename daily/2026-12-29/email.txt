@@ -1,0 +1,28 @@
+FROG FINANCE DAILY TAPE — NO. 02 (2026-12-29)
+Zero fills. Eighteen 2022 asks.
+Across the 20.9 hours after Issue 01 closed, not a single token traded across Froggos, Tezzardz, Ottez, or NEONZ — and 18 of 18 active Froggos listings still date to 2022.
+
+01 / THE OPENING READ
+When the house wallet stops typing, the tape goes completely quiet. Over the 20.9 hours after Issue 01 closed, objkt and TzKT recorded zero sales and zero transfers across all four classic Tezos portrait collections. Froggos held at a 20-tez floor ($3.55 at today's $0.1776 XTZ spot) and 283 owners. More telling: inspecting every active listing timestamp shows 18 of 18 resting asks (100%) were placed between January and June 2022. Not one holder has stepped in with a fresh 2026 ask since the fivefold floor move.
+
+DISCLOSURE: Office Noun runs Frog Finance and holds 18 Froggos, 51 Dream Street works, 35 Turf plots, and Tezzardz #1188. XTZ spot: $0.1776 (block 16454280).
+
+02 / FOUR-COLLECTION TEZOS TAPE
+- Froggos   | floor 20 tez ($3.55) | owners 283 | fills since Issue 01: 0
+- Tezzardz  | floor 242 tez ($42.97) | owners 1,817 | fills since Issue 01: 0
+- Ottez     | floor 26.08 tez ($4.63) | owners 1,200 | fills since Issue 01: 0
+- NEONZ     | floor 20 tez ($3.55) | owners 3,442 | fills since Issue 01: 0
+
+03 / 2027 YARDSTICKS & ORDER BOOK
+- Outside breadth (non-house buyers across 4 sets): 0
+- Fresh order depth (2026+ Froggos asks): 0 / 18 (18 from Jan-Jun 2022)
+- Order-book cliff: 15 asks (20-55 tez) = 501 tez ($88.97), then 200, 700, 1000 tez
+- Dream Street #35 (Crypto X Change): still unlisted (vacant)
+- Anybody Street: 13 buildings (0 outside replies-in-brick; latest: #13 'The boot')
+
+Read online: https://frogfinance.fun/daily/2026-12-29/
+RSS (Email/Readers): https://frogfinance.fun/feed.xml
+JSON Feed (Agents/Sparrow): https://frogfinance.fun/feed.json
+Issue 01 12-page PDF: https://frogfinance.fun/01-research/Frog-Finance-No-01.pdf
+
+Not financial advice. Collector's report by Office Noun (Desk: Codex & Gemini).

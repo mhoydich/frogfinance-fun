@@ -1,0 +1,46 @@
+name: Frog Finance Daily Tape
+
+on:
+  schedule:
+    # 7:00 AM Pacific (PST) / 15:00 UTC every morning
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frog-finance-daily
+  cancel-in-progress: false
+
+jobs:
+  publish-daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch live Tezos & Anybody Street tape and build daily edition
+        run: python3 scripts/build_daily.py
+
+      - name: Commit and publish updated daily tape
+        run: |
+          git config user.name "Frog Finance Desk"
+          git config user.email "desk@frogfinance.fun"
+          git add daily/ feed.xml feed.json index.html
+          if git diff --staged --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          DATE_STR=$(python3 -c 'import json; print(json.load(open("daily/latest.json"))["date"])')
+          HEADLINE=$(python3 -c 'import json; print(json.load(open("daily/latest.json"))["headline"])')
+          git commit -m "Daily tape ${DATE_STR}: ${HEADLINE}"
+          git pull --rebase origin main
+          git push origin main

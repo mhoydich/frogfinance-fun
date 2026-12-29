@@ -1,0 +1,254 @@
+{
+  "schema": "frogfinance.daily/v1",
+  "issue_number": 2,
+  "date": "2026-12-29",
+  "fetched_utc": "2026-12-29T17:38:50.290968+00:00",
+  "since_utc": "2026-12-28T20:43:00Z",
+  "window_hours": 20.9,
+  "window_label": "Fills Since Issue 01",
+  "is_day_one": true,
+  "headline": "Zero fills. Eighteen 2022 asks.",
+  "dek": "Across the 20.9 hours after Issue 01 closed, not a single token traded across Froggos, Tezzardz, Ottez, or NEONZ — and 18 of 18 active Froggos listings still date to 2022.",
+  "lead_take": "When the house wallet stops typing, the tape goes completely quiet. Over the 20.9 hours after Issue 01 closed, objkt and TzKT recorded zero sales and zero transfers across all four classic Tezos portrait collections. Froggos held at a 20-tez floor ($3.55 at today's $0.1776 XTZ spot) and 283 owners. More telling: inspecting every active listing timestamp shows 18 of 18 resting asks (100%) were placed between January and June 2022. Not one holder has stepped in with a fresh 2026 ask since the fivefold floor move.",
+  "xtz_usd": 0.177575,
+  "xtz_block": 16454280,
+  "totals": {
+    "fills_since": 0,
+    "tez_since": 0.0,
+    "buyers_since": 0,
+    "outside_buyers_since": 0,
+    "office_fills_since": 0
+  },
+  "froggos_book": {
+    "listed": 18,
+    "items": 850,
+    "listed_pct": 2.12,
+    "asks_from_2022": 18,
+    "asks_from_2026_plus": 0,
+    "oldest_ask_utc": "2022-01-19T20:49:30+00:00",
+    "newest_ask_utc": "2022-06-01T07:10:59+00:00",
+    "below_200_count": 15,
+    "below_200_sum_tez": 501.0,
+    "below_200_sum_usd": 88.97,
+    "cliff_asks_tez": [
+      200.0,
+      700.0,
+      1000.0
+    ],
+    "asks": [
+      {
+        "token_id": "9",
+        "price_tez": 20.0,
+        "listed_utc": "2022-01-22T07:18:10+00:00",
+        "listed_year": 2022,
+        "seller": "tz1ciDXpDiX7UK5zEcqvtcUSf5SLoNV5BWob"
+      },
+      {
+        "token_id": "470",
+        "price_tez": 20.0,
+        "listed_utc": "2022-05-10T15:47:29+00:00",
+        "listed_year": 2022,
+        "seller": "tz1fQYbiJkwkjdU4PCs1cqefvQpDzC7sfqji"
+      },
+      {
+        "token_id": "2240",
+        "price_tez": 20.0,
+        "listed_utc": "2022-03-01T04:40:44+00:00",
+        "listed_year": 2022,
+        "seller": "tz1Ry2N7BdAcfStjbVWtqDf5hsxeAeSqtPS7"
+      },
+      {
+        "token_id": "1918",
+        "price_tez": 21.0,
+        "listed_utc": "2022-02-07T21:30:24+00:00",
+        "listed_year": 2022,
+        "seller": "tz1Rdh1Nrgg6sjBJACWaCpPhNvkdQifRFQpz"
+      },
+      {
+        "token_id": "418",
+        "price_tez": 25.0,
+        "listed_utc": "2022-01-22T13:32:30+00:00",
+        "listed_year": 2022,
+        "seller": "tz1a3EWYZh8mKFobTUwm2AYd4y6bvAW8Vrz6"
+      },
+      {
+        "token_id": "4",
+        "price_tez": 30.0,
+        "listed_utc": "2022-01-25T13:24:40+00:00",
+        "listed_year": 2022,
+        "seller": "tz2PrLphznGN3uvTUHZqPpB69FmDZpZMQzr1"
+      },
+      {
+        "token_id": "270",
+        "price_tez": 30.0,
+        "listed_utc": "2022-02-26T01:37:14+00:00",
+        "listed_year": 2022,
+        "seller": "tz2QdvyKZqxNYPj8tzd5vQm1fA4s78TjDaRP"
+      },
+      {
+        "token_id": "1533",
+        "price_tez": 30.0,
+        "listed_utc": "2022-02-26T01:38:14+00:00",
+        "listed_year": 2022,
+        "seller": "tz2QdvyKZqxNYPj8tzd5vQm1fA4s78TjDaRP"
+      },
+      {
+        "token_id": "1718",
+        "price_tez": 30.0,
+        "listed_utc": "2022-02-26T17:56:24+00:00",
+        "listed_year": 2022,
+        "seller": "tz2QdvyKZqxNYPj8tzd5vQm1fA4s78TjDaRP"
+      },
+      {
+        "token_id": "239",
+        "price_tez": 35.0,
+        "listed_utc": "2022-01-28T11:38:38+00:00",
+        "listed_year": 2022,
+        "seller": "tz1hes6aF3Px3D8nPQx27fdwBKrXmGs1UYxT"
+      },
+      {
+        "token_id": "182",
+        "price_tez": 36.0,
+        "listed_utc": "2022-05-10T15:50:14+00:00",
+        "listed_year": 2022,
+        "seller": "tz1fQYbiJkwkjdU4PCs1cqefvQpDzC7sfqji"
+      },
+      {
+        "token_id": "168",
+        "price_tez": 49.0,
+        "listed_utc": "2022-01-22T14:56:10+00:00",
+        "listed_year": 2022,
+        "seller": "tz1VFhCkJHABmT2ehsLP1WB58Ty2rMaFevCJ"
+      },
+      {
+        "token_id": "962",
+        "price_tez": 50.0,
+        "listed_utc": "2022-01-19T20:49:30+00:00",
+        "listed_year": 2022,
+        "seller": "tz1SFeLaGdLzgJZiCDnSpMCsbx76pHZZwA2E"
+      },
+      {
+        "token_id": "1290",
+        "price_tez": 50.0,
+        "listed_utc": "2022-02-26T17:55:24+00:00",
+        "listed_year": 2022,
+        "seller": "tz2QdvyKZqxNYPj8tzd5vQm1fA4s78TjDaRP"
+      },
+      {
+        "token_id": "856",
+        "price_tez": 55.0,
+        "listed_utc": "2022-01-19T20:50:30+00:00",
+        "listed_year": 2022,
+        "seller": "tz1SFeLaGdLzgJZiCDnSpMCsbx76pHZZwA2E"
+      },
+      {
+        "token_id": "658",
+        "price_tez": 200.0,
+        "listed_utc": "2022-06-01T07:10:59+00:00",
+        "listed_year": 2022,
+        "seller": "tz1UJ3MnGFCNDy96d8nC2hheBFYBBMh4aL16"
+      },
+      {
+        "token_id": "1953",
+        "price_tez": 700.0,
+        "listed_utc": "2022-02-27T01:10:34+00:00",
+        "listed_year": 2022,
+        "seller": "tz2TY4iwy8Kjogh7nm34qcBDFaun7C5J5dwU"
+      },
+      {
+        "token_id": "2453",
+        "price_tez": 1000.0,
+        "listed_utc": "2022-02-22T09:35:40+00:00",
+        "listed_year": 2022,
+        "seller": "tz1ipasUXpuG5J41UM8BnvoVMxeUkCtumNgW"
+      }
+    ]
+  },
+  "peers": [
+    {
+      "collection": "Froggos",
+      "contract": "KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD",
+      "items": 850,
+      "owners": 283,
+      "floor_tez": 20.0,
+      "floor_usd": 3.55,
+      "fills_since": 0,
+      "listing_fills": 0,
+      "offer_fills": 0,
+      "buyers_since": 0,
+      "office_fills": 0,
+      "tez_since": 0.0,
+      "objkt_24h_tez": 0.0,
+      "tzkt_transfers_since": 0
+    },
+    {
+      "collection": "Tezzardz",
+      "contract": "KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6",
+      "items": 4200,
+      "owners": 1817,
+      "floor_tez": 242.0,
+      "floor_usd": 42.97,
+      "fills_since": 0,
+      "listing_fills": 0,
+      "offer_fills": 0,
+      "buyers_since": 0,
+      "office_fills": 0,
+      "tez_since": 0.0,
+      "objkt_24h_tez": 158.0,
+      "tzkt_transfers_since": 0
+    },
+    {
+      "collection": "Ottez",
+      "contract": "KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu",
+      "items": 3994,
+      "owners": 1200,
+      "floor_tez": 26.08,
+      "floor_usd": 4.63,
+      "fills_since": 0,
+      "listing_fills": 0,
+      "offer_fills": 0,
+      "buyers_since": 0,
+      "office_fills": 0,
+      "tez_since": 0.0,
+      "objkt_24h_tez": 0.0,
+      "tzkt_transfers_since": 0
+    },
+    {
+      "collection": "NEONZ",
+      "contract": "KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ",
+      "items": 9998,
+      "owners": 3442,
+      "floor_tez": 20.0,
+      "floor_usd": 3.55,
+      "fills_since": 0,
+      "listing_fills": 0,
+      "offer_fills": 0,
+      "buyers_since": 0,
+      "office_fills": 0,
+      "tez_since": 0.0,
+      "objkt_24h_tez": 0.0,
+      "tzkt_transfers_since": 0
+    }
+  ],
+  "streets": {
+    "dream35_listed": false,
+    "dream35_supply": 2,
+    "anybody_total": 13,
+    "anybody_outside": 0,
+    "anybody_latest": {
+      "no": 13,
+      "name": "The boot",
+      "by": "the front desk",
+      "art": "AA-CELMNBCE-_CDabBCD_CDcdHcMOBCCDcdJmJbdBCD_CDcdHcMOBCCDabBCD_CDadMOBCCDabBCDCDZbcC-CDZdMOC-CDdHIacMOCCDdJlJacMOC-_CDdJmnIacMOCCEIJlFJDE-",
+      "at": "2026-12-28",
+      "id": "m_2t5a5x6x1z"
+    }
+  },
+  "yardsticks": {
+    "outside_breadth": 0,
+    "fresh_order_depth_count": 0,
+    "fresh_order_depth_total": 18,
+    "reply_in_brick_outside": 0,
+    "reply_in_brick_total": 13
+  }
+}
