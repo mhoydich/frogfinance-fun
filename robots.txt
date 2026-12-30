@@ -1,0 +1,6 @@
+# Frog Finance, a collector's market letter from Office Noun.
+# A short guide to the site: https://frogfinance.fun/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://frogfinance.fun/sitemap.xml

@@ -38,6 +38,7 @@ jobs:
           python3 scripts/build_daily.py
           python3 scripts/build_wire.py
           python3 scripts/build_daily.py --rebuild-feeds-only
+          python3 scripts/build_discovery.py
 
       - name: Commit and publish updated editions
         env:
@@ -45,7 +46,7 @@ jobs:
         run: |
           git config user.name "Frog Finance Desk"
           git config user.email "desk@frogfinance.fun"
-          git add daily/ wire/ feed.xml feed.json index.html
+          git add daily/ wire/ feed.xml feed.json index.html robots.txt sitemap.xml llms.txt
           if git diff --staged --quiet; then
             echo "No changes to publish."
             exit 0

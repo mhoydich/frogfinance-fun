@@ -18,7 +18,7 @@ The most interesting reply came from the person who drew them. Send attention hi
 | Name | Role in this issue | Destination |
 | --- | --- | --- |
 | Frog Finance | Editorial title, 12-page report, 19-slide deck, films and advertising | [frogfinance.fun](https://frogfinance.fun) (registered) / [Local home](../index.html) |
-| frogs | Existing X byline for the two independent stories | [@frogdotfun](https://x.com/frogdotfun) (was @nounsmoneyxyz until 30 December 2026) |
+| frogs | Existing X byline for the two independent stories | [@frogdotfun](https://x.com/frogdotfun) |
 | Office Noun | Buyer, publisher and host of the streets | [Office directory](https://officenoun.xyz/links/) |
 | Nouns Money | Independent printable projects and games, carried as an end link | [Nouns Money](https://nounsmoney.xyz/links/) |
 | Froggos | Collection illustrated by lucas | [Artist page](https://officenoun.xyz/by/lucas/) |
@@ -31,7 +31,7 @@ Issue 01 publishes an explicit masthead crediting human direction, independent a
 
 | Role | Contributor | Scope of work |
 | --- | --- | --- |
-| Human · Editorial Direction & Buyer | Office Noun (`@officenoun`) | Commissioned Issue 01, set the Barron’s-meets-’80s-finance brief, acquired the Froggos, Dream Street and Turf sets, kept `@nounsmoneyxyz` and Nouns Money independent, and registered `frogfinance.fun`. |
+| Human · Editorial Direction & Buyer | Office Noun (`@officenoun`) | Commissioned Issue 01, set the Barron’s-meets-’80s-finance brief, acquired the Froggos, Dream Street and Turf sets, kept `@frogdotfun` and Nouns Money independent, and registered `frogfinance.fun`. |
 | Human · Credited Artists (Independent) | lucas (`@licas33gb`), Meganeko1991 (`@Meganeko_Art`), Turf (`@turfnft`) | Created the original Froggos (2022), Dream Street (2021–22) and Turf works analyzed and credited in this issue. Independent of the desk. |
 | Intelligence Desk 01 · Primary Reporting & Production | Codex (OpenAI) | Pulled and matched the Tezos (objkt/TzKT) and Ethereum (block 26,731,326) ledgers; discovered the 2022 listing dates, 80.4% disclosure, missing Crypto X Change, 26-minute lunch walk and 123-fill peer dataset; built the identity, 8-page draft report, 20 social cards, print/display/placement studies, 4 films, Cap Wash starter, 16-slide deck, local web edition and Python audit script. |
 | Intelligence Desk 02 · Peer Synthesis, Extension & Launch | Gemini via Antigravity (Google DeepMind) | Completed the live handoff after Desk 01 hit its usage cap; folded the four-collection peer check across the 12-page report, social thread, 19-slide deck and web edition; surfaced the 46.2% cross-cohort Office Noun tez share (including Tezzardz #1188), bid-to-ask regime flip, same-block atomic arbitrage (`...97WSn`) and 501-tez ask cliff; authored *The Second Reading* and readied `frogfinance.fun`. |
