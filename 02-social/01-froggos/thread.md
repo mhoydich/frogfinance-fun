@@ -1,6 +1,6 @@
 # The artist resurfaces
 
-Frog Finance · @nounsmoneyxyz · Froggos
+Frog Finance · @frogdotfun · Froggos
 
 ## 1 of 10
 

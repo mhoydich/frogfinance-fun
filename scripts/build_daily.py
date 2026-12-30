@@ -601,7 +601,7 @@ def render_web_daily(d: dict) -> str:
 </main>
 <footer class="wrap spread"><a href="../../index.html"><img alt="Frog Finance home" src="../../03-identity/monogram-ink.svg"></a>
 <span class="fine">Frog Finance (<a href="{SITE_URL}">frogfinance.fun</a>) &nbsp; / &nbsp; Directed by <a href="https://x.com/officenoun">@officenoun</a> &nbsp; · &nbsp; Intelligence Desk: Codex &amp; Gemini</span>
-<div class="buttons"><a href="../../feed.xml">RSS ↗</a> <a href="../../feed.json">JSON ↗</a> <a href="https://x.com/nounsmoneyxyz">frogs ↗</a> <a href="https://officenoun.xyz/links/">Office Noun ↗</a></div></footer>
+<div class="buttons"><a href="../../feed.xml">RSS ↗</a> <a href="../../feed.json">JSON ↗</a> <a href="https://x.com/frogdotfun">frogs ↗</a> <a href="https://officenoun.xyz/links/">Office Noun ↗</a></div></footer>
 <div class="tick"></div></body></html>'''
 
 def render_post_txt(d: dict) -> str:
@@ -688,7 +688,7 @@ def rebuild_index_and_feeds():
 </section></main>
 <footer class="wrap spread"><a href="../index.html"><img alt="Frog Finance home" src="../03-identity/monogram-ink.svg"></a>
 <span class="fine">Frog Finance (<a href="{SITE_URL}">frogfinance.fun</a>) &nbsp; / &nbsp; Automated daily tape · Office Noun · Codex &amp; Gemini</span>
-<div class="buttons"><a href="../feed.xml">RSS ↗</a> <a href="../feed.json">JSON ↗</a> <a href="https://x.com/nounsmoneyxyz">frogs ↗</a></div></footer>
+<div class="buttons"><a href="../feed.xml">RSS ↗</a> <a href="../feed.json">JSON ↗</a> <a href="https://x.com/frogdotfun">frogs ↗</a></div></footer>
 <div class="tick"></div></body></html>'''
     (DAILY / "index.html").write_text(idx_html, encoding="utf-8")
 

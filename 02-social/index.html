@@ -25,7 +25,7 @@ function paint(){
  let [a,b]=location.hash.slice(1).split('-').map(Number);if(a!==2)a=1;if(!Number.isInteger(b)||b<1||b>10)b=1;
  let t=books[a-1],p=t.posts[b-1],u=pub[a-1],src=t.dir+'/'+p.filename;
  $('title').innerHTML=a===1?'The artist <em>resurfaces.</em>':'The art of <em>social, 2026.</em>';
- $('group').textContent='frogs / @nounsmoneyxyz  ·  '+t.sub;
+ $('group').textContent='frogs / @frogdotfun  ·  '+t.sub;
  $('first').setAttribute('aria-pressed',String(a===1));$('second').setAttribute('aria-pressed',String(a===2));
  $('first').onclick=()=>location.hash='1-1';$('second').onclick=()=>location.hash='2-1';
  $('body').replaceChildren();
@@ -47,4 +47,4 @@ function paint(){
 paint();window.addEventListener('hashchange',paint);window.addEventListener('keydown',e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();$(e.key==='ArrowLeft'?'prev':'next').click()}});
 </script><footer class="wrap spread"><a href="../index.html"><img alt="Frog Finance home" src="../03-identity/monogram-ink.svg"></a>
  <span class="fine">Frog Finance (<a href="https://frogfinance.fun">frogfinance.fun</a>) &nbsp; / &nbsp; Directed by <a href="https://x.com/officenoun">@officenoun</a> &nbsp; · &nbsp; Intelligence Desk: Codex &amp; Gemini</span>
- <div class="buttons"><a href="https://frogfinance.fun">frogfinance.fun ↗</a> <a href="https://x.com/nounsmoneyxyz">frogs ↗</a> <a href="https://officenoun.xyz/links/">Office Noun ↗</a> <a href="https://nounsmoney.xyz/links/">Nouns Money ↗</a></div></footer><div class="tick"></div></body></html>
+ <div class="buttons"><a href="https://frogfinance.fun">frogfinance.fun ↗</a> <a href="https://x.com/frogdotfun">frogs ↗</a> <a href="https://officenoun.xyz/links/">Office Noun ↗</a> <a href="https://nounsmoney.xyz/links/">Nouns Money ↗</a></div></footer><div class="tick"></div></body></html>

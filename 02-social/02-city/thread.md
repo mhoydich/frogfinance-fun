@@ -1,6 +1,6 @@
 # The art of social, 2026
 
-Frog Finance · @nounsmoneyxyz · Dream Street × Turf
+Frog Finance · @frogdotfun · Dream Street × Turf
 
 ## 1 of 10
 

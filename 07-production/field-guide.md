@@ -18,7 +18,7 @@ The most interesting reply came from the person who drew them. Send attention hi
 | Name | Role in this issue | Destination |
 | --- | --- | --- |
 | Frog Finance | Editorial title, 12-page report, 19-slide deck, films and advertising | [frogfinance.fun](https://frogfinance.fun) (registered) / [Local home](../index.html) |
-| frogs | Existing X byline for the two independent stories | [@nounsmoneyxyz](https://x.com/nounsmoneyxyz) |
+| frogs | Existing X byline for the two independent stories | [@frogdotfun](https://x.com/frogdotfun) (was @nounsmoneyxyz until 30 December 2026) |
 | Office Noun | Buyer, publisher and host of the streets | [Office directory](https://officenoun.xyz/links/) |
 | Nouns Money | Independent printable projects and games, carried as an end link | [Nouns Money](https://nounsmoney.xyz/links/) |
 | Froggos | Collection illustrated by lucas | [Artist page](https://officenoun.xyz/by/lucas/) |
@@ -44,7 +44,7 @@ The entire `briefs/frog-finance-2026-12-28/` folder is a **self-contained static
 1. **Choose a static host & point DNS.** `frogfinance.fun` is registered via StableDomains (Spaceship nameservers `launch1.spaceship.net` / `launch2.spaceship.net`; placeholder DNS currently points to Vercel `A @ -> 76.76.21.21` and `CNAME www -> cname.vercel-dns.com`). Deploy the folder root directly to Vercel, Cloudflare Pages, or GitHub Pages and update DNS records accordingly.
 2. **Switch from staging to indexable.** Remove `<meta name="robots" content="noindex,nofollow">` from `index.html`, `02-social/index.html` and `07-production/index.html`, and add `<link rel="canonical" href="https://frogfinance.fun/">` once TLS resolves.
 3. **Optional X link update.** The two 10-post threads currently link only to verified live URLs (`officenoun.xyz`, `pointcast.xyz`, `nounsmoney.xyz`, `tzkt.io`, `x.com`). Once `frogfinance.fun` resolves live, Post 10 of each thread has room (230 / 280 and 265 / 280 weighted chars) to drop `https://frogfinance.fun` if desired (trim one line in Thread 2 Post 10 if adding 24 chars).
-4. **Keep boundaries intact.** Leave `@nounsmoneyxyz` profile chrome and `nounsmoney.xyz` untouched; `frogfinance.fun` serves as the permanent home for Frog Finance issues, CSV ledgers and interactive editions.
+4. **Keep boundaries intact.** The frogs account is `@frogdotfun`. Leave `nounsmoney.xyz` untouched; `frogfinance.fun` serves as the permanent home for Frog Finance issues, CSV ledgers and interactive editions.
 
 ## A short history
 
