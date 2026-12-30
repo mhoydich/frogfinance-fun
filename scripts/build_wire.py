@@ -743,7 +743,7 @@ def render_web_wire(d: dict) -> str:
     tezos, ethereum = nft_lines(nf)
     sp = d["spot_usd"]
     has_card = (WIRE / d["date"] / "card.png").exists()
-    og_img = f"{SITE_URL}/wire/{d['date']}/card.png" if has_card else f"{SITE_URL}/03-identity/wordmark-ink.png"
+    og_img = f"{SITE_URL}/wire/{d['date']}/card.png" if has_card else f"{SITE_URL}/04-advertising/display/office-screen-1920x1080.png"
     card_img = (
         f'<figure><a href="card.png"><img src="card.png" alt="Frog Finance Morning Wire card for {d["date"]}" style="width:100%;border:1px solid #13255222"></a>'
         f'<figcaption><a href="card.png" download>Download wire card PNG ↓</a></figcaption></figure>'
@@ -959,7 +959,7 @@ def rebuild_wire_index_and_feeds():
 
     idx_html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Morning Wire Archive | Pump.fun, coins and NFTs | Frog Finance</title>
-<meta name="description" content="Daily Pump.fun & PumpSwap macro tape, Office Noun coins across Solana, Robinhood Chain, BNB, Base & Ethereum, and cross-chain NFT ledger.">
+<meta name="description" content="Daily pump.fun and PumpSwap macro tape, Office Noun coins across five chains, and our cross-chain NFT ledger. We hold positions. Not financial advice.">
 <link rel="canonical" href="{SITE_URL}/wire/">
 <link rel="alternate" type="application/rss+xml" title="Frog Finance Morning Wire RSS" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="Frog Finance Morning Wire JSON" href="feed.json">
