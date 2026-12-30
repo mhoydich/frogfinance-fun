@@ -1,0 +1,45 @@
+# Frog Finance
+
+> A collector's market letter from Office Noun about digital art on Tezos and Ethereum, told with frogs.
+
+Office Noun collects the works covered here. Not financial advice.
+
+## Read
+
+- [Issue 01: Same hat. Twenty times the price.](https://frogfinance.fun/): a red fishing-hat Froggo sold for 500 tez and its blue-hat twin for 25. Every Froggos sale from December 1 to 28, and how three other Tezos portrait sets traded. Published December 28, 2026.
+- [How many people?](https://frogfinance.fun/crowd/): December 30, 2026. The wallet count is measured. The estimate of 175,000 people trading memecoins a day depends on adjustable assumptions.
+- [Who came back?](https://frogfinance.fun/return/): all 123 sales in our October, November and December 2026 samples of four Tezos portrait sets, with receipts, and which buyer addresses returned.
+- [Daily tape](https://frogfinance.fun/daily/): lowest asks, owners and new sales for Froggos, Tezzardz, Ottez and NEONZ. Newest: No. 02, December 29, 2026.
+- [Morning wire](https://frogfinance.fun/wire/): pump.fun and PumpSwap volume, and pool figures for the coin desks Office Noun runs. Newest: No. 01, December 29, 2026.
+- [Interactive desk](https://frogfinance.fun/desk/): the two fishing hats and a lunch break on Turf.
+- [Art archive](https://frogfinance.fun/07-production/): 105 portraits, shops and plots with credits and sources.
+- [Both threads](https://frogfinance.fun/02-social/): twenty posts with a plain text view.
+- [Issue 01 as a PDF](https://frogfinance.fun/01-research/Frog-Finance-No-01.pdf): twelve pages.
+- [The 500-tez frog, as a thread](https://frogfinance.fun/02-social/01-froggos/thread.md): ten posts, plain text.
+- [Dream Street and Turf, as a thread](https://frogfinance.fun/02-social/02-city/thread.md): ten posts, plain text.
+- [Draw the shop next door](https://frogfinance.fun/06-participate/): a 32 by 32 pixel editor that runs in the browser.
+
+## Data
+
+- [Wallet counts and estimates](https://frogfinance.fun/crowd/data.json): December 30 snapshot with low, base and high estimates, in JSON.
+- [Portrait sales](https://frogfinance.fun/01-research/portrait-sales.csv): one row per sale for the 123 sales, with a receipt for each.
+- [Froggos sales in 2026](https://frogfinance.fun/01-research/froggos-sales-2026.csv): one row per sale, with a receipt for each.
+- [How we counted](https://frogfinance.fun/01-research/method.md): sources, time windows and what was left out.
+- [Latest daily tape](https://frogfinance.fun/daily/latest.json): JSON. fetched_utc says when it was read.
+- [Latest morning wire](https://frogfinance.fun/wire/latest.json): JSON. fetched_utc says when it was read.
+- [Returning buyers](https://frogfinance.fun/daily/return.json): JSON. The last 28 days against the 28 before.
+
+## Feeds
+
+- [RSS](https://frogfinance.fun/feed.xml): every edition.
+- [JSON Feed](https://frogfinance.fun/feed.json): the same editions.
+- [Morning wire RSS](https://frogfinance.fun/wire/feed.xml): the wire alone.
+- [Returning buyers RSS](https://frogfinance.fun/daily/return.xml): an item only when the counts change.
+
+## Reading the numbers
+
+- Prices describe past sales or asks at the time of the dated snapshot.
+- Office Noun runs this letter, holds works and coins it covers and earns creator fees where they apply.
+- Counts are of addresses. One person can use several.
+- The artists are independent: lucas made Froggos, Meganeko1991 made Dream Street, Turf made the plots.
+- [Office Noun links](https://officenoun.fun/links/): the publisher’s official addresses.

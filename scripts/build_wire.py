@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape as esc
 from pathlib import Path
+from build_discovery import article, day, breadcrumbs
 
 ROOT = Path(os.environ.get("FF_SITE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 WIRE = ROOT / "wire"
@@ -594,6 +595,7 @@ def render_email_html(d: dict) -> str:
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frog Finance Morning Wire · No. {d["issue_number"]:02d} · {esc(d["date"])}</title>
+<link rel="canonical" href="{url}">
 <style>@media only screen and (max-width:480px){{.em-pad{{padding-left:14px!important;padding-right:14px!important}}.em-stack{{display:block!important;width:100%!important;box-sizing:border-box!important;border-right:0!important;border-bottom:1px solid #283b66!important}}.em-tbl td,.em-tbl th{{padding:6px 3px!important;font-size:10px!important}}.em-btn td{{display:block!important;width:100%!important;box-sizing:border-box!important;margin-bottom:8px!important}}}}</style></head>
 <body style="margin:0;padding:0;background-color:#edf4f7;color:#0a1633;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#edf4f7;">
@@ -741,7 +743,7 @@ def render_web_wire(d: dict) -> str:
     tezos, ethereum = nft_lines(nf)
     sp = d["spot_usd"]
     has_card = (WIRE / d["date"] / "card.png").exists()
-    og_img = f"{SITE_URL}/wire/{d['date']}/card.png" if has_card else f"{SITE_URL}/03-identity/wordmark-ink.png"
+    og_img = f"{SITE_URL}/wire/{d['date']}/card.png" if has_card else f"{SITE_URL}/04-advertising/display/office-screen-1920x1080.png"
     card_img = (
         f'<figure><a href="card.png"><img src="card.png" alt="Frog Finance Morning Wire card for {d["date"]}" style="width:100%;border:1px solid #13255222"></a>'
         f'<figcaption><a href="card.png" download>Download wire card PNG ↓</a></figcaption></figure>'
@@ -792,19 +794,23 @@ def render_web_wire(d: dict) -> str:
         )
 
     sister_note = ", ".join(f"{s['base']} ({fmt_usd(s['vol24h'])} vol)" for s in hc["sister_active_solana"][:4]) or "no pool data returned"
+    about = f"Wire No. {d['issue_number']:02d}, {day(d['date'])}. Pump.fun and PumpSwap volume, Office Noun’s five desks and our NFT ledger. We hold positions. Not financial advice."
 
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Morning Wire No. {d["issue_number"]:02d} ({d["date"]}) — Pump.fun, Coins &amp; NFTs | Frog Finance</title>
-<meta name="description" content="{esc(d["headline"])} {esc(d["dek"])}">
+<title>Morning Wire No. {d["issue_number"]:02d}, {day(d["date"])} | Frog Finance</title>
+<meta name="description" content="{esc(about)}">
 <link rel="canonical" href="{SITE_URL}/wire/{d["date"]}/">
 <link rel="alternate" type="application/rss+xml" title="Frog Finance Morning Wire RSS" href="../feed.xml">
 <link rel="alternate" type="application/feed+json" title="Frog Finance Morning Wire JSON" href="../feed.json">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Frog Finance Wire No. {d["issue_number"]:02d} — {esc(d["headline"])}">
-<meta property="og:description" content="{esc(d["dek"])}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Frog Finance"><meta property="og:url" content="{SITE_URL}/wire/{d["date"]}/">
+<meta property="article:published_time" content="{d["fetched_utc"]}">
+<meta property="og:title" content="Frog Finance Morning Wire No. {d["issue_number"]:02d}, {day(d["date"])}">
+<meta property="og:description" content="{esc(about)}">
 <meta property="og:image" content="{og_img}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../03-identity/monogram-ink.svg">
+{article(f"Frog Finance Morning Wire No. {d['issue_number']:02d}", about, "wire/" + d["date"] + "/", d["fetched_utc"], og_img)}
+{breadcrumbs('Morning wire', 'wire', d['date'])}
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="144x144">
 <link rel="stylesheet" href="../../03-identity/edition.css">
 <style>
 .spotbar{{background:var(--ink);color:var(--aqua);padding:10px 0;font:600 12px/1.4 var(--mono);border-bottom:2px solid var(--heat)}}
@@ -952,12 +958,16 @@ def rebuild_wire_index_and_feeds():
         )
 
     idx_html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Morning Wire Archive — Pump.fun, Multi-Chain Coins &amp; NFTs | Frog Finance</title>
-<meta name="description" content="Daily Pump.fun & PumpSwap macro tape, Office Noun coins across Solana, Robinhood Chain, BNB, Base & Ethereum, and cross-chain NFT ledger.">
+<title>Morning Wire Archive | Pump.fun, coins and NFTs | Frog Finance</title>
+<meta name="description" content="Daily pump.fun and PumpSwap macro tape, Office Noun coins across five chains, and our cross-chain NFT ledger. We hold positions. Not financial advice.">
 <link rel="canonical" href="{SITE_URL}/wire/">
 <link rel="alternate" type="application/rss+xml" title="Frog Finance Morning Wire RSS" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="Frog Finance Morning Wire JSON" href="feed.json">
-<link rel="icon" href="../03-identity/monogram-ink.svg"><link rel="stylesheet" href="../03-identity/edition.css"></head><body>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Frog Finance"><meta property="og:url" content="{SITE_URL}/wire/">
+<meta property="og:title" content="The morning wire"><meta property="og:description" content="pump.fun and PumpSwap volume, Office Noun’s five coin desks and our NFT ledger. We hold positions. Not financial advice.">
+<meta property="og:image" content="https://frogfinance.fun/04-advertising/display/office-screen-1920x1080.png"><meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080"><meta name="twitter:card" content="summary_large_image">
+{breadcrumbs('Morning wire', 'wire')}
+<link rel="icon" href="../favicon.png" type="image/png" sizes="144x144"><link rel="stylesheet" href="../03-identity/edition.css"></head><body>
 <div class="tick"></div>
 <header class="hdr wrap"><a href="../index.html" class="brand"><img alt="Frog Finance" src="../03-identity/wordmark-ink.png"></a>
 <small class="edition">frogfinance.fun &nbsp; / &nbsp; Morning Wire</small>

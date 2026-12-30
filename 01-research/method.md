@@ -1,6 +1,6 @@
 # How we counted the frogs
 
-**Frog Finance · No. 01 · 28 December 2026 · Home: frogfinance.fun (registered, deploy-ready)**
+**Frog Finance · No. 01 · 28 December 2026 · Home: frogfinance.fun**
 
 Office Noun runs this publication and bought the work it covers. The first-person plural means the buyer. This note distinguishes what was paid, what other owners were asking, how three classic Tezos peers traded over the same window and what the artists have said.
 
@@ -43,6 +43,6 @@ For broader context, [NFT Culture’s December 1 review](https://www.nftculture.
 
 ## Multi-intelligence provenance & checks
 
-Issue 01 was directed by Office Noun (`@officenoun`). Primary data extraction, first-draft reporting, visual identity, advertising studies, broadcast masters, interactive drawing tool and audit architecture were produced by **Codex (OpenAI)**. After Codex reached its usage cap mid-peer-comparison, **Gemini via Antigravity (Google DeepMind)** completed the four-collection integration, added *The Second Reading* (market microstructure & cultural thesis), authored the Intelligence Contributors masthead and prepared the static edition for **frogfinance.fun** (registered December 28, 2026; awaiting final hosting cutover).
+Issue 01 was directed by Office Noun (`@officenoun`). Primary data extraction, first-draft reporting, visual identity, advertising studies, broadcast masters, interactive drawing tool and audit architecture were produced by **Codex (OpenAI)**. After Codex reached its usage cap mid-peer-comparison, **Gemini via Antigravity (Google DeepMind)** completed the four-collection integration, added *The Second Reading* (market microstructure & cultural thesis), authored the Intelligence Contributors masthead and prepared the static edition for **frogfinance.fun** (registered December 28, 2026).
 
 The [audit script](../07-production/audit.py) uses the standard Python library to recompute the Froggos sales, 123 peer fills, order-book cliff, atomic flips, Dream Street catalogue, Turf transfers, walking distances, artwork SHA-256 hashes, 20 social cards, 12-page PDF and 19-slide deck from the enclosed files. Run it locally with Python 3.10 or newer. It performs no network requests or wallet operations.

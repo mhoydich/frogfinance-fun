@@ -2,8 +2,9 @@ name: Frog Finance Daily Tape & Morning Wire
 
 on:
   schedule:
-    # 7:00 AM Pacific (PST) / 15:00 UTC every morning
-    - cron: '0 15 * * *'
+    # Asked for at 08:17 UTC. GitHub often starts scheduled jobs hours late, and an edition is dated in UTC,
+    # so an early ask keeps a late start on the same day.
+    - cron: '17 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +38,7 @@ jobs:
           python3 scripts/build_daily.py
           python3 scripts/build_wire.py
           python3 scripts/build_daily.py --rebuild-feeds-only
+          python3 scripts/build_discovery.py
 
       - name: Commit and publish updated editions
         env:
@@ -44,7 +46,7 @@ jobs:
         run: |
           git config user.name "Frog Finance Desk"
           git config user.email "desk@frogfinance.fun"
-          git add daily/ wire/ feed.xml feed.json index.html
+          git add daily/ wire/ feed.xml feed.json index.html robots.txt sitemap.xml llms.txt
           if git diff --staged --quiet; then
             echo "No changes to publish."
             exit 0

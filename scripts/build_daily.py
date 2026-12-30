@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape as esc
 from pathlib import Path
+from build_discovery import article, day, breadcrumbs
 from participation import participation_feed
 from returning import CONTRACTS, OFFICE_WALLETS, brief, fetch_window, utc
 
@@ -339,6 +340,7 @@ def render_email_html(d: dict) -> str:
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frog Finance Daily · No. {d["issue_number"]:02d} · {esc(d["date"])}</title>
+<link rel="canonical" href="{url}">
 <style>@media only screen and (max-width:480px){{.em-pad{{padding-left:16px!important;padding-right:16px!important}}.em-stack{{display:block!important;width:100%!important;box-sizing:border-box!important;border-right:0!important;border-bottom:1px solid #283b66!important}}.em-tbl td,.em-tbl th{{padding:7px 4px!important;font-size:11px!important}}.em-btn td{{display:block!important;width:100%!important;box-sizing:border-box!important;margin-bottom:8px!important}}}}</style></head>
 <body style="margin:0;padding:0;background-color:#edf4f7;color:#0a1633;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#edf4f7;">
@@ -488,7 +490,7 @@ def render_web_daily(d: dict) -> str:
             f'<td><span class="tag-yr">{yr or "—"}</span></td></tr>'
         )
     has_card = (DAILY / d["date"] / "card.png").exists()
-    og_img = f"{SITE_URL}/daily/{d['date']}/card.png" if has_card else f"{SITE_URL}/02-social/01-froggos/01-the-hat.png"
+    og_img = f"{SITE_URL}/daily/{d['date']}/card.png" if has_card else f"{SITE_URL}/04-advertising/display/office-screen-1920x1080.png"
     card_img = (
         f'<figure><a href="card.png"><img src="card.png" alt="Frog Finance Daily Tape card for {d["date"]}" style="width:100%;border:1px solid #13255222"></a>'
         f'<figcaption><a href="card.png" download>Download daily card PNG ↓</a></figcaption></figure>'
@@ -500,19 +502,25 @@ def render_web_daily(d: dict) -> str:
     tape_h2 = f"Same four sets.<br><em>{render_count(d['totals']['fills_since'], 'new fill')}.</em>"
     fills_col_hdr = d.get("window_label", "New Fills")
     web_tape_note = render_tape_note(d)
+    about = d["dek"]
+    if len(about) > 170:
+        about = d["headline"] + " Sales, owner counts and asks for Froggos, Tezzardz, Ottez and NEONZ on Tezos."
     book_pct_label = f"{fb['asks_from_2022']}/{fb['listed']} from 2022" if fb["listed"] else "no active asks"
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Tape No. {d["issue_number"]:02d} ({d["date"]}) | Frog Finance</title>
-<meta name="description" content="{esc(d["headline"])} {esc(d["dek"])}">
+<title>Tezos NFT Daily Tape No. {d["issue_number"]:02d}, {day(d["date"])} | Frog Finance</title>
+<meta name="description" content="{esc(about)}">
 <link rel="canonical" href="{SITE_URL}/daily/{d["date"]}/">
 <link rel="alternate" type="application/rss+xml" title="Frog Finance Daily RSS" href="../../feed.xml">
 <link rel="alternate" type="application/feed+json" title="Frog Finance Daily JSON Feed" href="../../feed.json">
-<meta property="og:type" content="article">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Frog Finance"><meta property="og:url" content="{SITE_URL}/daily/{d["date"]}/">
+<meta property="article:published_time" content="{d["fetched_utc"]}">
 <meta property="og:title" content="Frog Finance Daily No. {d["issue_number"]:02d} — {esc(d["headline"])}">
-<meta property="og:description" content="{esc(d["dek"])}">
+<meta property="og:description" content="{esc(about)}">
 <meta property="og:image" content="{og_img}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../03-identity/monogram-ink.svg">
+{article(d["headline"], about, "daily/" + d["date"] + "/", d["fetched_utc"], og_img)}
+{breadcrumbs('Daily tape', 'daily', d['date'])}
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="144x144">
 <link rel="stylesheet" href="../../03-identity/edition.css">
 <style>
 .subbar{{background:var(--ink);color:var(--paper);padding:26px 30px;border-left:6px solid var(--heat);margin-top:26px}}
@@ -577,8 +585,8 @@ def render_web_daily(d: dict) -> str:
 <p class="mt"><b>Dream Street #35 (Crypto X Change):</b> {render_dream(st)}.</p>
 <div class="subbar">
   <div class="label" style="color:var(--aqua)">Daily Distribution</div>
-  <h3 style="color:var(--paper);margin:6px 0 10px">Get the tape every morning.</h3>
-  <p class="small">Follow the daily tape in an RSS reader or use the JSON feed. Each edition also includes an email-ready copy.</p>
+  <h3 style="color:var(--paper);margin:6px 0 10px">Follow the daily tape.</h3>
+  <p class="small">Read it in an RSS reader or use the JSON feed. Each edition also includes an email-ready copy.</p>
   <div class="buttons mt">
     <a href="../../feed.xml" class="btn main">RSS Feed (Email / Readers) ↗</a>
     <a href="../../feed.json" class="btn">JSON Feed ↗</a>
@@ -656,12 +664,16 @@ def rebuild_index_and_feeds():
             f'</div></article>'
         )
     idx_html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Tape Archive | Frog Finance</title>
-<meta name="description" content="Daily Tezos NFT market tape, order-book depth, and 2027 Anybody Street yardsticks from Frog Finance.">
+<title>Tezos NFT Tape: Froggos, Tezzardz, Ottez, NEONZ | Frog Finance</title>
+<meta name="description" content="Lowest asks, owners and new sales for Froggos, Tezzardz, Ottez and NEONZ on Tezos, with every edition and its data. We hold positions. Not financial advice.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Frog Finance"><meta property="og:url" content="{SITE_URL}/daily/">
+<meta property="og:title" content="The daily tape"><meta property="og:description" content="Lowest asks, owners and new sales for four Tezos portrait sets.">
+<meta property="og:image" content="https://frogfinance.fun/04-advertising/display/office-screen-1920x1080.png"><meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE_URL}/daily/">
 <link rel="alternate" type="application/rss+xml" title="Frog Finance Daily RSS" href="../feed.xml">
 <link rel="alternate" type="application/feed+json" title="Frog Finance Daily JSON Feed" href="../feed.json">
-<link rel="icon" href="../03-identity/monogram-ink.svg"><link rel="stylesheet" href="../03-identity/edition.css"></head><body>
+{breadcrumbs('Daily tape', 'daily')}
+<link rel="icon" href="../favicon.png" type="image/png" sizes="144x144"><link rel="stylesheet" href="../03-identity/edition.css"></head><body>
 <div class="tick"></div>
 <header class="hdr wrap"><a href="../index.html" class="brand"><img alt="Frog Finance" src="../03-identity/wordmark-ink.png"></a>
 <small class="edition">frogfinance.fun &nbsp; / &nbsp; Daily Tape</small>
@@ -669,7 +681,7 @@ def rebuild_index_and_feeds():
 <main><section class="wrap">
 <div class="label kicker"><span class="num">DAILY</span> Morning Tape &amp; Email Distribution</div>
 <h1>The daily <em>tape.</em></h1>
-<p class="stand mt">On-chain Tezos portrait checks, Froggos order-book archaeology, and Anybody Street yardsticks — published every morning to web, email HTML, RSS 2.0, and JSON Feed 1.1.</p>
+<p class="stand mt">On-chain Tezos portrait checks, Froggos order-book archaeology, and Anybody Street yardsticks. Each edition comes as a web page, email HTML, RSS 2.0 and JSON Feed 1.1.</p>
 <div class="buttons mt">
   <a href="{latest["date"]}/index.html" class="btn main">Latest: {latest["date"]} →</a>
   <a href="../return/index.html#daily" class="btn">Who came back? →</a>
@@ -680,7 +692,7 @@ def rebuild_index_and_feeds():
   <a href="latest.json" class="btn">latest.json ↓</a>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px">
-  <div style="background:var(--ink);color:var(--paper);padding:18px;border-top:4px solid var(--heat)"><div class="label" style="color:var(--aqua)">01 / Inbox Email</div><p class="fine" style="margin-top:8px">Plug <a href="../feed.xml" style="color:var(--aqua)">frogfinance.fun/feed.xml</a> into Buttondown, Mailchimp, Substack, or Follow.it for automatic morning delivery, or send each day’s inline-CSS <a href="{latest["date"]}/email.html" style="color:var(--aqua)">email.html</a> directly.</p></div>
+  <div style="background:var(--ink);color:var(--paper);padding:18px;border-top:4px solid var(--heat)"><div class="label" style="color:var(--aqua)">01 / Inbox Email</div><p class="fine" style="margin-top:8px">Plug <a href="../feed.xml" style="color:var(--aqua)">frogfinance.fun/feed.xml</a> into Buttondown, Mailchimp, Substack, or Follow.it for automatic delivery, or send each day’s inline-CSS <a href="{latest["date"]}/email.html" style="color:var(--aqua)">email.html</a> directly.</p></div>
   <div style="background:var(--ink);color:var(--paper);padding:18px;border-top:4px solid var(--cobalt)"><div class="label" style="color:var(--aqua)">02 / RSS &amp; Newsreaders</div><p class="fine" style="margin-top:8px">Full inline edition embedded in <a href="../feed.xml" style="color:var(--aqua)">feed.xml</a> (RSS 2.0 + content:encoded) for Feedbin, NetNewsWire, Reeder, and Readwise Reader.</p></div>
   <div style="background:var(--ink);color:var(--paper);padding:18px;border-top:4px solid var(--aqua)"><div class="label" style="color:var(--aqua)">03 / Agents &amp; Sparrow</div><p class="fine" style="margin-top:8px">Machine-readable <a href="../feed.json" style="color:var(--aqua)">feed.json</a> (JSON Feed 1.1) and <a href="latest.json" style="color:var(--aqua)">daily/latest.json</a> structured market snapshots for bots, desks, and PointCast.</p></div>
 </div>
@@ -816,10 +828,10 @@ def rebuild_index_and_feeds():
     })
     jfeed = {
         "version": "https://jsonfeed.org/version/1.1",
-        "title": "Frog Finance — Daily Market Tape",
-        "home_page_url": f"{SITE_URL}/daily/",
+        "title": "Frog Finance",
+        "home_page_url": f"{SITE_URL}/",
         "feed_url": f"{SITE_URL}/feed.json",
-        "description": "Digital markets, as told by frogs. Daily Tezos NFT market tape, order-book checks, and 2027 Anybody Street yardsticks.",
+        "description": "Digital markets, as told by frogs. Every issue, the daily Tezos tape and the morning wire from Office Noun.",
         "icon": f"{SITE_URL}/03-identity/monogram-ink.png",
         "items": jf_items,
     }

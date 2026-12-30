@@ -24,4 +24,6 @@
 
 Run `python3 scripts/returning.py` to rebuild the 123-row interactive ledger from the Issue 01 CSV. The monthly samples end on the 28th at 20:43 UTC. The daily comparison separately uses adjacent 28-day periods, open on the left and closed on the right. Each daily release saves the matched transfers in `daily/YYYY-MM-DD/return.json`. The latest is at [daily/return.json](https://frogfinance.fun/daily/return.json). A dated archive for Dec 29 preserves the Daily 02 cutoff without changing that issue’s text.
 
+Run `python3 scripts/build_discovery.py` after rebuilding both archives to refresh the guide, robots.txt and HTML sitemap entries.
+
 Run `python3 -m unittest discover -s scripts` for offline checks. With Python 3.12, the scheduled workflow builds both editions and the feeds before pushing and requesting the branch-based Pages build. The press layout in `return/share.html` renders at 1200 × 630 using the unmodified portrait of Froggos #2379 by lucas.
