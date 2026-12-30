@@ -2,8 +2,9 @@ name: Frog Finance Daily Tape & Morning Wire
 
 on:
   schedule:
-    # 7:00 AM Pacific (PST) / 15:00 UTC every morning
-    - cron: '0 15 * * *'
+    # Asked for at 08:17 UTC. GitHub often starts scheduled jobs hours late, and an edition is dated in UTC,
+    # so an early ask keeps a late start on the same day.
+    - cron: '17 8 * * *'
   workflow_dispatch:
 
 permissions:
