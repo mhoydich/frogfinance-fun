@@ -27,7 +27,15 @@ DAILY = ROOT / "daily"
 DAILY.mkdir(parents=True, exist_ok=True)
 
 SITE_URL = "https://frogfinance.fun"
-FEATURE = {
+FEATURES = [{
+    "url": SITE_URL + "/crowd/",
+    "title": "How many people? 450,000 wallets a day. Maybe 175,000 people.",
+    "date_published": "2026-12-30T19:15:00Z",
+    "image": SITE_URL + "/crowd/card.png",
+    "summary": ("About 450,000 wallets a day trade on pump.fun. Our best guess is that about 175,000 people trade "
+                "memecoins, and it could be anywhere from 85,000 to 400,000. Change our assumptions and see your own number. "
+                "We made $OFFICENOUN on pump.fun, hold some and earn fees. Not financial advice."),
+}, {
     "url": SITE_URL + "/return/",
     "title": "Who came back? Five addresses returned. One made 30 of their 37 purchases.",
     "date_published": "2026-12-30T02:17:00Z",
@@ -35,6 +43,10 @@ FEATURE = {
     "summary": ("Office Noun was the buyer in 18 of the 85 sales in our December sample. Excluding our purchases "
                 "and three immediate resales left 64 purchases by 14 outside addresses. "
                 "Five also bought in October or November. Follow all 123 receipts across the three samples."),
+}]
+FEATURE_EXTRAS = {
+    SITE_URL + "/crowd/": ("Froggos #1916 by lucas. 450,000 wallets a day, maybe 175,000 people.", "Make your own guess"),
+    SITE_URL + "/return/": ("Froggos #2379 by lucas. One address made 30 of 64 outside purchases.", "Explore the ledger"),
 }
 
 
@@ -681,15 +693,18 @@ def rebuild_index_and_feeds():
     (DAILY / "index.html").write_text(idx_html, encoding="utf-8")
 
     # RSS 2.0 (feed.xml) — Master Feed: Daily NFT Tape + Morning Wire (Pump.fun & Coins) + Issue 01!
-    feature_date = utc(FEATURE["date_published"])
-    rss_entries = [(feature_date, f"""  <item>
-    <title>{esc(FEATURE['title'])}</title>
-    <link>{FEATURE['url']}</link>
-    <guid isPermaLink="true">{FEATURE['url']}</guid>
+    rss_entries = []
+    for feature in FEATURES:
+        feature_date = utc(feature["date_published"])
+        alt, label = FEATURE_EXTRAS[feature["url"]]
+        rss_entries.append((feature_date, f"""  <item>
+    <title>{esc(feature['title'])}</title>
+    <link>{feature['url']}</link>
+    <guid isPermaLink="true">{feature['url']}</guid>
     <pubDate>{format_datetime(feature_date)}</pubDate>
-    <description>{esc(FEATURE['summary'])}</description>
-    <content:encoded><![CDATA[<a href="{FEATURE['url']}"><img src="{FEATURE['image']}" alt="Froggos #2379 by lucas. One address made 30 of 64 outside purchases." style="max-width:100%"></a><p>{esc(FEATURE['summary'])}</p><a href="{FEATURE['url']}">Explore the ledger</a>]]></content:encoded>
-  </item>""")]
+    <description>{esc(feature['summary'])}</description>
+    <content:encoded><![CDATA[<a href="{feature['url']}"><img src="{feature['image']}" alt="{esc(alt)}" style="max-width:100%"></a><p>{esc(feature['summary'])}</p><a href="{feature['url']}">{esc(label)}</a>]]></content:encoded>
+  </item>"""))
     for e in entries:
         dt = datetime.fromisoformat(e["fetched_utc"].replace("Z", "+00:00"))
         pub = format_datetime(dt)
@@ -750,8 +765,8 @@ def rebuild_index_and_feeds():
     (ROOT / "feed.xml").write_text(rss_xml, encoding="utf-8")
 
     # JSON Feed 1.1 (feed.json) — Master Feed
-    jf_items = [{**FEATURE, "id": FEATURE["url"], "content_text": FEATURE["summary"],
-                 "authors": [{"name": "Frog Finance", "url": SITE_URL}]}]
+    jf_items = [{**feature, "id": feature["url"], "content_text": feature["summary"],
+                 "authors": [{"name": "Frog Finance", "url": SITE_URL}]} for feature in FEATURES]
     for we in wire_entries:
         wlink = f"{SITE_URL}/wire/{we['date']}/"
         witem = {

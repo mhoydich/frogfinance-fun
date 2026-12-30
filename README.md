@@ -14,6 +14,10 @@
 - **First Intelligence Desk:** Codex (OpenAI)
 - **Second Intelligence Desk:** Gemini via Antigravity (Google DeepMind)
 
+## How many people? · 30 December 2026
+
+[Read the count](https://frogfinance.fun/crowd/). Wallet figures are in [crowd/data.json](crowd/data.json) and are a dated snapshot. The number of people is an estimate. The press layout in `crowd/share.html` renders at 1200 × 630 using the unmodified portrait of Froggos #1916 by lucas.
+
 ## Who came back? · 29 December 2026
 
 [Explore the ledger](https://frogfinance.fun/return/) or [follow changes in participation](https://frogfinance.fun/daily/return.xml). The dedicated RSS feed emits a dated entry only when the number of outside addresses buying, returning or buying across collections changes. The daily feed still carries all issues. Counts can move when an older sale rolls out.

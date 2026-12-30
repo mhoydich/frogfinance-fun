@@ -7,6 +7,21 @@
   "icon": "https://frogfinance.fun/03-identity/monogram-ink.png",
   "items": [
     {
+      "url": "https://frogfinance.fun/crowd/",
+      "title": "How many people? 450,000 wallets a day. Maybe 175,000 people.",
+      "date_published": "2026-12-30T19:15:00Z",
+      "image": "https://frogfinance.fun/crowd/card.png",
+      "summary": "About 450,000 wallets a day trade on pump.fun. Our best guess is that about 175,000 people trade memecoins, and it could be anywhere from 85,000 to 400,000. Change our assumptions and see your own number. We made $OFFICENOUN on pump.fun, hold some and earn fees. Not financial advice.",
+      "id": "https://frogfinance.fun/crowd/",
+      "content_text": "About 450,000 wallets a day trade on pump.fun. Our best guess is that about 175,000 people trade memecoins, and it could be anywhere from 85,000 to 400,000. Change our assumptions and see your own number. We made $OFFICENOUN on pump.fun, hold some and earn fees. Not financial advice.",
+      "authors": [
+        {
+          "name": "Frog Finance",
+          "url": "https://frogfinance.fun"
+        }
+      ]
+    },
+    {
       "url": "https://frogfinance.fun/return/",
       "title": "Who came back? Five addresses returned. One made 30 of their 37 purchases.",
       "date_published": "2026-12-30T02:17:00Z",

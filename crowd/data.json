@@ -1,0 +1,76 @@
+{
+  "schema": "frogfinance.crowd/v1",
+  "date": "2026-12-30",
+  "unit": "wallets trading per day unless stated",
+  "pump_wallets": {
+    "2026-12-29": 452329,
+    "avg_dec_23_29": 460283,
+    "avg_dec_1_29": 504379,
+    "avg_november": 541382,
+    "avg_october": 700255
+  },
+  "apps_2026_12_29": [
+    [
+      "pump.fun app",
+      42215,
+      "pumpapp"
+    ],
+    [
+      "fomo",
+      39840,
+      "fomo"
+    ],
+    [
+      "Axiom",
+      38713,
+      "axiom"
+    ],
+    [
+      "GMGN",
+      22143,
+      "gmgn"
+    ],
+    [
+      "Terminal",
+      10409,
+      "terminal"
+    ],
+    [
+      "BasedBot",
+      3971,
+      "basedbot"
+    ],
+    [
+      "Trojan",
+      1676,
+      "trojan"
+    ],
+    [
+      "Maestro",
+      871,
+      "maestro"
+    ],
+    [
+      "Photon",
+      427,
+      "photon"
+    ],
+    [
+      "BONKbot",
+      408,
+      "bonkbot"
+    ]
+  ],
+  "people_trading_estimate": {
+    "low": 85000,
+    "base": 175000,
+    "high": 400000
+  },
+  "people_trading_or_browsing_estimate": {
+    "low": 110000,
+    "base": 300000,
+    "high": 770000
+  },
+  "base_formula": "460283 * 0.50 / 1.5 * 1.15",
+  "note": "Wallets are measured by third parties. People are our estimate. The human share, wallets per person and off-pump allowance are assumptions."
+}
