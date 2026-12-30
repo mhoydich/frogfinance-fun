@@ -7,6 +7,21 @@
   "icon": "https://frogfinance.fun/03-identity/monogram-ink.png",
   "items": [
     {
+      "url": "https://frogfinance.fun/return/",
+      "title": "Who came back? Five addresses returned. One made 30 of their 37 purchases.",
+      "date_published": "2026-12-30T02:17:00Z",
+      "image": "https://frogfinance.fun/return/card.png",
+      "summary": "Office Noun was the buyer in 18 of the 85 sales in our December sample. Excluding our purchases and three immediate resales left 64 purchases by 14 outside addresses. Five also bought in October or November. Follow all 123 receipts across the three samples.",
+      "id": "https://frogfinance.fun/return/",
+      "content_text": "Office Noun was the buyer in 18 of the 85 sales in our December sample. Excluding our purchases and three immediate resales left 64 purchases by 14 outside addresses. Five also bought in October or November. Follow all 123 receipts across the three samples.",
+      "authors": [
+        {
+          "name": "Frog Finance",
+          "url": "https://frogfinance.fun"
+        }
+      ]
+    },
+    {
       "id": "https://frogfinance.fun/wire/2026-12-29/",
       "url": "https://frogfinance.fun/wire/2026-12-29/",
       "title": "Frog Finance Morning Wire No. 01 (2026-12-29): Five desks. $6.84K real SOL. $294.87 real ETH.",
@@ -51,6 +66,22 @@
           "fresh_order_depth_total": 18,
           "reply_in_brick_outside": 0,
           "reply_in_brick_total": 13
+        },
+        "returning": {
+          "schema": "frogfinance.return/v1",
+          "prior_start_exclusive": "2026-11-03T23:43:52.319475Z",
+          "current_start_exclusive": "2026-12-01T23:43:52.319475Z",
+          "through_inclusive": "2026-12-29T23:43:52.319475Z",
+          "prior_addresses": 9,
+          "addresses": 14,
+          "returning": 2,
+          "purchases": 64,
+          "returning_purchases": 2,
+          "largest_count": 30,
+          "multiple_sets": 1,
+          "raw_purchases": 85,
+          "office_purchases": 18,
+          "outside_onward": 3
         },
         "peers": [
           {

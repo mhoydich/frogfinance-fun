@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who came back? · Frog Finance</title>
+<meta name="description" content="Five outside addresses returned in December. One made 30 of their 37 purchases. Trace every sale in four Tezos portrait collections, then check the daily count.">
+<link rel="canonical" href="https://frogfinance.fun/return/">
+<link rel="icon" href="../03-identity/monogram-ink.svg">
+<link rel="alternate" type="application/rss+xml" href="../daily/return.xml" title="Who came back? Changes only">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Frog Finance">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who came back?">
+<meta property="og:description" content="We were the buyer in 18 of 85 sales. Take us out and follow the other buyers across three months of Tezos portraits.">
+<meta property="og:url" content="https://frogfinance.fun/return/">
+<meta property="og:image" content="https://frogfinance.fun/return/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Froggos #2379 by lucas alongside a grid of 64 outside purchases. A single buyer address made 30.">
+<link rel="stylesheet" href="../03-identity/palette.css">
+<link rel="stylesheet" href="report.css">
+<script src="ledger.js" defer></script>
+<script src="report.js" defer></script>
+</head>
+<body>
+<header class="frame">
+<a href="../index.html"><img src="../03-identity/wordmark-ink.png" alt="Frog Finance"></a>
+<nav><a href="#ledger">Receipts</a><a href="#daily">Daily count</a><a href="../feed.xml">RSS ↗</a></nav>
+</header>
+<main>
+<section class="hero frame">
+<div>
+<div class="slug"><i></i> Follow-up &nbsp; / &nbsp; 29 Dec 2026</div>
+<h1>Who came<br><em>back?</em></h1>
+<p class="deck">Five outside addresses returned in December. One made 30 of their 37 purchases.</p>
+<p>Our publisher, Office Noun, was the buyer in 18 of the 85 sales we covered in <a href="../01-research/Frog-Finance-No-01.pdf">Issue 01</a>. We took our two wallets out of the count and followed the buyers across four Tezos portrait collections.</p>
+<a class="jump" href="#ledger">Check the numbers <span>↓</span></a>
+</div>
+<figure>
+<div class="portrait"><img src="../07-production/originals/froggos/f2379.png" alt="A blue frog with red eyes, peach belly and a row of small horns against a clay background." width="1000" height="1000"></div>
+<figcaption><a href="https://objkt.com/tokens/KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD/2379">Froggos #2379 ↗</a><a href="https://officenoun.xyz/by/lucas/">Art by lucas ↗</a></figcaption>
+</figure>
+</section>
+<div class="dark">
+<section class="frame story">
+<div>
+<div class="slug">01 &nbsp; / &nbsp; December 1–28</div>
+<h2>One address.<br><em>Thirty portraits.</em></h2>
+<p>In October, the address ending in <a href="https://tzkt.io/tz1eA9YPq61zT1D5xmQNJGe3JGYZee61Zeim">61Zeim</a> bought one NEONZ. In December, it bought 30 across seven days from 16 seller addresses. Only one other outside address bought a NEONZ in our December sample.</p>
+<p>Across the four collections, the number of outside buyer addresses went from 15 in October to 14 in December. The number of purchases more than doubled, from 28 to 64.</p>
+</div>
+<figure class="mosaic">
+<div class="slug">Each square is one outside purchase</div>
+<div class="tiles" aria-hidden="true"></div>
+<figcaption><div><i></i> Returning address …61Zeim <b>30</b></div><div><i></i> Four other returning addresses <b>7</b></div><div><i></i> Nine absent from earlier samples <b>27</b></div></figcaption>
+</figure>
+</section>
+</div>
+<section class="frame story example">
+<div><div class="slug">02 &nbsp; / &nbsp; A closer look</div>
+<h2>One frog.<br><em>Two sales.</em></h2>
+<p>Froggos #2379 changed hands twice in a single <a href="https://tzkt.io/oouXxCuM9XptSotYeJXkEaTbjPXvqbnF11TTMjG3C8vYewbkHUm">December 28 operation</a>. An address bought it for 3.995 tez and immediately sold it to us for 9.05 tez. Counting the first sale as independent demand would make our own purchase look like someone else’s vote for frogs.</p></div>
+<div>
+<ol class="steps">
+<li><b>85</b><span>Recorded sales<small>Four collections in December</small></span></li>
+<li><b>−18</b><span>Office Noun purchases<small>Our two disclosed wallets</small></span></li>
+<li><b>−3</b><span>Purchases resold in the same operation<small>#2379 and NEONZ <a href="https://tzkt.io/oohRMQjGctz5hS5BXFVcYSpZTcDmbyFxKPReF7hwJ3AEdgaiLXH">#5221</a> and <a href="https://tzkt.io/oojuqtGVVzouUZjYzkW3wjQ9UHbUxfkd8UJXXWJaWqVJ3JMirFy">#5222</a></small></span></li>
+<li><b>64</b><span>Outside purchases<small>14 addresses · 63 distinct portraits</small></span></li>
+</ol>
+</div>
+</section>
+<section id="ledger" class="frame">
+<div class="slug">03 &nbsp; / &nbsp; Interactive ledger</div>
+<h2>Count it <em>your way.</em></h2>
+<p>Choose what to count. Select a month, then open any address to see its purchases. Each sample runs from the 1st at 00:00 through the 28th at 20:43 UTC in 2026.</p>
+<noscript><p>Enable JavaScript for the controls or <a href="../01-research/portrait-sales.csv">read all 123 transactions in the CSV</a>.</p></noscript>
+<div id="interactive" hidden>
+<div class="controls"><div id="lenses" role="group" aria-label="Purchases to include">
+<button data-mode="all">All sales</button>
+<button data-mode="exclude">Without us</button>
+<button data-mode="outside">Outside purchases</button>
+<button data-mode="trim">Also drop top buyer</button>
+</div>
+<label><span class="visually">Collection</span><select id="set"><option value="all">All four collections</option><option>Froggos</option><option>NEONZ</option><option>Ottez</option><option>Tezzardz</option></select></label>
+</div>
+<p id="definition"></p>
+<div class="chart">
+<div class="line heads"><span>2026</span><span>Purchases</span><span>Addresses</span><span></span></div>
+<div id="months"></div>
+</div>
+<div class="details-head"><h3 id="selection" aria-live="polite"></h3><button id="copy">Copy view link ↗</button></div>
+<div id="buyers"></div>
+</div>
+<div class="under"><a href="../01-research/portrait-sales.csv" download>All 123 sales · CSV ↓</a><a href="card.png" download>Share card ↓</a><a href="post.txt">Post text ↗</a><a href="#method">How we counted ↓</a></div>
+</section>
+<section class="frame story reading">
+<div><div class="slug">04 &nbsp; / &nbsp; The editor’s read</div><h2>Seven sales.<br><em>Seven addresses.</em></h2></div>
+<div><p>Tezzardz had seven outside purchases on seven different dates, each by a different address. That’s a better starting point for a story about a wider audience than the 18 outside Froggos purchases, split between just two addresses.</p>
+<p>Neither Froggos address appeared in our earlier samples. I’d watch for those two to buy again, and for a third to join them. Only one December address bought across collections. It picked up both NEONZ and Tezzardz.</p>
+<p><strong>What would change our view in 2027?</strong> More returning addresses across several collections, even after we set the busiest buyer aside. Until then, three times as many sales is a story about how often a few addresses bought.</p></div>
+</section>
+<div class="dark">
+<section id="daily" class="frame story">
+<div><div class="slug"><i></i> The daily count &nbsp; / &nbsp; 28 days</div><h2>Did they<br><em>buy again?</em></h2>
+<p>This shorter test compares consecutive 28-day periods. The feature above looks back across two earlier monthly samples, including October. That’s why the counts can differ.</p>
+<p><a href="../daily/return.xml">Follow changes by RSS</a> to hear when the number of outside addresses buying, returning or buying across collections changes. Older purchases dropping out of the window can also move the count.</p></div>
+<div><div id="rolling" aria-live="polite"><p>See the <a href="../daily/return.json">latest dated comparison and receipts</a>.</p></div>
+<div class="under"><a href="../daily/index.html">Daily archive →</a><a href="../daily/return.json">Data ↓</a><a href="../daily/return.xml">Changes only · RSS ↗</a></div></div>
+</section></div>
+<section class="frame story method" id="method">
+<div><div class="slug">Sources &amp; limits</div><h2>How we<br><em>counted.</em></h2></div>
+<div>
+<p><b>What we can see.</b> We matched objkt listing sales and accepted offers to <a href="https://api.tzkt.io/">TzKT</a> transfers by contract, token, UTC time and recipient. We count purchases in any currency. Transfers alone can be gifts. A single address can represent several people, and one person can use several addresses.</p>
+<p><b>Outside purchases.</b> We exclude buys by Office Noun wallets <a href="https://tzkt.io/tz1QUMmgeZiPqULEiWDzoW6nB3P58HPy5UoH">…Py5UoH</a> and <a href="https://tzkt.io/tz1UWibBbQXvuSkThsLUGAaL4R5j7X3PSCKj">…3PSCKj</a>. Using transfer order, we also exclude a purchase when its buyer is the next seller of that token within the same operation. We do not infer who controls other addresses.</p>
+<p><b>Returning.</b> An address bought in the selected sample and an earlier sample across any of the four sets, using the same filter. Gaps between samples are unobserved. An address absent from the earlier samples may have bought before.</p>
+<p><b>Disclosure.</b> Office Noun publishes Frog Finance and collects works covered here. Art by <a href="https://x.com/licas33gb">lucas</a>. Research and interactive analysis by the Frog Finance desk with Codex. No artist endorsement implied.</p>
+</div></section>
+</main>
+<footer class="frame"><a href="../index.html">Frog Finance</a><a href="../desk/index.html">Issue 01 desk</a><a href="https://officenoun.xyz/">Office Noun ↗</a></footer>
+</body>
+</html>

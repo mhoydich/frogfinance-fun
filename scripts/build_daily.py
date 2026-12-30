@@ -8,32 +8,48 @@ Fetches live public Tezos (objkt + TzKT) and Anybody Street data, writes:
   - daily/YYYY-MM-DD/email.txt       (plain-text email edition)
   - daily/YYYY-MM-DD/post.txt        (<=280 char social/Shortwave/Loom dispatch)
   - daily/index.html                 (daily archive & subscription hub)
+  - daily/return.json                (rolling windows and transfer receipts)
   - daily/latest.json                (latest structured market snapshot)
   - feed.xml                         (RSS 2.0 feed for email & RSS readers)
   - feed.json                        (JSON Feed 1.1 for agents & Sparrow)
 """
 from __future__ import annotations
-import json, os, sys, urllib.request
-from datetime import datetime, timezone, timedelta
+import json, os, sys, time, urllib.error, urllib.request
+from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape as esc
 from pathlib import Path
+from participation import participation_feed
+from returning import CONTRACTS, OFFICE_WALLETS, brief, fetch_window, utc
 
 ROOT = Path(os.environ.get("FF_SITE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 DAILY = ROOT / "daily"
 DAILY.mkdir(parents=True, exist_ok=True)
 
 SITE_URL = "https://frogfinance.fun"
-OFFICE_WALLETS = {
-    "tz1QUMmgeZiPqULEiWDzoW6nB3P58HPy5UoH",
-    "tz1UWibBbQXvuSkThsLUGAaL4R5j7X3PSCKj",
+FEATURE = {
+    "url": SITE_URL + "/return/",
+    "title": "Who came back? Five addresses returned. One made 30 of their 37 purchases.",
+    "date_published": "2026-12-30T02:17:00Z",
+    "image": SITE_URL + "/return/card.png",
+    "summary": ("Office Noun was the buyer in 18 of the 85 sales in our December sample. Excluding our purchases "
+                "and three immediate resales left 64 purchases by 14 outside addresses. "
+                "Five also bought in October or November. Follow all 123 receipts across the three samples."),
 }
-CONTRACTS = {
-    "Froggos": "KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD",
-    "Tezzardz": "KT1LHHLso8zQWQWg1HUukajdxxbkGfNoHjh6",
-    "Ottez": "KT1L7GvUxZH5tfa6cgZKnH6vpp2uVxnFVHKu",
-    "NEONZ": "KT1MsdyBSAMQwzvDH4jt2mxUKJvBSWZuPoRJ",
-}
+
+
+def read_public_json(req):
+    # All requests in this reader are read-only, including the objkt GraphQL queries.
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as response:
+                return json.load(response)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt == 2 or (isinstance(exc, urllib.error.HTTPError)
+                                and exc.code not in (408, 429, 500, 502, 503, 504)):
+                raise
+            time.sleep(2 ** (attempt + 1))
+
 
 def gql(query: str) -> dict:
     req = urllib.request.Request(
@@ -41,13 +57,14 @@ def gql(query: str) -> dict:
         data=json.dumps({"query": query}).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "FrogFinanceDaily/1.0"},
     )
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return json.loads(r.read().decode())
+    result = read_public_json(req)
+    if result.get("errors"):
+        raise ValueError("Incomplete response from objkt")
+    return result
 
 def get_json(url: str) -> dict | list:
     req = urllib.request.Request(url, headers={"User-Agent": "FrogFinanceDaily/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read().decode())
+    return read_public_json(req)
 
 def fetch_live(since_iso: str) -> dict:
     out = {"fetched_utc": datetime.now(timezone.utc).isoformat(), "since_utc": since_iso}
@@ -59,19 +76,14 @@ def fetch_live(since_iso: str) -> dict:
     out["froggos_asks"] = gql(
         '{token(where:{fa_contract:{_eq:"KT1QqTVamPvqEHMCKkzvYN8mxsxCCYjQKsdD"},lowest_ask:{_is_null:false}},order_by:{lowest_ask:asc},limit:100){token_id lowest_ask listings_active(order_by:{price_xtz:asc}){id price_xtz seller_address timestamp}}}'
     )
-    out["new_sales"] = {}
-    out["tzkt_new"] = {}
-    for name, c in CONTRACTS.items():
-        out["new_sales"][name] = gql(
-            f'{{listing_sale(where:{{token:{{fa_contract:{{_eq:"{c}"}}}},timestamp:{{_gt:"{since_iso}"}}}},order_by:{{timestamp:asc}},limit:200){{id amount buyer_address seller_address price_xtz timestamp ophash listing{{id timestamp price_xtz currency{{symbol decimals}}}} token{{token_id}}}} offer_sale(where:{{token:{{fa_contract:{{_eq:"{c}"}}}},timestamp:{{_gt:"{since_iso}"}}}},order_by:{{timestamp:asc}},limit:200){{id buyer_address seller_address price_xtz timestamp ophash token{{token_id}}}}}}'
+    out["new_sales"], out["tzkt_new"], out["returning"] = fetch_window(
+        gql, get_json, utc(since_iso), utc(out["fetched_utc"]))
+    try:
+        out["dream35"] = gql(
+            '{token(where:{fa_contract:{_eq:"KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton"},token_id:{_eq:"756917"}}){token_id name supply lowest_ask listings_active{id price_xtz seller_address timestamp}}}'
         )
-        qs = urllib.request.quote(since_iso)
-        out["tzkt_new"][name] = get_json(
-            f"https://api.tzkt.io/v1/tokens/transfers?token.contract={c}&timestamp.gt={qs}&sort.desc=id&limit=200&select=id,timestamp,token.tokenId,from.address,to.address,transactionId"
-        )
-    out["dream35"] = gql(
-        '{token(where:{fa_contract:{_eq:"KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton"},token_id:{_eq:"756917"}}){token_id name supply lowest_ask listings_active{id price_xtz seller_address timestamp}}}'
-    )
+    except (OSError, ValueError):
+        out["dream35"] = {}
     try:
         out["xtz_quote"] = get_json("https://api.tzkt.io/v1/quotes/last")
     except Exception:
@@ -79,7 +91,7 @@ def fetch_live(since_iso: str) -> dict:
     try:
         out["anybody_street"] = get_json("https://officenoun.xyz/lot/street.json")
     except Exception:
-        out["anybody_street"] = {"buildings": []}
+        out["anybody_street"] = None
     return out
 
 def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> dict:
@@ -90,8 +102,8 @@ def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> d
     xtz_level = raw.get("xtz_quote", {}).get("level")
 
     fa_by_name = {}
-    for row in raw["fa"]["data"]["fa"]:
-        fa_by_name[row["name"]] = row
+    for name, contract in CONTRACTS.items():
+        fa_by_name[name] = next(row for row in raw["fa"]["data"]["fa"] if row["contract"] == contract)
 
     asks_raw = raw["froggos_asks"]["data"]["token"]
     asks = []
@@ -142,7 +154,7 @@ def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> d
             "collection": name,
             "contract": CONTRACTS[name],
             "items": fa.get("items", 0),
-            "owners": fa.get("owners", 0),
+            "owners": fa.get("owners"),
             "floor_tez": floor_tez,
             "floor_usd": round(floor_tez * xtz_usd, 2) if xtz_usd else None,
             "fills_since": len(fills),
@@ -157,9 +169,11 @@ def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> d
 
     d35_list = raw.get("dream35", {}).get("data", {}).get("token") or []
     d35 = d35_list[0] if d35_list else {}
-    d35_listed = bool(d35.get("lowest_ask"))
+    d35_listed = bool(d35.get("lowest_ask")) if d35 else None
 
-    buildings = (raw.get("anybody_street") or {}).get("buildings") or []
+    buildings = (raw.get("anybody_street") or {}).get("buildings")
+    street_known = isinstance(buildings, list)
+    buildings = buildings if street_known else []
     house_authors = {"the office", "the front desk", "office noun"}
     outside_buildings = [b for b in buildings if (b.get("by") or "").strip().lower() not in house_authors]
 
@@ -170,24 +184,27 @@ def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> d
     window_short = "Fills Since Issue 01" if is_day_one else "New Fills"
 
     if total_fills == 0:
-        headline = f"Zero fills. {asks_2022} asks from 2022." if asks_2022 != 18 else "Zero fills. Eighteen 2022 asks."
-        dek = f"Across the {hours:.1f} hours {window_phrase}, not a single token traded across Froggos, Tezzardz, Ottez, or NEONZ — and {asks_2022} of {len(asks)} active Froggos listings still date to 2022."
-        lead_take = (
-            "When the house wallet stops typing, the tape goes completely quiet. "
-            f"Over the {hours:.1f} hours {window_phrase}, objkt and TzKT recorded zero sales and zero transfers across all four classic Tezos portrait collections. "
-            f"Froggos held at a {frog_row['floor_tez']:g}-tez floor (${frog_row['floor_usd']:.2f} at today's ${xtz_usd:.4f} XTZ spot) and {frog_row['owners']} owners. "
-            f"More telling: inspecting every active listing timestamp shows {asks_2022} of {len(asks)} resting asks ({round(100*asks_2022/len(asks),1) if asks else 0:.0f}%) were placed between January and June 2022. "
-            + ("Not one holder has stepped in with a fresh 2026 ask since the fivefold floor move." if fresh_asks == 0 else f"Only {fresh_asks} active asks were placed in 2026 or later.")
+        headline = "Four collections. No sales on objkt."
+        dek = f"Froggos, Tezzardz, Ottez and NEONZ went {hours:.1f} hours {window_phrase} without a recorded sale."
+    else:
+        headline = f"{render_count(total_fills, 'sale')}. {render_count(len(outside_buyers), 'outside buyer address', 'outside buyer addresses')}."
+        dek = (
+            f"In the {hours:.1f} hours {window_phrase}, Office Noun’s two disclosed wallets "
+            f"accounted for {office_fills} of {total_fills} purchases across Froggos, Tezzardz, Ottez and NEONZ."
+        )
+    transfers = [row["tzkt_transfers_since"] for row in peer_rows]
+    lead_take = (
+        f"TzKT recorded {render_count(sum(transfers), 'token transfer')} across the four collections. "
+        if None not in transfers else "Transfer counts are incomplete. "
+    )
+    lead_take += "Transfers can include gifts and moves between wallets. "
+    if asks:
+        lead_take += (
+            f"The lowest Froggos ask was {render_tez(asks[0]['price_tez'])}{render_usd_note(asks[0]['price_tez'] * xtz_usd if xtz_usd else None)}. "
+            f"The sample includes {render_count(asks_2022, 'ask')} from 2022 and {fresh_asks} from 2026 or later."
         )
     else:
-        headline = f"{total_fills} fills. {len(outside_buyers)} outside buyers."
-        dek = f"In the {hours:.1f} hours {window_phrase}, four classic Tezos portrait sets logged {total_fills} fills ({total_tez:.2f} tez) across {len(all_buyers)} buying addresses."
-        lead_take = (
-            f"Over the past {hours:.1f} hours, four Tezos portrait sets recorded {total_fills} fills worth {total_tez:.3f} tez across {len(all_buyers)} distinct buyer addresses "
-            f"({len(outside_buyers)} outside Office Noun's two disclosed wallets; {office_fills} fills from house wallets). "
-            f"Froggos sits at a {frog_row['floor_tez']:g}-tez floor (${frog_row['floor_usd']:.2f}) with {len(asks)} of {frog_row['items']} items listed, "
-            f"including {fresh_asks} placed in 2026 or later and {asks_2022} still resting from 2022."
-        )
+        lead_take += "The Froggos order book returned no active asks."
 
     return {
         "schema": "frogfinance.daily/v1",
@@ -201,6 +218,7 @@ def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> d
         "headline": headline,
         "dek": dek,
         "lead_take": lead_take,
+        "returning": {k: v for k, v in (raw.get("returning") or {}).items() if k != "receipts"},
         "xtz_usd": round(xtz_usd, 6),
         "xtz_block": xtz_level,
         "totals": {
@@ -228,31 +246,74 @@ def summarize(raw: dict, edition_date: str, since_iso: str, issue_num: int) -> d
         "streets": {
             "dream35_listed": d35_listed,
             "dream35_supply": d35.get("supply", 2),
-            "anybody_total": len(buildings),
-            "anybody_outside": len(outside_buildings),
+            "anybody_total": len(buildings) if street_known else None,
+            "anybody_outside": len(outside_buildings) if street_known else None,
             "anybody_latest": buildings[-1] if buildings else None,
         },
         "yardsticks": {
             "outside_breadth": len(outside_buyers),
             "fresh_order_depth_count": fresh_asks,
             "fresh_order_depth_total": len(asks),
-            "reply_in_brick_outside": len(outside_buildings),
-            "reply_in_brick_total": len(buildings),
+            "reply_in_brick_outside": len(outside_buildings) if street_known else None,
+            "reply_in_brick_total": len(buildings) if street_known else None,
         },
     }
+
+def render_count(n, noun, plural=None):
+    return f"{n:,} {noun if n == 1 else (plural or noun + 's')}" if n is not None else "—"
+
+def render_tez(value):
+    return f"{value:g} tez" if value is not None else "—"
+
+def render_usd_note(value):
+    return f" (${value:,.2f})" if value is not None else ""
+
+def render_spot(d):
+    if not d.get("xtz_usd"):
+        return "unavailable"
+    block = f" (TzKT block {d['xtz_block']})" if d.get("xtz_block") else ""
+    return f"${d['xtz_usd']:.4f}{block}"
+
+def render_tape_note(d):
+    t = d["totals"]
+    return (
+        f"Over {d['window_hours']:.1f} hours, objkt recorded {render_count(t['fills_since'], 'sale')} "
+        f"across {render_count(t['buyers_since'], 'buyer address', 'buyer addresses')}. "
+        f"Reported tez volume was {render_tez(t['tez_since'])}. The transfer count comes from TzKT."
+    )
+
+def render_book(fb):
+    if not fb["listed"]:
+        return "No active asks returned."
+    n = fb["below_200_count"]
+    if n:
+        text = (
+            f"{render_count(n, 'ask')} below 200 tez {'totals' if n == 1 else 'total'} "
+            f"{render_tez(fb['below_200_sum_tez'])}{render_usd_note(fb.get('below_200_sum_usd'))}."
+        )
+    else:
+        text = "No sampled ask falls below 200 tez."
+    if fb["cliff_asks_tez"]:
+        text += f" The first ask at or above that threshold is {render_tez(min(fb['cliff_asks_tez']))}."
+    if fb["oldest_ask_utc"] and fb["newest_ask_utc"]:
+        text += f" Listing dates range from {fb['oldest_ask_utc'][:10]} to {fb['newest_ask_utc'][:10]}."
+    return text
+
+def render_dream(st):
+    return {True: "listed", False: "unlisted", None: "status unavailable"}[st.get("dream35_listed")]
 
 def render_email_html(d: dict) -> str:
     """600px table-based, inline-CSS email safe for Apple Mail, Gmail, Outlook, Buttondown, Substack, Resend."""
     date_label = datetime.strptime(d["date"], "%Y-%m-%d").strftime("%a, %d %b %Y").upper()
     rows_html = ""
     for p in d["peers"]:
-        usd = f"${p['floor_usd']:.2f}" if p["floor_usd"] is not None else "—"
+        usd = f"${p['floor_usd']:.2f}" if p["floor_tez"] and p["floor_usd"] is not None else "—"
         rows_html += (
             f'<tr>'
             f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#0a1633;font-weight:bold;">{esc(p["collection"])}</td>'
-            f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Courier New,monospace;font-size:13px;color:#133fbd;text-align:right;font-weight:bold;">{p["floor_tez"]:g} tez</td>'
+            f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Courier New,monospace;font-size:13px;color:#133fbd;text-align:right;font-weight:bold;">{render_tez(p["floor_tez"] or None)}</td>'
             f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Courier New,monospace;font-size:12px;color:#485472;text-align:right;">{usd}</td>'
-            f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Courier New,monospace;font-size:13px;color:#0a1633;text-align:right;">{p["owners"]:,}</td>'
+            f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Courier New,monospace;font-size:13px;color:#0a1633;text-align:right;">{format(p["owners"], ",") if p["owners"] is not None else "—"}</td>'
             f'<td style="padding:10px 8px;border-bottom:1px solid #d4dde5;font-family:Courier New,monospace;font-size:13px;color:{"#ff542d" if p["fills_since"]==0 else "#133fbd"};text-align:right;font-weight:bold;">{p["fills_since"]}</td>'
             f'</tr>'
         )
@@ -262,10 +323,7 @@ def render_email_html(d: dict) -> str:
     url = f"{SITE_URL}/daily/{d['date']}/"
     latest_b = st.get("anybody_latest")
     latest_b_txt = f' (latest: #{latest_b["no"]} &ldquo;{esc(latest_b["name"])}&rdquo; by {esc(latest_b["by"])})' if latest_b else ""
-    if d.get("is_day_one") and d["peers"][1]["objkt_24h_tez"] > 0 and d["peers"][1]["fills_since"] == 0:
-        tape_note = f"Note: objkt's rolling 24h figure on Tezzardz ({d['peers'][1]['objkt_24h_tez']:g} tez) reflects #1967 filled on Dec 28 at 17:39 UTC (before Issue 01 closed). Verified fills since Issue 01: {d['totals']['fills_since']}."
-    else:
-        tape_note = f"Verified objkt + TzKT fills across all four collections in this {d['window_hours']:.1f}h window: {d['totals']['fills_since']} ({d['totals']['tez_since']:g} tez; {d['totals']['outside_buyers_since']} outside buyers)."
+    tape_note = render_tape_note(d)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frog Finance Daily · No. {d["issue_number"]:02d} · {esc(d["date"])}</title>
@@ -289,8 +347,9 @@ def render_email_html(d: dict) -> str:
   <tr><td class="em-pad" style="padding:24px 28px 10px;">
     <div style="font-family:Courier New,monospace;font-size:11px;font-weight:bold;color:#133fbd;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">01 / THE OPENING READ</div>
     <p style="margin:0 0 16px;font-family:Georgia,Times New Roman,serif;font-size:15px;line-height:1.6;color:#0a1633;">{esc(d["lead_take"])}</p>
+    <p style="margin:0 0 18px;font:15px/1.55 Georgia,serif;color:#0a1633;"><a style="color:#133fbd" href="{SITE_URL}/return/#daily"><b>Who came back?</b></a> {esc(brief(d.get("returning")))}</p>
     <p style="margin:0 0 18px;font-family:Courier New,monospace;font-size:12px;line-height:1.5;color:#485472;background-color:#edf4f7;padding:12px 14px;border-left:4px solid #ff542d;">
-      <strong>DISCLOSURE:</strong> Office Noun runs Frog Finance and holds 18 Froggos, 51 Dream Street works, 35 Turf plots, and Tezzardz #1188. XTZ spot: <strong>${d["xtz_usd"]:.4f}</strong> (TzKT block {d["xtz_block"]}). Window: {esc(d["since_utc"][:16])}Z &rarr; {esc(d["fetched_utc"][:16])}Z.
+      <strong>DISCLOSURE:</strong> Office Noun runs Frog Finance and collects works covered here. Issue 01 disclosed 18 Froggos, 51 Dream Street works, 35 Turf plots and Tezzardz #1188. XTZ spot: <strong>{render_spot(d)}</strong>. Window: {esc(d["since_utc"][:16])}Z &rarr; {esc(d["fetched_utc"][:16])}Z.
     </p>
   </td></tr>
   <tr><td class="em-pad" style="padding:8px 28px 18px;">
@@ -314,7 +373,7 @@ def render_email_html(d: dict) -> str:
         <td class="em-stack" width="33%" style="padding:16px 12px;border-right:1px solid #283b66;vertical-align:top;">
           <div style="font-family:Courier New,monospace;font-size:10px;color:#88f0f2;">01 / OUTSIDE BREADTH</div>
           <div style="font-family:Georgia,serif;font-size:28px;font-weight:bold;color:#f8f7f1;margin:6px 0;">{ys["outside_breadth"]}</div>
-          <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#bdcce4;">non-house buyers across 4 sets</div>
+          <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#bdcce4;">buyer addresses outside Office Noun</div>
         </td>
         <td class="em-stack" width="33%" style="padding:16px 12px;border-right:1px solid #283b66;vertical-align:top;">
           <div style="font-family:Courier New,monospace;font-size:10px;color:#88f0f2;">02 / FRESH DEPTH</div>
@@ -323,15 +382,15 @@ def render_email_html(d: dict) -> str:
         </td>
         <td class="em-stack" width="34%" style="padding:16px 12px;vertical-align:top;">
           <div style="font-family:Courier New,monospace;font-size:10px;color:#88f0f2;">03 / REPLY IN BRICK</div>
-          <div style="font-family:Georgia,serif;font-size:28px;font-weight:bold;color:#88f0f2;margin:6px 0;">{ys["reply_in_brick_outside"]}</div>
-          <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#bdcce4;">outside shops ({st["anybody_total"]} house/desk total)</div>
+          <div style="font-family:Georgia,serif;font-size:28px;font-weight:bold;color:#88f0f2;margin:6px 0;">{ys["reply_in_brick_outside"] if ys["reply_in_brick_outside"] is not None else "—"}</div>
+          <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#bdcce4;">outside buildings ({render_count(st["anybody_total"], "building")} in total)</div>
         </td>
       </tr>
     </table>
     <p style="margin:12px 0 0;font-family:Georgia,Times New Roman,serif;font-size:14px;line-height:1.55;color:#0a1633;">
-      <strong>Order-book depth:</strong> Clearing all {fb["below_200_count"]} Froggos asks up to 55 tez still takes <strong>{fb["below_200_sum_tez"]:g} tez (${fb["below_200_sum_usd"]:.2f})</strong> — one tez more than #431 alone — before the ladder jumps to {", ".join(str(int(x)) for x in fb["cliff_asks_tez"])} tez.
-      <strong>Dream Street #35 (Crypto X Change):</strong> {"listed" if st["dream35_listed"] else "still unlisted (vacant)"}.
-      <strong>Anybody Street:</strong> {st["anybody_total"]} buildings live{latest_b_txt}.
+      <strong>Order-book depth:</strong> {esc(render_book(fb))}
+      <strong>Dream Street #35 (Crypto X Change):</strong> {render_dream(st)}.
+      <strong>Anybody Street:</strong> {render_count(st["anybody_total"], "building")}{latest_b_txt}.
     </p>
   </td></tr>
   <tr><td class="em-pad" style="padding:8px 28px 24px;">
@@ -364,23 +423,27 @@ def render_email_txt(d: dict) -> str:
         "01 / THE OPENING READ",
         d["lead_take"],
         "",
-        f"DISCLOSURE: Office Noun runs Frog Finance and holds 18 Froggos, 51 Dream Street works, 35 Turf plots, and Tezzardz #1188. XTZ spot: ${d['xtz_usd']:.4f} (block {d['xtz_block']}).",
+        "WHO CAME BACK? / ROLLING 28 DAYS",
+        brief(d.get("returning")),
+        f"{SITE_URL}/return/#daily",
+        "",
+        f"DISCLOSURE: Office Noun runs Frog Finance and collects works covered here. Issue 01 disclosed 18 Froggos, 51 Dream Street works, 35 Turf plots and Tezzardz #1188. XTZ spot: {render_spot(d)}. Window {d['since_utc'][:16]}Z to {d['fetched_utc'][:16]}Z.",
         "",
         "02 / FOUR-COLLECTION TEZOS TAPE",
     ]
     for p in d["peers"]:
-        usd = f"${p['floor_usd']:.2f}" if p["floor_usd"] is not None else "n/a"
+        usd = f"${p['floor_usd']:.2f}" if p["floor_tez"] and p["floor_usd"] is not None else "n/a"
         lines.append(
-            f"- {p['collection']:9s} | floor {p['floor_tez']:g} tez ({usd}) | owners {p['owners']:,} | {win_lbl}: {p['fills_since']}"
+            f"- {p['collection']:9s} | floor {render_tez(p['floor_tez'] or None)} ({usd}) | owners {format(p['owners'], ',') if p['owners'] is not None else '—'} | {win_lbl}: {p['fills_since']}"
         )
     lines += [
         "",
         "03 / 2027 YARDSTICKS & ORDER BOOK",
-        f"- Outside breadth (non-house buyers across 4 sets): {ys['outside_breadth']}",
-        f"- Fresh order depth (2026+ Froggos asks): {ys['fresh_order_depth_count']} / {ys['fresh_order_depth_total']} ({fb['asks_from_2022']} from Jan-Jun 2022)",
-        f"- Order-book cliff: {fb['below_200_count']} asks (20-55 tez) = {fb['below_200_sum_tez']:g} tez (${fb['below_200_sum_usd']:.2f}), then {', '.join(str(int(x)) for x in fb['cliff_asks_tez'])} tez",
-        f"- Dream Street #35 (Crypto X Change): {'listed' if st['dream35_listed'] else 'still unlisted (vacant)'}",
-        f"- Anybody Street: {st['anybody_total']} buildings ({ys['reply_in_brick_outside']} outside replies-in-brick{latest_b_plain})",
+        f"- Outside breadth (buyer addresses outside Office Noun): {ys['outside_breadth']}",
+        f"- Fresh order depth (2026+ Froggos asks): {ys['fresh_order_depth_count']} / {ys['fresh_order_depth_total']} ({fb['asks_from_2022']} from 2022)",
+        f"- Order-book depth: {render_book(fb)}",
+        f"- Dream Street #35 (Crypto X Change): {render_dream(st)}",
+        f"- Anybody Street: {render_count(st['anybody_total'], 'building')} ({render_count(ys['reply_in_brick_outside'], 'outside building')}{latest_b_plain})",
         "",
         f"Read online: {SITE_URL}/daily/{d['date']}/",
         f"RSS (Email/Readers): {SITE_URL}/feed.xml",
@@ -397,20 +460,20 @@ def render_web_daily(d: dict) -> str:
     ys = d["yardsticks"]
     rows_html = ""
     for p in d["peers"]:
-        usd = f"${p['floor_usd']:.2f}" if p["floor_usd"] is not None else "—"
+        usd = f"${p['floor_usd']:.2f}" if p["floor_tez"] and p["floor_usd"] is not None else "—"
         rows_html += (
             f'<tr><td><a href="https://objkt.com/collections/{p["collection"].lower()}">{esc(p["collection"])}</a></td>'
-            f'<td><b>{p["floor_tez"]:g} tez</b></td><td>{usd}</td><td>{p["owners"]:,}</td>'
+            f'<td><b>{render_tez(p["floor_tez"] or None)}</b></td><td>{usd}</td><td>{format(p["owners"], ",") if p["owners"] is not None else "—"}</td>'
             f'<td class="{"hot" if p["fills_since"]==0 else ""}">{p["fills_since"]}</td>'
-            f'<td>{p["tzkt_transfers_since"]}</td></tr>'
+            f'<td>{p["tzkt_transfers_since"] if p["tzkt_transfers_since"] is not None else "—"}</td></tr>'
         )
     asks_rows = ""
     for a in fb["asks"]:
         yr = a["listed_year"]
         asks_rows += (
             f'<tr><td><a href="https://objkt.com/tokens/froggos/{a["token_id"]}">#{a["token_id"]}</a></td>'
-            f'<td><b>{a["price_tez"]:g} tez</b></td><td>{a["listed_utc"][:10]}</td>'
-            f'<td><span class="tag-yr">{yr}</span></td></tr>'
+            f'<td><b>{a["price_tez"]:g} tez</b></td><td>{a["listed_utc"][:10] or "—"}</td>'
+            f'<td><span class="tag-yr">{yr or "—"}</span></td></tr>'
         )
     has_card = (DAILY / d["date"] / "card.png").exists()
     og_img = f"{SITE_URL}/daily/{d['date']}/card.png" if has_card else f"{SITE_URL}/02-social/01-froggos/01-the-hat.png"
@@ -422,13 +485,10 @@ def render_web_daily(d: dict) -> str:
     )
     latest_b = st.get("anybody_latest")
     latest_b_web = f"; latest: #{latest_b['no']} “{esc(latest_b['name'])}”" if latest_b else ""
-    tape_h2 = "Same four sets.<br><em>Zero new fills.</em>" if d["totals"]["fills_since"] == 0 else f"Same four sets.<br><em>{d['totals']['fills_since']} new fills.</em>"
+    tape_h2 = f"Same four sets.<br><em>{render_count(d['totals']['fills_since'], 'new fill')}.</em>"
     fills_col_hdr = d.get("window_label", "New Fills")
-    if d.get("is_day_one") and d["peers"][1]["objkt_24h_tez"] > 0 and d["peers"][1]["fills_since"] == 0:
-        web_tape_note = f"Note: objkt’s rolling 24h counter shows {d['peers'][1]['objkt_24h_tez']:g} tez on Tezzardz from #1967 (filled Dec 28 at 17:39 UTC, prior to Issue 01’s 20:43 UTC close). Verified fills since Issue 01: {d['totals']['fills_since']}."
-    else:
-        web_tape_note = f"Verified objkt + TzKT fills across all four collections in this {d['window_hours']:.1f}h window: {d['totals']['fills_since']} ({d['totals']['tez_since']:g} tez across {d['totals']['buyers_since']} buyer addresses)."
-    book_pct_label = "100% from 2022" if fb["asks_from_2022"] == fb["listed"] and fb["listed"] > 0 else f"{fb['asks_from_2022']}/{fb['listed']} from 2022"
+    web_tape_note = render_tape_note(d)
+    book_pct_label = f"{fb['asks_from_2022']}/{fb['listed']} from 2022" if fb["listed"] else "no active asks"
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily Tape No. {d["issue_number"]:02d} ({d["date"]}) | Frog Finance</title>
 <meta name="description" content="{esc(d["headline"])} {esc(d["dek"])}">
@@ -466,16 +526,18 @@ def render_web_daily(d: dict) -> str:
 <main>
 <section class="wrap grid {"feature" if has_card else ""}">
 <div>
-<div class="label kicker"><span class="num">DAILY / {d["issue_number"]:02d}</span> {d["date"]} &nbsp; · &nbsp; XTZ ${d["xtz_usd"]:.4f}</div>
+<div class="label kicker"><span class="num">DAILY / {d["issue_number"]:02d}</span> {d["date"]} &nbsp; · &nbsp; XTZ {render_spot(d)}</div>
 <h1>{esc(d["headline"])}</h1>
 <p class="stand mt">{esc(d["dek"])}</p>
 <p class="mt">{esc(d["lead_take"])}</p>
+<p id="returning" class="mt"><a href="../../return/index.html#daily"><b>Who came back?</b></a> {esc(brief(d.get("returning")))}
+{('<a href="return.json">Receipts ↓</a>' if d.get("returning") else '')} <a href="../return.xml">Changes only · RSS ↗</a></p>
 <div class="buttons mt">
   <a href="email.html" class="btn main">Open email edition ↗</a>
   <a href="email.txt" class="btn" download>Plain text ↓</a>
   <a href="data.json" class="btn" download>Snapshot JSON ↓</a>
 </div>
-<p class="fine mt">Disclosure: Office Noun runs Frog Finance and holds 18 Froggos, 51 Dream Street works, 35 Turf plots, and Tezzardz #1188. Window checked: {d["since_utc"][:16]}Z → {d["fetched_utc"][:16]}Z ({d["window_hours"]:.1f}h).</p>
+<p class="fine mt">Disclosure: Office Noun runs Frog Finance and collects works covered here. Issue 01 disclosed 18 Froggos, 51 Dream Street works, 35 Turf plots and Tezzardz #1188. Window checked: {d["since_utc"][:16]}Z → {d["fetched_utc"][:16]}Z ({d["window_hours"]:.1f}h).</p>
 </div>
 {card_img}
 </section>
@@ -489,22 +551,22 @@ def render_web_daily(d: dict) -> str:
 <p class="fine mt">{web_tape_note}</p>
 
 <div class="trio">
-  <article class="metric"><div class="label" style="color:var(--aqua)">01 / Outside breadth</div><div class="big">{ys["outside_breadth"]}</div><p class="small">distinct non-house buyers across all four sets in this window</p></article>
-  <article class="metric hot"><div class="label" style="color:var(--aqua)">02 / Fresh order depth</div><div class="big" style="color:var(--heat)">{ys["fresh_order_depth_count"]} / {ys["fresh_order_depth_total"]}</div><p class="small">Froggos asks placed in 2026+ — {fb["asks_from_2022"]} active listings date to Jan–Jun 2022</p></article>
-  <article class="metric aq"><div class="label" style="color:var(--aqua)">03 / Reply-in-brick</div><div class="big" style="color:var(--aqua)">{ys["reply_in_brick_outside"]}</div><p class="small">outside neighbors on Anybody Street ({st["anybody_total"]} house/desk buildings live{latest_b_web})</p></article>
+  <article class="metric"><div class="label" style="color:var(--aqua)">01 / Outside breadth</div><div class="big">{ys["outside_breadth"]}</div><p class="small">distinct buyer addresses outside Office Noun across the four sets</p></article>
+  <article class="metric hot"><div class="label" style="color:var(--aqua)">02 / Fresh order depth</div><div class="big" style="color:var(--heat)">{ys["fresh_order_depth_count"]} / {ys["fresh_order_depth_total"]}</div><p class="small">Froggos asks from 2026 onward · {fb["asks_from_2022"]} from 2022</p></article>
+  <article class="metric aq"><div class="label" style="color:var(--aqua)">03 / Reply-in-brick</div><div class="big" style="color:var(--aqua)">{ys["reply_in_brick_outside"] if ys["reply_in_brick_outside"] is not None else "—"}</div><p class="small">outside buildings on Anybody Street ({render_count(st["anybody_total"], "building")} in total{latest_b_web})</p></article>
 </div>
 </div></section>
 
 <section class="wrap grid duo">
 <div>
 <div class="label kicker"><span class="num">02</span> Froggos order book ({book_pct_label})</div>
-<h3>The shelf didn’t <em>budge.</em></h3>
-<p class="mt">Clearing all {fb["below_200_count"]} Froggos asks from 20 to 55 tez costs <b>{fb["below_200_sum_tez"]:g} tez (${fb["below_200_sum_usd"]:.2f})</b> — one tez more than #431 alone — before the floor jumps to {", ".join(str(int(x)) for x in fb["cliff_asks_tez"])} tez. Every single active listing sits untouched from 2022 ({fb["oldest_ask_utc"][:10]} to {fb["newest_ask_utc"][:10]}).</p>
-<p class="mt"><b>Dream Street #35 (Crypto X Change):</b> {"listed" if st["dream35_listed"] else "still unlisted — the gap between #34 and #36 remains open"}.</p>
+<h3>How deep is the <em>order book?</em></h3>
+<p class="mt">{esc(render_book(fb))}</p>
+<p class="mt"><b>Dream Street #35 (Crypto X Change):</b> {render_dream(st)}.</p>
 <div class="subbar">
   <div class="label" style="color:var(--aqua)">Daily Distribution</div>
   <h3 style="color:var(--paper);margin:6px 0 10px">Get the tape every morning.</h3>
-  <p class="small">This dispatch regenerates daily via GitHub Actions and publishes simultaneously to the web, inline-CSS email HTML, RSS 2.0 (for Buttondown / Mailchimp / Feedbin / RSS-to-email), and JSON Feed 1.1 (for agents &amp; PointCast Sparrow).</p>
+  <p class="small">Follow the daily tape in an RSS reader or use the JSON feed. Each edition also includes an email-ready copy.</p>
   <div class="buttons mt">
     <a href="../../feed.xml" class="btn main">RSS Feed (Email / Readers) ↗</a>
     <a href="../../feed.json" class="btn">JSON Feed ↗</a>
@@ -513,14 +575,14 @@ def render_web_daily(d: dict) -> str:
 </div>
 </div>
 <div>
-<div class="label kicker"><span class="num">03</span> All {fb["listed"]} active Froggos listings</div>
+<div class="label kicker"><span class="num">03</span> Froggos listings sampled · {fb["listed"]}</div>
 <div style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid #cad4e2">
 <table class="tape-table" style="margin-top:0">
 <thead><tr><th>Token</th><th>Ask</th><th>Listed UTC</th><th>Year</th></tr></thead>
 <tbody>{asks_rows}</tbody></table></div>
 <div class="mt">
 <div class="label">Ready-to-post daily note (&le; 280 chars)</div>
-<pre class="postbox mt">{esc((DAILY / d["date"] / "post.txt").read_text(encoding="utf-8").strip())}</pre>
+<pre class="postbox mt">{esc(render_post_txt(d).strip())}</pre>
 </div>
 </div>
 </section>
@@ -532,24 +594,15 @@ def render_web_daily(d: dict) -> str:
 
 def render_post_txt(d: dict) -> str:
     fb = d["froggos_book"]
-    st = d["streets"]
-    ys = d["yardsticks"]
-    if d["totals"]["fills_since"] == 0:
-        scope = "since Issue 01" if d.get("is_day_one") else f"in {d['window_hours']:.0f}h"
-        return (
-            f"frog finance daily · {d['date']}\n\n"
-            f"0 fills across Froggos, Tezzardz, Ottez & NEONZ {scope}.\n\n"
-            f"Froggos floor: {d['peers'][0]['floor_tez']:g} tez (${d['peers'][0]['floor_usd']:.2f}). "
-            f"{fb['asks_from_2022']}/{fb['listed']} active asks are from 2022. "
-            f"Anybody Street: {st['anybody_total']} shops ({ys['reply_in_brick_outside']} outside).\n\n"
-            f"{SITE_URL}/daily/{d['date']}/"
-        )
+    frog = next(row for row in d["peers"] if row["collection"] == "Froggos")
+    t = d["totals"]
     return (
         f"frog finance daily · {d['date']}\n\n"
-        f"{d['totals']['fills_since']} fills ({d['totals']['tez_since']:g} tez) across 4 Tezos sets; {ys['outside_breadth']} outside buyers.\n\n"
-        f"Froggos: {d['peers'][0]['floor_tez']:g} tez floor, {ys['fresh_order_depth_count']}/{fb['listed']} fresh asks. "
-        f"Anybody Street: {st['anybody_total']} shops.\n\n"
-        f"{SITE_URL}/daily/{d['date']}/"
+        f"{render_count(t['fills_since'], 'sale')} across 4 Tezos sets in {d['window_hours']:.1f}h. "
+        f"{render_count(t['outside_buyers_since'], 'outside buyer address', 'outside buyer addresses')}.\n\n"
+        f"Froggos floor {render_tez(frog['floor_tez'] or None)}. "
+        f"{render_count(fb['listed'], 'active ask')} sampled. "
+        f"@officenoun collects.\n\n{SITE_URL}/daily/{d['date']}/"
     )
 
 def rebuild_index_and_feeds():
@@ -560,6 +613,17 @@ def rebuild_index_and_feeds():
             entries.append(json.loads(dj.read_text(encoding="utf-8")))
     if not entries:
         return
+    snapshots = {}
+    for entry in entries:
+        data_file = DAILY / entry["date"] / "return.json"
+        if data_file.exists():
+            snapshot = json.loads(data_file.read_text(encoding="utf-8"))
+            if utc(snapshot["through_inclusive"]) != utc(entry["fetched_utc"]):
+                raise ValueError(f"Rolling comparison cutoff differs from daily edition {entry['date']}")
+            snapshots[entry["date"]] = snapshot
+    if snapshots:
+        (DAILY / "return.xml").write_bytes(participation_feed(snapshots, SITE_URL))
+        (DAILY / "return.json").write_text(json.dumps(snapshots[max(snapshots)], indent=2) + "\n", encoding="utf-8")
     latest = entries[0]
     (DAILY / "latest.json").write_text(json.dumps(latest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -569,7 +633,7 @@ def rebuild_index_and_feeds():
         cards_html += (
             f'<article style="background:white;border:1px solid #cad4e2;border-left:6px solid var(--cobalt);padding:22px 24px;margin-top:18px">'
             f'<div class="spread"><span class="label">Daily No. {e["issue_number"]:02d} &nbsp; / &nbsp; {e["date"]}</span>'
-            f'<small>Fills: {e["totals"]["fills_since"]} · Froggos {e["peers"][0]["floor_tez"]:g} tez · XTZ ${e["xtz_usd"]:.4f}</small></div>'
+            f'<small>Fills: {e["totals"]["fills_since"]} · Froggos {render_tez(e["peers"][0]["floor_tez"] or None)} · XTZ {render_spot(e).split(" (")[0]}</small></div>'
             f'<h3 class="mt" style="margin-top:8px"><a href="{e["date"]}/index.html" style="text-decoration:none;color:var(--ink)">{esc(e["headline"])}</a></h3>'
             f'<p class="small mt" style="margin-top:10px">{esc(e["dek"])}</p>'
             f'<div class="buttons mt" style="margin-top:14px">'
@@ -596,6 +660,8 @@ def rebuild_index_and_feeds():
 <p class="stand mt">On-chain Tezos portrait checks, Froggos order-book archaeology, and Anybody Street yardsticks — published every morning to web, email HTML, RSS 2.0, and JSON Feed 1.1.</p>
 <div class="buttons mt">
   <a href="{latest["date"]}/index.html" class="btn main">Latest: {latest["date"]} →</a>
+  <a href="../return/index.html#daily" class="btn">Who came back? →</a>
+  <a href="return.xml" class="btn">Buyer counts · Changes only RSS ↗</a>
   <a href="{latest["date"]}/email.html" class="btn">Email HTML ↗</a>
   <a href="../feed.xml" class="btn">RSS 2.0 (Email / Readers) ↗</a>
   <a href="../feed.json" class="btn">JSON Feed 1.1 ↗</a>
@@ -615,7 +681,15 @@ def rebuild_index_and_feeds():
     (DAILY / "index.html").write_text(idx_html, encoding="utf-8")
 
     # RSS 2.0 (feed.xml) — Master Feed: Daily NFT Tape + Morning Wire (Pump.fun & Coins) + Issue 01!
-    rss_entries = []
+    feature_date = utc(FEATURE["date_published"])
+    rss_entries = [(feature_date, f"""  <item>
+    <title>{esc(FEATURE['title'])}</title>
+    <link>{FEATURE['url']}</link>
+    <guid isPermaLink="true">{FEATURE['url']}</guid>
+    <pubDate>{format_datetime(feature_date)}</pubDate>
+    <description>{esc(FEATURE['summary'])}</description>
+    <content:encoded><![CDATA[<a href="{FEATURE['url']}"><img src="{FEATURE['image']}" alt="Froggos #2379 by lucas. One address made 30 of 64 outside purchases." style="max-width:100%"></a><p>{esc(FEATURE['summary'])}</p><a href="{FEATURE['url']}">Explore the ledger</a>]]></content:encoded>
+  </item>""")]
     for e in entries:
         dt = datetime.fromisoformat(e["fetched_utc"].replace("Z", "+00:00"))
         pub = format_datetime(dt)
@@ -676,7 +750,8 @@ def rebuild_index_and_feeds():
     (ROOT / "feed.xml").write_text(rss_xml, encoding="utf-8")
 
     # JSON Feed 1.1 (feed.json) — Master Feed
-    jf_items = []
+    jf_items = [{**FEATURE, "id": FEATURE["url"], "content_text": FEATURE["summary"],
+                 "authors": [{"name": "Frog Finance", "url": SITE_URL}]}]
     for we in wire_entries:
         wlink = f"{SITE_URL}/wire/{we['date']}/"
         witem = {
@@ -707,13 +782,14 @@ def rebuild_index_and_feeds():
                 "xtz_usd": e["xtz_usd"],
                 "totals": e["totals"],
                 "yardsticks": e["yardsticks"],
+                "returning": e.get("returning") or {k: v for k, v in snapshots.get(e["date"], {}).items() if k != "receipts"},
                 "peers": e["peers"],
             },
         }
         if (DAILY / e["date"] / "card.png").exists():
             item["image"] = f"{SITE_URL}/daily/{e['date']}/card.png"
         jf_items.append(item)
-    jf_items.sort(key=lambda x: x["date_published"], reverse=True)
+    jf_items.sort(key=lambda x: utc(x["date_published"]), reverse=True)
     jf_items.append({
         "id": f"{SITE_URL}/#issue-01",
         "url": f"{SITE_URL}/",
@@ -743,9 +819,9 @@ def rebuild_index_and_feeds():
             banner = (
                 f"{start_m}"
                 f'<section class="dailybar"><div class="wrap spread">'
-                f'<div><div class="label" style="color:var(--aqua)">Daily Tape · No. {latest["issue_number"]:02d} · {latest["date"]} · XTZ ${latest["xtz_usd"]:.4f}</div>'
+                f'<div><div class="label" style="color:var(--aqua)">Daily Tape · No. {latest["issue_number"]:02d} · {latest["date"]} · XTZ {render_spot(latest).split(" (")[0]}</div>'
                 f'<div class="dhead">{esc(latest["headline"])}</div>'
-                f'<p class="fine" style="margin-top:4px">{latest["totals"]["fills_since"]} fills across 4 Tezos sets · Froggos {latest["peers"][0]["floor_tez"]:g} tez · {latest["froggos_book"]["asks_from_2022"]}/{latest["froggos_book"]["listed"]} asks from 2022 · {latest["streets"]["anybody_outside"]} outside shops</p></div>'
+                f'<p class="fine" style="margin-top:4px">{latest["totals"]["fills_since"]} fills across 4 Tezos sets · Froggos {render_tez(latest["peers"][0]["floor_tez"] or None)} · {latest["froggos_book"]["asks_from_2022"]}/{latest["froggos_book"]["listed"]} asks from 2022 · {render_count(latest["streets"]["anybody_outside"], "outside shop")}</p></div>'
                 f'<div class="buttons">'
                 f'<a href="daily/{latest["date"]}/index.html" class="btn main">Read daily →</a>'
                 f'<a href="daily/{latest["date"]}/email.html" class="btn">Email HTML ↗</a>'
@@ -788,6 +864,8 @@ def main():
     summary = summarize(raw, edition_date, since_iso, issue_num)
     out_dir = DAILY / edition_date
     out_dir.mkdir(parents=True, exist_ok=True)
+    if raw.get("returning"):
+        (out_dir / "return.json").write_text(json.dumps(raw["returning"], indent=2) + "\n", encoding="utf-8")
     (out_dir / "data.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out_dir / "post.txt").write_text(render_post_txt(summary), encoding="utf-8")
     (out_dir / "email.html").write_text(render_email_html(summary), encoding="utf-8")

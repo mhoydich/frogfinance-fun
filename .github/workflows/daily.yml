@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: frog-finance-daily
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   publish-daily:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Check out site
@@ -27,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Check the ledger and participation feed
+        run: python3 -m unittest discover -s scripts
+
       - name: Build daily NFT tape, Pump.fun & multi-chain coin wire, and master feeds
         run: |
           python3 scripts/build_daily.py
@@ -34,6 +39,8 @@ jobs:
           python3 scripts/build_daily.py --rebuild-feeds-only
 
       - name: Commit and publish updated editions
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Frog Finance Desk"
           git config user.email "desk@frogfinance.fun"
@@ -46,3 +53,5 @@ jobs:
           git commit -m "Daily tape & morning wire ${DATE_STR}"
           git pull --rebase origin main
           git push origin main
+          # Branch Pages does not rebuild on pushes authenticated by GITHUB_TOKEN.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

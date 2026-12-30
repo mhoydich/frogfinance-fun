@@ -3,7 +3,7 @@
 Frog Finance Morning Wire generator (stdlib-only, Python 3.10+).
 Covers:
   1. Pump.fun & PumpSwap Macro Tape (DeFiLlama + DexScreener + GeckoTerminal; zero pump.fun scraping)
-  2. Office Noun Multi-Chain Coins ($OFFICENOUN on Solana, $OFFICEDESK on Robinhood Chain / BNB / Base / Ethereum, + 80-coin tower)
+  2. Office Noun Multi-Chain Coins ($OFFICENOUN on Solana, $OFFICEDESK on Robinhood Chain / BNB / Base / Ethereum, + token roster)
   3. Cross-Chain Office Noun NFTs & Streets (Tezos objkt/TzKT + Ethereum RPC + Anybody Street; text/data only, zero artist art near coins)
 
 Writes:
@@ -64,7 +64,7 @@ OFFICIAL_DESKS = [
         "address": "0x5E66Fd62679aD783FCBA41a7165A985231A17777",
         "explorer": "https://bscscan.com/token/0x5E66Fd62679aD783FCBA41a7165A985231A17777",
         "launchpad": "https://flap.sh/bnb/0x5E66Fd62679aD783FCBA41a7165A985231A17777",
-        "note": "1% trade tax for one year. Live on Flap bonding curve.",
+        "note": "Check the current curve and fee terms on Flap.",
         "gecko_net": "bsc",
     },
     {
@@ -310,7 +310,7 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
     sol_px = (spots.get("coingecko:solana") or {}).get("price") or 0.0
     eth_px = (spots.get("coingecko:ethereum") or {}).get("price") or 0.0
     bnb_px = (spots.get("coingecko:binancecoin") or {}).get("price") or 0.0
-    xtz_px = (spots.get("coingecko:tezos") or {}).get("price") or (nft_latest.get("xtz_usd") if nft_latest else 0.0)
+    xtz_px = (spots.get("coingecko:tezos") or {}).get("price")
     btc_px = (spots.get("coingecko:bitcoin") or {}).get("price") or 0.0
 
     # Staff breakdown across chains
@@ -331,17 +331,19 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
     for d in OFFICIAL_DESKS:
         row = dict(d)
         if d["id"] == "solana":
-            row["status"] = "Live · PumpSwap"
+            row["status"] = main_sol.get("dexId") or "Pool data unavailable"
             row["price_usd"] = main_sol.get("priceUsd")
             row["mcap_usd"] = main_sol.get("mcap")
-            row["vol24h_usd"] = main_sol.get("vol24h") or 0.0
-            row["headline_liq_usd"] = main_sol.get("liqUsd") or 0.0
-            row["real_quote_backing_usd"] = round((main_sol.get("liqUsd") or 0.0) / 2.0, 2)
-            row["real_quote_label"] = f"~{fmt_usd(row['real_quote_backing_usd'])} SOL side"
+            row["vol24h_usd"] = main_sol.get("vol24h")
+            row["headline_liq_usd"] = main_sol.get("liqUsd")
+            sol_pair = (main_sol.get("quote") or "").upper() in {"SOL", "WSOL"}
+            estimate = round(main_sol["liqUsd"] / 2, 2) if sol_pair and main_sol.get("liqUsd") else None
+            row["real_quote_backing_usd"] = estimate
+            row["real_quote_label"] = f"~{fmt_usd(estimate)} SOL side" if estimate is not None else "—"
             row["chg24h"] = main_sol.get("chg24h")
             tx = main_sol.get("txns24h") or {}
-            row["buys24h"] = tx.get("buys") or 0
-            row["sells24h"] = tx.get("sells") or 0
+            row["buys24h"] = tx.get("buys")
+            row["sells24h"] = tx.get("sells")
             row["dex_url"] = main_sol.get("url") or d["explorer"]
             row["house_wallet_held"] = None
         else:
@@ -351,31 +353,34 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
             gt = ev.get("gecko") or {}
             if p:
                 liq = p.get("liquidity") or {}
-                quote_eth = float(liq.get("quote") or 0.0)
-                real_usd = round(quote_eth * eth_px, 2) if quote_eth and eth_px else None
+                quote = (p.get("quoteToken") or {}).get("symbol") or ""
+                quote_amount = float(liq["quote"]) if liq.get("quote") is not None else None
+                quote_px = {"ETH": eth_px, "WETH": eth_px, "BNB": bnb_px, "WBNB": bnb_px}.get(quote.upper())
+                real_usd = round(quote_amount * quote_px, 2) if quote_amount is not None and quote_px else None
                 tx = (p.get("txns") or {}).get("h24") or {}
-                row["status"] = f"Live · {p.get('dexId', 'DEX').title()}"
+                row["status"] = (p.get("dexId") or "DEX").title()
                 row["price_usd"] = float(p["priceUsd"]) if p.get("priceUsd") else None
                 row["mcap_usd"] = p.get("marketCap") or p.get("fdv")
-                row["vol24h_usd"] = float((p.get("volume") or {}).get("h24") or 0.0)
-                row["headline_liq_usd"] = float(liq.get("usd") or 0.0)
+                volume = (p.get("volume") or {}).get("h24")
+                row["vol24h_usd"] = float(volume) if volume is not None else None
+                row["headline_liq_usd"] = float(liq["usd"]) if liq.get("usd") is not None else None
                 row["real_quote_backing_usd"] = real_usd
-                row["real_quote_label"] = f"{quote_eth:.4f} ETH ({fmt_usd(real_usd)})" if quote_eth else "—"
+                row["real_quote_label"] = f"{quote_amount:.4f} {quote} ({fmt_usd(real_usd)})" if quote and quote_amount is not None else "—"
                 row["chg24h"] = (p.get("priceChange") or {}).get("h24")
-                row["buys24h"] = tx.get("buys") or 0
-                row["sells24h"] = tx.get("sells") or 0
+                row["buys24h"] = tx.get("buys")
+                row["sells24h"] = tx.get("sells")
                 row["dex_url"] = p.get("url") or d["launchpad"]
             else:
-                row["status"] = "Bonding curve · Pre-DEX" if d["id"] == "bnb" else "Deployed"
+                row["status"] = "Pool data unavailable"
                 row["price_usd"] = float(gt["price_usd"]) if gt.get("price_usd") else None
                 row["mcap_usd"] = float(gt["fdv_usd"]) if gt.get("fdv_usd") else None
-                row["vol24h_usd"] = 0.0
-                row["headline_liq_usd"] = 0.0
+                row["vol24h_usd"] = None
+                row["headline_liq_usd"] = None
                 row["real_quote_backing_usd"] = None
-                row["real_quote_label"] = "Flap curve (1B supply)" if d["id"] == "bnb" else "—"
+                row["real_quote_label"] = "—"
                 row["chg24h"] = None
-                row["buys24h"] = 0
-                row["sells24h"] = 0
+                row["buys24h"] = None
+                row["sells24h"] = None
                 row["dex_url"] = d["launchpad"]
             if d["id"] == "ethereum":
                 row["house_wallet_held"] = onchain.get("officedesk_eth_held")
@@ -390,7 +395,7 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
     # Sister Solana coins with any live DexScreener tape
     sister_active = []
     for addr, ps in sol_ds.items():
-        if addr == "8eR2JE36nE1J4DDYJugm5yCE4nxEtkfkoS5eCmcg8UKu":
+        if not ps or addr == "8eR2JE36nE1J4DDYJugm5yCE4nxEtkfkoS5eCmcg8UKu":
             continue
         p = sorted(ps, key=lambda x: x.get("vol24h") or 0, reverse=True)[0]
         sister_active.append(p)
@@ -401,49 +406,63 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
     pf = raw.get("pump_fees") or {}
     ps_dex = raw.get("pumpswap_dex") or {}
     pa_dex = raw.get("pump_all_dex") or {}
-    pump_all_24 = pa_dex.get("total24h") or 0
-    pumpswap_24 = ps_dex.get("total24h") or 0
-    curve_24 = max(0, pump_all_24 - pumpswap_24)
-    pumpswap_share = round(100 * pumpswap_24 / pump_all_24, 1) if pump_all_24 else 0.0
+    pump_all_24 = pa_dex.get("total24h")
+    pumpswap_24 = ps_dex.get("total24h")
+    comparable = pump_all_24 is not None and pumpswap_24 is not None and 0 <= pumpswap_24 <= pump_all_24
+    curve_24 = pump_all_24 - pumpswap_24 if comparable else None
+    pumpswap_share = round(100 * pumpswap_24 / pump_all_24, 1) if comparable and pump_all_24 else None
 
-    # Real backing sum across EVM desks vs Solana
-    evm_real_sum = sum((r["real_quote_backing_usd"] or 0.0) for r in desks_summary if r["id"] != "solana")
-    sol_real = desks_summary[0]["real_quote_backing_usd"] or 0.0
-    sol_vol_share = round(100 * (desks_summary[0]["vol24h_usd"] or 0) / total_house_vol, 1) if total_house_vol else 0.0
-
-    # Headline & Barron's opening read
-    sol_chg = desks_summary[0].get("chg24h")
-    sol_mcap = desks_summary[0].get("mcap_usd") or 0
-    sol_vol = desks_summary[0].get("vol24h_usd") or 0
+    evm_quotes = [r["real_quote_backing_usd"] for r in desks_summary[1:] if r["real_quote_backing_usd"] is not None]
+    sol_real = desks_summary[0]["real_quote_backing_usd"]
+    sol_vol = desks_summary[0]["vol24h_usd"]
+    sol_vol_share = round(100 * sol_vol / total_house_vol, 1) if total_house_vol and sol_vol is not None else None
+    sol_chg = desks_summary[0]["chg24h"]
     rh = next(r for r in desks_summary if r["id"] == "robinhood")
-
-    headline = f"Five desks. {fmt_usd(sol_real)} real SOL. {fmt_usd(evm_real_sum)} real ETH."
+    headline = (
+        f"$OFFICENOUN accounts for {sol_vol_share:.1f}% of observed house volume."
+        if sol_vol_share is not None else "Five desks. A partial trading picture."
+    )
     dek = (
-        f"Pump ecosystem flow jumped {fmt_pct(pa_dex.get('change_1d'))} to {fmt_usd(pump_all_24)} ({fmt_usd(pf.get('total24h'))} in fees), "
-        f"$OFFICENOUN rallied {fmt_pct(sol_chg)} to {fmt_usd(sol_mcap)} on {fmt_usd(sol_vol)} PumpSwap volume, "
-        f"and $OFFICEDESK opened on Robinhood Chain, BNB, Base, and Ethereum."
+        f"Pump volume over 24 hours was {fmt_usd(pump_all_24)} ({fmt_pct(pa_dex.get('change_1d'))} day over day). "
+        f"PumpSwap volume {fmt_usd(pumpswap_24)} · protocol fees {fmt_usd(pf.get('total24h'))}."
+        if pump_all_24 is not None else "Pump’s 24-hour volume was unavailable at the cutoff."
     )
     lead_take = (
-        f"Same name on the door, completely different balance sheets underneath. "
-        f"Across the broader Solana meme complex, DeFiLlama recorded {fmt_usd(pump_all_24)} in 24-hour Pump ecosystem volume ({fmt_usd(pumpswap_24)}, or {pumpswap_share:.1f}%, on graduated PumpSwap pools) and {fmt_usd(pf.get('total24h'))} in protocol fees. "
-        f"Inside Office Noun's own 80-token multi-chain tower, Solana flagship $OFFICENOUN accounted for {sol_vol_share:.1f}% of all house trading volume ({fmt_usd(sol_vol)} across {desks_summary[0]['buys24h']} buys and {desks_summary[0]['sells24h']} sells, backed by {fmt_usd(sol_real)} of real SOL in PumpSwap). "
-        f"On the four new unbridged $OFFICEDESK chains, DexScreener prints $4.1K–$7.8K of headline pool liquidity — yet reading the actual pool reserves shows ~0.064 ETH (~$98) of withdrawable ETH each on Robinhood Chain, Ethereum, and Base ({fmt_usd(evm_real_sum)} combined). "
-        f"Robinhood Chain (Pons) is the first EVM desk with live two-way trading ({rh['buys24h']} buys / {rh['sells24h']} sells, {fmt_usd(rh['vol24h_usd'])} vol); BNB Chain (Flap, 1% tax for 1 year) sits on its bonding curve with 1B supply verified on BSC."
+        f"The selected $OFFICENOUN pool on Solana recorded {fmt_usd(sol_vol)} in 24-hour volume. "
+        + (f"The price change was {fmt_pct(sol_chg)}. " if sol_chg is not None else "")
+        if sol_vol is not None else "Solana pool volume was unavailable at the cutoff. "
+    )
+    if rh["vol24h_usd"] is not None:
+        lead_take += f"The $OFFICEDESK pool on Robinhood Chain recorded {fmt_usd(rh['vol24h_usd'])} over the same period. "
+    lead_take += (
+        "The volume share covers only the pools we could observe. "
+        "Pool liquidity includes both assets. The SOL estimate assumes half of that value sits on the SOL side. "
+        "Actual sale proceeds depend on price impact and fees. A dash marks unavailable data."
     )
 
-    # NFT summary from latest daily + onchain
+    # The NFT edition may have a different date from the Wire.
+    tape = nft_latest or {}
+    peers = {r["collection"]: r for r in tape.get("peers", [])}
+    frog = peers.get("Froggos", {})
+    book = tape.get("froggos_book") or {}
+    streets = tape.get("streets") or {}
+    positions = onchain.get("tz_token_positions") or {}
+    owner = onchain.get("inv_3674_owner")
     nft_block = {
-        "tezos_wallet_positions": sum((onchain.get("tz_token_positions") or {}).values()),
-        "tezos_wallets_split": onchain.get("tz_token_positions") or {},
-        "froggos_floor_tez": nft_latest["peers"][0]["floor_tez"] if nft_latest else 20,
-        "froggos_fills": nft_latest["totals"]["fills_since"] if nft_latest else 0,
-        "froggos_asks_2022": f"{nft_latest['froggos_book']['asks_from_2022']}/{nft_latest['froggos_book']['listed']}" if nft_latest else "18/18",
-        "tezzardz_floor_tez": nft_latest["peers"][1]["floor_tez"] if nft_latest else 242,
-        "dream35_listed": nft_latest["streets"]["dream35_listed"] if nft_latest else False,
-        "anybody_total": nft_latest["streets"]["anybody_total"] if nft_latest else 13,
-        "anybody_outside": nft_latest["streets"]["anybody_outside"] if nft_latest else 0,
+        "date": tape.get("date"),
+        "since_utc": tape.get("since_utc"),
+        "fetched_utc": tape.get("fetched_utc"),
+        "tezos_wallet_positions": sum(positions.values()) if positions else None,
+        "tezos_wallets_split": positions,
+        "froggos_floor_tez": frog.get("floor_tez") or None,
+        "froggos_fills": frog.get("fills_since"),
+        "froggos_asks_2022": f"{book['asks_from_2022']}/{book['listed']}" if book.get("listed") and book.get("asks_from_2022") is not None else None,
+        "tezzardz_floor_tez": peers.get("Tezzardz", {}).get("floor_tez") or None,
+        "dream35_listed": streets.get("dream35_listed"),
+        "anybody_total": streets.get("anybody_total"),
+        "anybody_outside": streets.get("anybody_outside"),
         "eth_turf_plots": onchain.get("turf_balance"),
-        "eth_invisible_friend_3674_held": (onchain.get("inv_3674_owner") or "").lower() == ETH_WALLET.lower(),
+        "eth_invisible_friend_3674_held": owner.lower() == ETH_WALLET.lower() if owner else None,
         "eth_wallet": ETH_WALLET,
         "eth_wallet_eth": onchain.get("eth_balance"),
     }
@@ -457,11 +476,11 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
         "dek": dek,
         "lead_take": lead_take,
         "spot_usd": {
-            "BTC": round(btc_px, 2),
-            "ETH": round(eth_px, 2),
-            "BNB": round(bnb_px, 2),
-            "SOL": round(sol_px, 2),
-            "XTZ": round(xtz_px, 4),
+            "BTC": round(btc_px, 2) if btc_px else None,
+            "ETH": round(eth_px, 2) if eth_px else None,
+            "BNB": round(bnb_px, 2) if bnb_px else None,
+            "SOL": round(sol_px, 2) if sol_px else None,
+            "XTZ": round(xtz_px, 4) if xtz_px else None,
         },
         "pump_macro": {
             "fees_24h": pf.get("total24h"),
@@ -480,31 +499,61 @@ def summarize_wire(raw: dict, onchain: dict, nft_latest: dict | None, edition_da
             "trending_clean": raw.get("solana_trending") or [],
         },
         "house_coins": {
-            "tower_total": len(staff_entries),
+            "tower_total": len(staff_entries) or None,
             "tower_by_chain": chain_counts,
-            "solana_roster_count": len((raw.get("market_coins") or {}).get("coins") or []),
+            "solana_roster_count": len((raw.get("market_coins") or {}).get("coins") or []) or None,
             "desks": desks_summary,
             "sister_active_solana": sister_active[:6],
-            "total_vol24h_usd": round(total_house_vol, 2),
-            "total_mcap_usd": round(total_house_mcap, 2),
+            "total_vol24h_usd": round(total_house_vol, 2) if sister_active or any(r["vol24h_usd"] is not None for r in desks_summary) else None,
+            "total_mcap_usd": round(total_house_mcap, 2) if any(r["mcap_usd"] is not None for r in desks_summary) else None,
             "sol_vol_share_pct": sol_vol_share,
             "sol_real_backing_usd": sol_real,
-            "evm_real_backing_usd": round(evm_real_sum, 2),
+            "evm_real_backing_usd": round(sum(evm_quotes), 2) if evm_quotes else None,
         },
         "nfts": nft_block,
     }
 
+def fmt_value(value, spec="", suffix=""):
+    return format(value, spec) + suffix if value is not None else "—"
+
+def nft_path(nf):
+    return f"/daily/{nf['date']}/" if nf.get("date") else "/daily/"
+
+def nft_lines(nf):
+    wallets = nf["tezos_wallets_split"]
+    positions = f"{nf['tezos_wallet_positions']:,} positions across {len(wallets)} of 2 wallets" if wallets else "wallet counts unavailable"
+    eth = {True: "held", False: "not held", None: "unavailable"}[nf["eth_invisible_friend_3674_held"]]
+    dream = {True: "listed", False: "unlisted", None: "unavailable"}[nf["dream35_listed"]]
+    if nf.get("since_utc") and nf.get("fetched_utc"):
+        window = f"{nf['since_utc'][:16]}Z to {nf['fetched_utc'][:16]}Z"
+        fills = nf["froggos_fills"]
+        sales = f"{fills} {'fill' if fills == 1 else 'fills'}" if fills is not None else "fills unavailable"
+        tape = (
+            f"Froggos · {sales} from {window}. "
+            f"Froggos floor {fmt_value(nf['froggos_floor_tez'], 'g', ' tez')} · "
+            f"Tezzardz floor {fmt_value(nf['tezzardz_floor_tez'], 'g', ' tez')} · Dream Street #35 {dream}. "
+            f"Anybody Street buildings {fmt_value(nf['anybody_total'])} ({fmt_value(nf['anybody_outside'])} outside)."
+        )
+    else:
+        tape = "NFT Tape window unavailable."
+    return (
+        f"Tezos · {positions}. {tape}",
+        f"Ethereum (0xcd55…485d) · Turf plots {fmt_value(nf['eth_turf_plots'])} · Invisible Friends #3674 {eth}.",
+    )
+
+def wallet_note(hc):
+    holdings = [f"{r['chain']} {fmt_value(r['house_wallet_held'], ',.2f')}" for r in hc["desks"] if r["id"] in {"ethereum", "base"}]
+    return "Office Noun wallet balances in $OFFICEDESK · " + " · ".join(holdings)
+
 def render_post_txt(d: dict) -> str:
     pm = d["pump_macro"]
-    hc = d["house_coins"]
-    sol = hc["desks"][0]
-    rh = next(x for x in hc["desks"] if x["id"] == "robinhood")
+    sol = d["house_coins"]["desks"][0]
     return (
         f"frog finance wire · {d['date']}\n\n"
-        f"Pump 24h: {fmt_usd(pm['dex_all_24h'])} vol ({fmt_usd(pm['fees_24h'])} fees).\n"
-        f"$OFFICENOUN (SOL): {fmt_usd(sol['mcap_usd'])} ({fmt_pct(sol['chg24h'])}), {fmt_usd(sol['vol24h_usd'])} vol.\n"
-        f"$OFFICEDESK live on Robinhood ({fmt_usd(rh['mcap_usd'])}), BNB, Base & ETH (unbridged).\n\n"
-        f"We hold them; promises nothing. {SITE_URL}/wire/{d['date']}/"
+        f"Pump 24h volume {fmt_usd(pm['dex_all_24h'])} · fees {fmt_usd(pm['fees_24h'])}.\n"
+        f"$OFFICENOUN (SOL) · {fmt_usd(sol['vol24h_usd'])} volume · {fmt_pct(sol['chg24h'])}.\n"
+        "$OFFICEDESK · Robinhood Chain, BNB Chain, Base & Ethereum.\n\n"
+        f"We hold positions. {SITE_URL}/wire/{d['date']}/"
     )
 
 def render_email_html(d: dict) -> str:
@@ -512,6 +561,7 @@ def render_email_html(d: dict) -> str:
     pm = d["pump_macro"]
     hc = d["house_coins"]
     nf = d["nfts"]
+    tezos, ethereum = nft_lines(nf)
     sp = d["spot_usd"]
     url = f"{SITE_URL}/wire/{d['date']}/"
 
@@ -560,28 +610,28 @@ def render_email_html(d: dict) -> str:
     <div style="height:2px;background-color:#ff542d;margin:14px 0 16px;"></div>
     <h1 style="margin:0 0 10px;font-family:Georgia,Times New Roman,serif;font-size:30px;line-height:1.06;color:#f8f7f1;font-weight:bold;">{esc(d["headline"])}</h1>
     <p style="margin:0;font-family:Georgia,Times New Roman,serif;font-style:italic;font-size:15px;line-height:1.45;color:#88f0f2;">{esc(d["dek"])}</p>
-    <div style="margin-top:14px;font-family:Courier New,monospace;font-size:11px;color:#bdcce4;">BTC ${sp["BTC"]:,.0f} &nbsp;·&nbsp; ETH ${sp["ETH"]:,.0f} &nbsp;·&nbsp; BNB ${sp["BNB"]:,.0f} &nbsp;·&nbsp; SOL ${sp["SOL"]:.2f} &nbsp;·&nbsp; XTZ ${sp["XTZ"]:.4f}</div>
+    <div style="margin-top:14px;font-family:Courier New,monospace;font-size:11px;color:#bdcce4;">BTC {fmt_price(sp["BTC"])} &nbsp;·&nbsp; ETH {fmt_price(sp["ETH"])} &nbsp;·&nbsp; BNB {fmt_price(sp["BNB"])} &nbsp;·&nbsp; SOL {fmt_price(sp["SOL"])} &nbsp;·&nbsp; XTZ {fmt_price(sp["XTZ"])}</div>
   </td></tr>
   <tr><td class="em-pad" style="padding:22px 26px 10px;">
     <div style="font-family:Courier New,monospace;font-size:11px;font-weight:bold;color:#133fbd;text-transform:uppercase;margin-bottom:8px;">01 / THE OPENING READ</div>
     <p style="margin:0 0 14px;font-family:Georgia,Times New Roman,serif;font-size:15px;line-height:1.58;color:#0a1633;">{esc(d["lead_take"])}</p>
     <p style="margin:0 0 14px;font-family:Courier New,monospace;font-size:11px;line-height:1.5;color:#485472;background-color:#edf4f7;padding:11px 13px;border-left:4px solid #ff542d;">
-      <strong>DISCLOSURE &amp; SECURITY:</strong> Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Nothing is bridged across the 5 chains. Copycat tokens exist on Robinhood Chain &amp; Base — use only official addresses on <a href="https://officenoun.fun/links/" style="color:#133fbd;">officenoun.fun</a>. Promises nothing; not financial advice.
+      <strong>DISCLOSURE &amp; SECURITY:</strong> Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Nothing is bridged across the 5 chains. Copycat tokens exist on Robinhood Chain &amp; Base — use only official addresses on <a href="https://officenoun.fun/links/" style="color:#133fbd;">officenoun.fun</a>. Not financial advice.
     </p>
   </td></tr>
   <tr><td class="em-pad" style="padding:6px 26px 16px;">
-    <div style="font-family:Courier New,monospace;font-size:11px;font-weight:bold;color:#133fbd;text-transform:uppercase;margin-bottom:8px;">02 / OUR FIVE MULTI-CHAIN DESKS ({hc["tower_total"]} COINS IN TOWER)</div>
+    <div style="font-family:Courier New,monospace;font-size:11px;font-weight:bold;color:#133fbd;text-transform:uppercase;margin-bottom:8px;">02 / OUR FIVE MULTI-CHAIN DESKS ({fmt_value(hc["tower_total"])} COINS IN TOWER)</div>
     <table class="em-tbl" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;border:1px solid #d4dde5;">
       <thead><tr style="background-color:#edf4f7;">
         <th align="left" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">CHAIN / DESK</th>
-        <th align="right" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">MCAP</th>
+        <th align="right" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">CAP / FDV</th>
         <th align="right" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">24H VOL</th>
-        <th align="right" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">REAL BACKING</th>
+        <th align="right" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">QUOTE SIDE</th>
         <th align="right" style="padding:8px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">24H</th>
       </tr></thead>
       <tbody>{desk_rows}</tbody>
     </table>
-    <p style="margin:8px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#485472;">On-chain audit: Office Noun's ETH wallet holds 19.66M $OFFICEDESK on Ethereum (1.97%) and 24.58M on Base (2.46%) — 100% of current circulating float outside those two launch pools. BNB Flap carries a 1% trade tax for one year.</p>
+    <p style="margin:8px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#485472;">{esc(wallet_note(hc))}</p>
   </td></tr>
   <tr><td class="em-pad" style="padding:6px 26px 16px;">
     <div style="font-family:Courier New,monospace;font-size:11px;font-weight:bold;color:#133fbd;text-transform:uppercase;margin-bottom:8px;">03 / PUMP.FUN &amp; PUMPSWAP MACRO (DEFILLAMA + DEXSCREENER)</div>
@@ -595,7 +645,7 @@ def render_email_html(d: dict) -> str:
         <td class="em-stack" width="33%" style="padding:14px 10px;border-right:1px solid #283b66;">
           <div style="font-family:Courier New,monospace;font-size:10px;color:#88f0f2;">PUMPSWAP AMM</div>
           <div style="font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#88f0f2;margin:4px 0;">{fmt_usd(pm["pumpswap_24h"])}</div>
-          <div style="font-family:Courier New,monospace;font-size:11px;color:#bdcce4;">{pm["pumpswap_share_pct"]:.1f}% of flow</div>
+          <div style="font-family:Courier New,monospace;font-size:11px;color:#bdcce4;">{fmt_value(pm["pumpswap_share_pct"], ".1f", "%")} of flow</div>
         </td>
         <td class="em-stack" width="34%" style="padding:14px 10px;">
           <div style="font-family:Courier New,monospace;font-size:10px;color:#88f0f2;">24H PROTOCOL FEES</div>
@@ -607,7 +657,7 @@ def render_email_html(d: dict) -> str:
     <table class="em-tbl" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;border:1px solid #d4dde5;">
       <thead><tr style="background-color:#edf4f7;">
         <th align="left" style="padding:7px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">BELLWETHER</th>
-        <th align="right" style="padding:7px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">MCAP</th>
+        <th align="right" style="padding:7px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">CAP / FDV</th>
         <th align="right" style="padding:7px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">TOP POOL VOL</th>
         <th align="right" style="padding:7px 6px;font-family:Courier New,monospace;font-size:10px;color:#0a1633;border-bottom:2px solid #0a1633;">24H</th>
       </tr></thead>
@@ -617,16 +667,16 @@ def render_email_html(d: dict) -> str:
   <tr><td class="em-pad" style="padding:6px 26px 16px;">
     <div style="font-family:Courier New,monospace;font-size:11px;font-weight:bold;color:#133fbd;text-transform:uppercase;margin-bottom:6px;">04 / OUR NFTS (SEPARATE ART DESK — DATA SUMMARY)</div>
     <p style="margin:0;font-family:Georgia,Times New Roman,serif;font-size:14px;line-height:1.55;color:#0a1633;">
-      <strong>Tezos ({nf["tezos_wallet_positions"]:,} positions across 2 wallets):</strong> Froggos {nf["froggos_floor_tez"]:g} tez floor ({nf["froggos_fills"]} fills, {nf["froggos_asks_2022"]} asks from 2022) · Tezzardz {nf["tezzardz_floor_tez"]:g} tez · Dream Street #35 {"listed" if nf["dream35_listed"] else "unlisted"} · Anybody Street {nf["anybody_total"]} shops ({nf["anybody_outside"]} outside).<br>
-      <strong>Ethereum (0xcd55...485d):</strong> {nf["eth_turf_plots"]} Turf plots verified on-chain · Invisible Friends #3674 {"verified held" if nf["eth_invisible_friend_3674_held"] else "check wallet"}.
-      <a href="{SITE_URL}/daily/{d['date']}/" style="color:#133fbd;">Open dedicated NFT Tape &rarr;</a>
+      {esc(tezos)}<br>
+      {esc(ethereum)}
+      <a href="{SITE_URL}{nft_path(nf)}" style="color:#133fbd;">Open dedicated NFT Tape &rarr;</a>
     </p>
   </td></tr>
   <tr><td class="em-pad" style="padding:8px 26px 22px;">
     <table class="em-btn" role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
       <td style="background-color:#133fbd;padding:11px 16px;"><a href="{url}" style="font-family:Courier New,monospace;font-size:12px;font-weight:bold;color:#ffffff;text-decoration:none;text-transform:uppercase;">Open Full Wire &rarr;</a></td>
       <td width="10" style="display:inline-block;"></td>
-      <td style="border:1px solid #0a1633;padding:10px 15px;"><a href="{SITE_URL}/daily/{d['date']}/" style="font-family:Courier New,monospace;font-size:12px;font-weight:bold;color:#0a1633;text-decoration:none;text-transform:uppercase;">NFT Tape &rarr;</a></td>
+      <td style="border:1px solid #0a1633;padding:10px 15px;"><a href="{SITE_URL}{nft_path(nf)}" style="font-family:Courier New,monospace;font-size:12px;font-weight:bold;color:#0a1633;text-decoration:none;text-transform:uppercase;">NFT Tape &rarr;</a></td>
     </tr></table>
   </td></tr>
   <tr><td class="em-pad" style="background-color:#edf4f7;padding:16px 26px;border-top:1px solid #cad4e2;font-family:Courier New,monospace;font-size:11px;line-height:1.6;color:#485472;">
@@ -641,12 +691,13 @@ def render_email_txt(d: dict) -> str:
     pm = d["pump_macro"]
     hc = d["house_coins"]
     nf = d["nfts"]
+    tezos, ethereum = nft_lines(nf)
     sp = d["spot_usd"]
     lines = [
         f"FROG FINANCE MORNING WIRE — NO. {d['issue_number']:02d} ({d['date']})",
         d["headline"],
         d["dek"],
-        f"SPOT: BTC ${sp['BTC']:,.0f} | ETH ${sp['ETH']:,.0f} | BNB ${sp['BNB']:,.0f} | SOL ${sp['SOL']:.2f} | XTZ ${sp['XTZ']:.4f}",
+        f"SPOT: BTC {fmt_price(sp['BTC'])} | ETH {fmt_price(sp['ETH'])} | BNB {fmt_price(sp['BNB'])} | SOL {fmt_price(sp['SOL'])} | XTZ {fmt_price(sp['XTZ'])}",
         "",
         "01 / THE OPENING READ",
         d["lead_take"],
@@ -655,30 +706,30 @@ def render_email_txt(d: dict) -> str:
     ]
     for r in hc["desks"]:
         lines.append(
-            f"- {r['chain']:15s} | {r['ticker']:11s} | mcap {fmt_usd(r['mcap_usd']):>8s} | 24h vol {fmt_usd(r['vol24h_usd']):>8s} | backing: {r['real_quote_label']} | CA: {r['address']}"
+            f"- {r['chain']:15s} | {r['ticker']:11s} | cap / FDV {fmt_usd(r['mcap_usd']):>8s} | 24h vol {fmt_usd(r['vol24h_usd']):>8s} | quote side {r['real_quote_label']} | CA: {r['address']}"
         )
     lines += [
         "",
         "03 / PUMP.FUN & PUMPSWAP MACRO (DEFILLAMA + DEXSCREENER + GECKOTERMINAL)",
-        f"- Pump 24h DEX volume: {fmt_usd(pm['dex_all_24h'])} ({fmt_pct(pm['dex_all_chg_1d'])} d/d) — PumpSwap AMM {fmt_usd(pm['pumpswap_24h'])} ({pm['pumpswap_share_pct']:.1f}%) vs curves {fmt_usd(pm['curve_implied_24h'])}",
+        f"- Pump 24h DEX volume: {fmt_usd(pm['dex_all_24h'])} ({fmt_pct(pm['dex_all_chg_1d'])} d/d) — PumpSwap AMM {fmt_usd(pm['pumpswap_24h'])} ({fmt_value(pm['pumpswap_share_pct'], '.1f', '%')}) vs curves {fmt_usd(pm['curve_implied_24h'])}",
         f"- Pump 24h protocol fees: {fmt_usd(pm['fees_24h'])} ({fmt_pct(pm['fees_chg_1d'])}; 7d {fmt_usd(pm['fees_7d'])}; all-time {fmt_usd(pm['fees_all_time'])})",
     ]
     for sym in ["PUMP", "FARTCOIN", "MOODENG", "CHILLGUY", "ACT", "PNUT"]:
         b = pm["bellwethers"].get(sym)
         if b:
-            lines.append(f"- ${sym:9s} | mcap {fmt_usd(b['mcap']):>8s} | top-pool 24h vol {fmt_usd(b['vol24h']):>8s} | 24h {fmt_pct(b['chg24h'])}")
-    lines += ["", "Top Active Real-Liquidity PumpSwap Runners (reserve >= $20K):"]
+            lines.append(f"- ${sym:9s} | cap / FDV {fmt_usd(b['mcap']):>8s} | top-pool 24h vol {fmt_usd(b['vol24h']):>8s} | 24h {fmt_pct(b['chg24h'])}")
+    lines += ["", "Solana pools with at least $20K in reserves and $100K in 24h volume"]
     for t in pm["trending_clean"][:6]:
-        lines.append(f"- {t['symbol']:10s} ({t['dex']}) | 24h vol {fmt_usd(t['vol24h']):>8s} | liq {fmt_usd(t['liqUsd']):>8s} | fdv {fmt_usd(t['fdv']):>8s} | 24h {fmt_pct(t['chg24h'])}")
+        lines.append(f"- {t['symbol'] or t['name'] or '—':10s} ({t['dex'] or '—'}) | 24h vol {fmt_usd(t['vol24h']):>8s} | liq {fmt_usd(t['liqUsd']):>8s} | fdv {fmt_usd(t['fdv']):>8s} | 24h {fmt_pct(t['chg24h'])}")
     lines += [
         "",
         "04 / OUR NFTS (DATA SUMMARY — SEPARATE FROM COINS)",
-        f"- Tezos ({nf['tezos_wallet_positions']:,} positions): Froggos {nf['froggos_floor_tez']:g} tez ({nf['froggos_fills']} fills, {nf['froggos_asks_2022']} from 2022) | Tezzardz {nf['tezzardz_floor_tez']:g} tez | Dream #35 {'listed' if nf['dream35_listed'] else 'unlisted'} | Anybody Street {nf['anybody_total']} ({nf['anybody_outside']} outside)",
-        f"- Ethereum (0xcd55...485d): {nf['eth_turf_plots']} Turf plots | Invisible Friends #3674 {'held' if nf['eth_invisible_friend_3674_held'] else 'n/a'}",
+        f"- {tezos}",
+        f"- {ethereum}",
         "",
-        "DISCLOSURE: Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Copycats exist on Robinhood Chain & Base; nothing is bridged. Promises nothing; not financial advice.",
+        "DISCLOSURE: Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Copycats exist on Robinhood Chain & Base; nothing is bridged. Not financial advice.",
         f"Web Wire: {SITE_URL}/wire/{d['date']}/",
-        f"NFT Tape: {SITE_URL}/daily/{d['date']}/",
+        f"NFT Tape: {SITE_URL}{nft_path(nf)}",
         f"Wire RSS: {SITE_URL}/wire/feed.xml | JSON: {SITE_URL}/wire/feed.json",
     ]
     return "\n".join(lines) + "\n"
@@ -687,9 +738,10 @@ def render_web_wire(d: dict) -> str:
     pm = d["pump_macro"]
     hc = d["house_coins"]
     nf = d["nfts"]
+    tezos, ethereum = nft_lines(nf)
     sp = d["spot_usd"]
     has_card = (WIRE / d["date"] / "card.png").exists()
-    og_img = f"{SITE_URL}/wire/{d['date']}/card.png" if has_card else f"{SITE_URL}/02-social/01-froggos/01-the-hat.png"
+    og_img = f"{SITE_URL}/wire/{d['date']}/card.png" if has_card else f"{SITE_URL}/03-identity/wordmark-ink.png"
     card_img = (
         f'<figure><a href="card.png"><img src="card.png" alt="Frog Finance Morning Wire card for {d["date"]}" style="width:100%;border:1px solid #13255222"></a>'
         f'<figcaption><a href="card.png" download>Download wire card PNG ↓</a></figcaption></figure>'
@@ -707,7 +759,7 @@ def render_web_wire(d: dict) -> str:
             f'<td>{fmt_usd(r["vol24h_usd"])}</td>'
             f'<td>{fmt_usd(r["headline_liq_usd"])}</td>'
             f'<td><b>{esc(r["real_quote_label"])}</b></td>'
-            f'<td>{r["buys24h"]}/{r["sells24h"]}</td>'
+            f'<td>{fmt_value(r["buys24h"])}/{fmt_value(r["sells24h"])}</td>'
             f'<td class="{"hot" if (r["chg24h"] or 0)<0 else "pos"}">{fmt_pct(r["chg24h"])}</td>'
             f'</tr>'
         )
@@ -724,7 +776,7 @@ def render_web_wire(d: dict) -> str:
         if not b:
             continue
         bell_rows += (
-            f'<tr><td><a href="{esc(b["url"])}"><b>${sym}</b></a></td>'
+            f'<tr><td><a href="{esc(b["url"] or "https://dexscreener.com/")}"><b>${sym}</b></a></td>'
             f'<td>{fmt_price(b["priceUsd"])}</td><td><b>{fmt_usd(b["mcap"])}</b></td>'
             f'<td>{fmt_usd(b["vol24h"])}</td><td>{fmt_usd(b["liqUsd"])}</td>'
             f'<td class="{"hot" if (b["chg24h"] or 0)<0 else "pos"}">{fmt_pct(b["chg24h"])}</td></tr>'
@@ -733,13 +785,13 @@ def render_web_wire(d: dict) -> str:
     trend_rows = ""
     for t in pm["trending_clean"][:8]:
         trend_rows += (
-            f'<tr><td><b>{esc(t["symbol"] or t["name"])}</b><br><span class="fine">{esc(t["dex"])}</span></td>'
+            f'<tr><td><b>{esc(t["symbol"] or t["name"] or "—")}</b><br><span class="fine">{esc(t["dex"] or "—")}</span></td>'
             f'<td><b>{fmt_usd(t["vol24h"])}</b></td><td>{fmt_usd(t["liqUsd"])}</td>'
             f'<td>{fmt_usd(t["fdv"])}</td><td>{t["traders24h"] if t["traders24h"] is not None else "—"}</td>'
             f'<td class="{"hot" if (t["chg24h"] or 0)<0 else "pos"}">{fmt_pct(t["chg24h"])}</td></tr>'
         )
 
-    sister_note = ", ".join(f"{s['base']} ({fmt_usd(s['vol24h'])} vol)" for s in hc["sister_active_solana"][:4]) or "none printed DEX volume"
+    sister_note = ", ".join(f"{s['base']} ({fmt_usd(s['vol24h'])} vol)" for s in hc["sister_active_solana"][:4]) or "no pool data returned"
 
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Morning Wire No. {d["issue_number"]:02d} ({d["date"]}) — Pump.fun, Coins &amp; NFTs | Frog Finance</title>
@@ -778,7 +830,7 @@ def render_web_wire(d: dict) -> str:
 <header class="hdr wrap"><a href="../../index.html" class="brand"><img alt="Frog Finance" src="../../03-identity/wordmark-ink.png"></a>
 <small class="edition">frogfinance.fun &nbsp; / &nbsp; Morning Wire No. {d["issue_number"]:02d} &nbsp; / &nbsp; {d["date"]}</small>
 <nav aria-label="Sections"><a href="../../index.html">Issue 01</a><a href="../../daily/index.html">NFT Tape</a><a href="../index.html">Wire Archive</a><a href="../feed.xml">Wire RSS</a><a href="../feed.json">JSON</a></nav></header>
-<div class="spotbar"><div class="wrap"><span>BTC ${sp["BTC"]:,.0f}</span><span>ETH ${sp["ETH"]:,.0f}</span><span>BNB ${sp["BNB"]:,.0f}</span><span>SOL ${sp["SOL"]:.2f}</span><span>XTZ ${sp["XTZ"]:.4f}</span><span>PUMP 24H: {fmt_usd(pm["dex_all_24h"])}</span></div></div>
+<div class="spotbar"><div class="wrap"><span>BTC {fmt_price(sp["BTC"])}</span><span>ETH {fmt_price(sp["ETH"])}</span><span>BNB {fmt_price(sp["BNB"])}</span><span>SOL {fmt_price(sp["SOL"])}</span><span>XTZ {fmt_price(sp["XTZ"])}</span><span>PUMP 24H: {fmt_usd(pm["dex_all_24h"])}</span></div></div>
 <main>
 <section class="wrap grid {"feature" if has_card else ""}">
 <div>
@@ -790,21 +842,21 @@ def render_web_wire(d: dict) -> str:
   <a href="email.html" class="btn main">Open email edition ↗</a>
   <a href="email.txt" class="btn" download>Plain text ↓</a>
   <a href="data.json" class="btn" download>Wire JSON ↓</a>
-  <a href="../../daily/{d["date"]}/index.html" class="btn">NFT Tape →</a>
+  <a href="../..{nft_path(nf)}" class="btn">NFT Tape →</a>
 </div>
-<p class="fine mt">Disclosure: Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Nothing is bridged across the 5 desks. Promises nothing; not financial advice. Data pulled {d["fetched_utc"][:16]}Z from DeFiLlama, DexScreener, GeckoTerminal, public EVM RPCs, objkt &amp; TzKT (zero pump.fun scraping).</p>
+<p class="fine mt">Disclosure: Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Nothing is bridged across the 5 desks. Not financial advice. Data pulled {d["fetched_utc"][:16]}Z from DeFiLlama, DexScreener, GeckoTerminal, public EVM RPCs, objkt &amp; TzKT (zero pump.fun scraping).</p>
 </div>
 {card_img}
 </section>
 
 <section style="background:var(--ice)"><div class="wrap">
-<div class="label kicker"><span class="num">01</span> Our Coins / Five Active Desks Across Six Chains</div>
-<h2>Real backing vs.<br><em>headline liquidity.</em></h2>
-<p class="stand mt">Office Noun's tower counts {hc["tower_total"]} tokens across {len(hc["tower_by_chain"])} chains ({", ".join(f"{k} {v}" for k,v in hc["tower_by_chain"].items())}). Today, {hc["sol_vol_share_pct"]:.1f}% of house trading volume ran on Solana.</p>
+<div class="label kicker"><span class="num">01</span> Our Coins / Five Desks Across Five Chains</div>
+<h2>What sits on the<br><em>other side?</em></h2>
+<p class="stand mt">Office Noun roster · {fmt_value(hc["tower_total"])} tokens · {esc(", ".join(f"{k} {v}" for k,v in hc["tower_by_chain"].items()) or "chain counts unavailable")}. The table shows reported liquidity alongside the estimated quote side.</p>
 <div style="overflow-x:auto"><table class="wtbl">
-<thead><tr><th>Chain / Desk</th><th>Market Cap</th><th>24h Vol</th><th>Headline Liq</th><th>Real Quote Backing</th><th>B/S 24h</th><th>24h</th></tr></thead>
+<thead><tr><th>Chain / Desk</th><th>Cap / FDV</th><th>24h Vol</th><th>Headline Liq</th><th>Quote Side</th><th>B/S 24h</th><th>24h</th></tr></thead>
 <tbody>{desk_rows}</tbody></table></div>
-<p class="fine mt">Sister Solana bonding-curve roster ({hc["solana_roster_count"]-1} other coins on <a href="https://officenoun.xyz/market/">officenoun.xyz/market</a>): {esc(sister_note)}. On-chain wallet verification: Office Noun's ETH wallet holds 19.66M $OFFICEDESK on Ethereum (1.97%) and 24.58M on Base (2.46%) — 100% of current circulating float outside those two launch pools.</p>
+<p class="fine mt">Other Solana pools from the <a href="https://officenoun.xyz/market/">Office Noun roster</a> · {esc(sister_note)}. {esc(wallet_note(hc))}</p>
 
 <div class="secbox">
   <div class="label" style="color:var(--aqua)">Official Address Verification &amp; Anti-Copycat Notice</div>
@@ -815,24 +867,24 @@ def render_web_wire(d: dict) -> str:
 
 <section class="wrap">
 <div class="label kicker"><span class="num">02</span> Pump.fun &amp; PumpSwap Macro Tape</div>
-<h2>{fmt_usd(pm["dex_all_24h"])} on chain.<br><em>Strip the dust pools.</em></h2>
-<p class="mt quiet">Raw PumpSwap volume tables are polluted by zero-liquidity wash pools (some claiming $150M+ daily volume on fractions of a cent in reserve). Below: audited DeFiLlama protocol totals, graduated bellwethers, and active Solana runners strictly filtered to <b>&ge; $20,000 real pool liquidity</b>.</p>
+<h2>Pump volume.<br><em>A closer look.</em></h2>
+<p class="mt quiet">DeFiLlama reports aggregate volume and fees. We estimate curve volume by subtracting PumpSwap volume from the Pump total when those figures are comparable. The separate Solana screen uses GeckoTerminal’s trending pools.</p>
 
 <div class="trio">
   <article class="metric"><div class="label" style="color:var(--aqua)">Pump Total 24h DEX</div><div class="big">{fmt_usd(pm["dex_all_24h"])}</div><p class="small">{fmt_pct(pm["dex_all_chg_1d"])} d/d · 7d {fmt_usd(pm["dex_all_7d"])}</p></article>
-  <article class="metric aq"><div class="label" style="color:var(--aqua)">PumpSwap AMM Share</div><div class="big" style="color:var(--aqua)">{fmt_usd(pm["pumpswap_24h"])}</div><p class="small">{pm["pumpswap_share_pct"]:.1f}% graduated ({fmt_pct(pm["pumpswap_chg_1d"])} d/d) vs {fmt_usd(pm["curve_implied_24h"])} curves</p></article>
+  <article class="metric aq"><div class="label" style="color:var(--aqua)">PumpSwap AMM Share</div><div class="big" style="color:var(--aqua)">{fmt_usd(pm["pumpswap_24h"])}</div><p class="small">{fmt_value(pm["pumpswap_share_pct"], ".1f", "%")} of flow ({fmt_pct(pm["pumpswap_chg_1d"])} d/d) vs {fmt_usd(pm["curve_implied_24h"])} curves</p></article>
   <article class="metric hot"><div class="label" style="color:var(--aqua)">24h Protocol Fees</div><div class="big" style="color:var(--heat)">{fmt_usd(pm["fees_24h"])}</div><p class="small">{fmt_pct(pm["fees_chg_1d"])} d/d · 30d {fmt_usd(pm["fees_30d"])} · all-time {fmt_usd(pm["fees_all_time"])}</p></article>
 </div>
 
 <div class="grid duo mt" style="margin-top:34px">
 <div>
-  <div class="label">Graduated Pump.fun Bellwethers &amp; $PUMP</div>
+  <div class="label">Selected Solana tokens &amp; $PUMP</div>
   <div style="overflow-x:auto"><table class="wtbl">
-    <thead><tr><th>Token</th><th>Price</th><th>Market Cap</th><th>Top Pool 24h</th><th>Pool Liq</th><th>24h</th></tr></thead>
+    <thead><tr><th>Token</th><th>Price</th><th>Cap / FDV</th><th>Top Pool 24h</th><th>Pool Liq</th><th>24h</th></tr></thead>
     <tbody>{bell_rows}</tbody></table></div>
 </div>
 <div>
-  <div class="label">Active Real-Liquidity Solana / PumpSwap Runners (&ge; $20K liq)</div>
+  <div class="label">Solana pools (&ge; $20K reserves and $100K daily volume)</div>
   <div style="overflow-x:auto"><table class="wtbl">
     <thead><tr><th>Pool</th><th>24h Vol</th><th>Liq</th><th>FDV</th><th>Traders</th><th>24h</th></tr></thead>
     <tbody>{trend_rows}</tbody></table></div>
@@ -844,16 +896,15 @@ def render_web_wire(d: dict) -> str:
 <div>
   <div class="label kicker"><span class="num">03</span> Our NFTs / Cross-Chain Ledger (No Art Near Coins)</div>
   <h3>Tezos &amp; Ethereum<br><em>holdings check.</em></h3>
-  <p class="mt">In keeping with desk policy, third-party artist artwork stays on our coin-free NFT Tape (<a href="../../daily/{d["date"]}/index.html">/daily/{d["date"]}/</a>). Here is the plain ledger summary:</p>
+  <p class="mt">In keeping with desk policy, third-party artist artwork stays on our coin-free NFT Tape (<a href="../..{nft_path(nf)}">{nft_path(nf)}</a>). Here is the plain ledger summary:</p>
   <ul class="listlinks mt">
-    <li><b>Tezos ({nf["tezos_wallet_positions"]:,} token positions across 2 wallets):</b> 18 Froggos ({nf["froggos_floor_tez"]:g} tez floor, {nf["froggos_fills"]} fills since Issue 01, {nf["froggos_asks_2022"]} asks from 2022) · 51 Dream Street (#35 {"listed" if nf["dream35_listed"] else "still unlisted"}) · Tezzardz #1188 ({nf["tezzardz_floor_tez"]:g} tez floor).</li>
-    <li><b>Ethereum (<code>0xcd55...485d</code>):</b> <b>{nf["eth_turf_plots"]} Turf plots</b> verified on-chain via <code>balanceOf</code> · <b>Invisible Friends #3674</b> {"verified held" if nf["eth_invisible_friend_3674_held"] else "check wallet"} via <code>ownerOf(3674)</code>.</li>
-    <li><b>Anybody Street:</b> {nf["anybody_total"]} buildings live ({nf["anybody_outside"]} outside neighbors).</li>
+    <li>{esc(tezos)}</li>
+    <li>{esc(ethereum)}</li>
   </ul>
 </div>
 <div>
   <div class="label kicker"><span class="num">04</span> Daily Distribution &amp; Ready-to-Post Note</div>
-  <p class="small">Regenerates daily at 7:00 AM PT via GitHub Actions across web, inline email HTML, RSS 2.0, and JSON Feed 1.1.</p>
+  <p class="small">Each edition is available on the web, in email-ready HTML and through RSS and JSON feeds.</p>
   <div class="buttons mt">
     <a href="../feed.xml" class="btn main">Wire RSS (Email / Readers) ↗</a>
     <a href="../../feed.xml" class="btn">Master RSS (All) ↗</a>
@@ -861,7 +912,7 @@ def render_web_wire(d: dict) -> str:
   </div>
   <div class="mt">
     <div class="label">Ready-to-post daily wire note (&le; 280 chars)</div>
-    <pre class="postbox mt">{esc((WIRE / d["date"] / "post.txt").read_text(encoding="utf-8").strip())}</pre>
+    <pre class="postbox mt">{esc(render_post_txt(d).strip())}</pre>
   </div>
 </div>
 </div></section>
@@ -889,7 +940,7 @@ def rebuild_wire_index_and_feeds():
         cards_html += (
             f'<article style="background:white;border:1px solid #cad4e2;border-left:6px solid var(--heat);padding:22px 24px;margin-top:18px">'
             f'<div class="spread"><span class="label">Wire No. {e["issue_number"]:02d} &nbsp; / &nbsp; {e["date"]}</span>'
-            f'<small>Pump 24h {fmt_usd(pm["dex_all_24h"])} · $OFFICENOUN {fmt_usd(sol["mcap_usd"])} ({fmt_pct(sol["chg24h"])}) · SOL ${e["spot_usd"]["SOL"]:.2f}</small></div>'
+            f'<small>Pump 24h {fmt_usd(pm["dex_all_24h"])} · $OFFICENOUN {fmt_usd(sol["mcap_usd"])} ({fmt_pct(sol["chg24h"])}) · SOL {fmt_price(e["spot_usd"]["SOL"])}</small></div>'
             f'<h3 class="mt" style="margin-top:8px"><a href="{e["date"]}/index.html" style="text-decoration:none;color:var(--ink)">{esc(e["headline"])}</a></h3>'
             f'<p class="small mt" style="margin-top:10px">{esc(e["dek"])}</p>'
             f'<div class="buttons mt" style="margin-top:14px">'
@@ -914,7 +965,7 @@ def rebuild_wire_index_and_feeds():
 <main><section class="wrap">
 <div class="label kicker"><span class="num">WIRE</span> Pump.fun Macro · Multi-Chain Coins · Cross-Chain NFTs</div>
 <h1>The morning <em>wire.</em></h1>
-<p class="stand mt">Daily Pump.fun &amp; PumpSwap flow (dust-pool filtered), Office Noun's five active desks across Solana, Robinhood Chain, BNB, Base, and Ethereum, plus our Tezos &amp; ETH NFT counts — published daily at 7:00 AM PT.</p>
+<p class="stand mt">Daily Pump.fun and PumpSwap coverage, Office Noun’s five desks across Solana, Robinhood Chain, BNB Chain, Base and Ethereum, and our Tezos and Ethereum NFT ledger.</p>
 <div class="buttons mt">
   <a href="{latest["date"]}/index.html" class="btn main">Latest: {latest["date"]} →</a>
   <a href="{latest["date"]}/email.html" class="btn">Email HTML ↗</a>
@@ -1007,7 +1058,7 @@ def rebuild_wire_index_and_feeds():
                 f"{sm}"
                 f'<section class="wirebar"><div class="wrap spread">'
                 f'<div><div class="label" style="color:var(--heat)">Morning Wire · Pump.fun &amp; Multi-Chain Coins · {latest["date"]}</div>'
-                f'<p class="fine" style="margin-top:3px">Pump 24h <b>{fmt_usd(pm["dex_all_24h"])}</b> ({fmt_usd(pm["fees_24h"])} fees) · $OFFICENOUN (SOL) <b>{fmt_usd(sol["mcap_usd"])}</b> ({fmt_pct(sol["chg24h"])}) · $OFFICEDESK live on <b>Robinhood, BNB, Base &amp; ETH</b> (unbridged)</p></div>'
+                f'<p class="fine" style="margin-top:3px">Pump 24h <b>{fmt_usd(pm["dex_all_24h"])}</b> ({fmt_usd(pm["fees_24h"])} fees) · $OFFICENOUN (SOL) <b>{fmt_usd(sol["mcap_usd"])}</b> ({fmt_pct(sol["chg24h"])}) · $OFFICEDESK coverage · <b>Robinhood Chain, BNB Chain, Base &amp; Ethereum</b></p></div>'
                 f'<div class="buttons">'
                 f'<a href="wire/{latest["date"]}/index.html" class="btn">Read Wire →</a>'
                 f'<a href="wire/{latest["date"]}/email.html" class="btn">Wire Email ↗</a>'

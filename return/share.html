@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Who came back? · Press card</title>
+<meta name="viewport" content="width=1200">
+<link rel="stylesheet" href="../03-identity/palette.css">
+<style>
+@font-face{font-family:Plex;src:url(../desk/fonts/plex.woff2)}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;display:grid;grid-template-columns:674px 1fr;color:var(--paper);background:var(--ink);font:20px Plex,monospace}
+section{padding:45px 0 36px 54px}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{width:552px;color:var(--aqua);font-size:17px}
+header img{width:219px}
+h1{font:bold 111px/.84 "Times New Roman",serif;letter-spacing:-.06em;margin:48px 0 34px}
+em{color:var(--aqua)}
+p{font:32px/1.14 "Times New Roman",serif;letter-spacing:-.02em;width:570px;margin:0 0 30px}
+main{display:grid;grid-template-columns:repeat(32,1fr);width:545px;gap:4px}
+i{height:13px;background:var(--aqua)}i:nth-child(-n+30){background:var(--heat)}
+small{display:block;font-size:15px;letter-spacing:.03em;margin:17px 0}
+figure{margin:45px 54px 0 0}
+figure img{display:block;width:472px;height:472px;box-shadow:9px 9px var(--cobalt)}
+footer{margin-top:29px;font-size:16px;color:var(--aqua);border-top:1px solid;padding-top:12px}
+figure:before{content:"";position:absolute;top:115px;right:30px;background:var(--heat);width:29px;height:8px;box-shadow:-9px 13px var(--aqua),-1px 22px var(--cobalt)}
+</style></head>
+<body><section><header><img src="../03-identity/wordmark-paper.png" alt="Frog Finance">DEC 2026 &nbsp; / &nbsp; TEZOS</header>
+<h1>Who came<br><em>back?</em></h1>
+<p>Five addresses returned. One made 30 of the 64 outside purchases.</p>
+<main aria-hidden="true"></main><small>01 SQUARE = 01 PURCHASE &nbsp; / &nbsp; DEC 1–28</small></section>
+<figure><img src="../07-production/originals/froggos/f2379.png" alt="Froggos #2379"><footer><span>#2379 by lucas</span><span>frogfinance.fun/return</span></footer></figure>
+<script>document.querySelector("main").innerHTML="<i></i>".repeat(64)</script></body></html>
