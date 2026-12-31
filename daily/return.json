@@ -1,8 +1,8 @@
 {
   "schema": "frogfinance.return/v1",
-  "prior_start_exclusive": "2026-11-03T23:43:52.319475Z",
-  "current_start_exclusive": "2026-12-01T23:43:52.319475Z",
-  "through_inclusive": "2026-12-29T23:43:52.319475Z",
+  "prior_start_exclusive": "2026-11-05T16:28:00.974641Z",
+  "current_start_exclusive": "2026-12-03T16:28:00.974641Z",
+  "through_inclusive": "2026-12-31T16:28:00.974641Z",
   "prior_addresses": 9,
   "addresses": 14,
   "returning": 2,
@@ -10,8 +10,8 @@
   "returning_purchases": 2,
   "largest_count": 30,
   "multiple_sets": 1,
-  "raw_purchases": 85,
-  "office_purchases": 18,
+  "raw_purchases": 78,
+  "office_purchases": 11,
   "outside_onward": 3,
   "receipts": [
     {

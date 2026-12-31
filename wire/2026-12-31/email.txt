@@ -1,0 +1,41 @@
+FROG FINANCE MORNING WIRE — NO. 02 (2026-12-31)
+$OFFICENOUN accounts for 99.7% of observed house volume.
+Pump volume over 24 hours was $258.69M (+15.2% day over day). PumpSwap volume $150.84M · protocol fees $2.55M.
+SPOT: BTC $49,291.69 | ETH $1,588.77 | BNB $461.25 | SOL $59.23 | XTZ $0.1896
+
+01 / THE OPENING READ
+The selected $OFFICENOUN pool on Solana recorded $6.97K in 24-hour volume. The price change was +10.3%. The volume share covers only the pools we could observe. Pool liquidity includes both assets. The SOL estimate assumes half of that value sits on the SOL side. Actual sale proceeds depend on price impact and fees. A dash marks unavailable data.
+
+02 / OUR FIVE MULTI-CHAIN DESKS (UNBRIDGED)
+- Solana          | $OFFICENOUN | cap / FDV  $31.46K | 24h vol   $6.97K | quote side ~$6.11K SOL side | CA: 8eR2JE36nE1J4DDYJugm5yCE4nxEtkfkoS5eCmcg8UKu
+- Robinhood Chain | $OFFICEDESK | cap / FDV        — | 24h vol        — | quote side — | CA: 0xAf3316C86C926D21CE0D256c5f3DAB212d187248
+- BNB Chain       | $OFFICEDESK | cap / FDV        — | 24h vol        — | quote side — | CA: 0x5E66Fd62679aD783FCBA41a7165A985231A17777
+- Base            | $OFFICEDESK | cap / FDV   $4.03K | 24h vol        — | quote side — | CA: 0xF96cf55B53FAF7075c8B90a40f4d663E46C1CCCc
+- Ethereum        | $OFFICEDESK | cap / FDV   $5.09K | 24h vol        — | quote side — | CA: 0x6c42F53da48E1BE0E58a6fCB09dB8f5c26375141
+
+03 / PUMP.FUN & PUMPSWAP MACRO (DEFILLAMA + DEXSCREENER + GECKOTERMINAL)
+- Pump 24h DEX volume: $258.69M (+15.2% d/d) — PumpSwap AMM $150.84M (58.3%) vs curves $107.85M
+- Pump 24h protocol fees: $2.55M (+3.1%; 7d $16.23M; all-time $2.57B)
+- $PUMP      | cap / FDV   $1.23B | top-pool 24h vol   $4.19M | 24h +3.5%
+- $FARTCOIN  | cap / FDV  $59.41M | top-pool 24h vol $386.98K | 24h -11.3%
+- $MOODENG   | cap / FDV  $23.28M | top-pool 24h vol  $31.54K | 24h -1.9%
+- $CHILLGUY  | cap / FDV   $7.87M | top-pool 24h vol $298.33K | 24h -1.0%
+- $ACT       | cap / FDV   $6.73M | top-pool 24h vol  $90.88K | 24h -5.6%
+- $PNUT      | cap / FDV   $2.12M | top-pool 24h vol   $1.60M | 24h -51.4%
+
+Solana pools with at least $20K in reserves and $100K in 24h volume
+- RAT        (PumpSwap) | 24h vol   $2.08M | liq  $20.19K | fdv  $86.83K | 24h +258.0%
+- AINN       (PumpSwap) | 24h vol   $3.99M | liq  $95.05K | fdv   $1.30M | 24h +34.2%
+- faucet     (PumpSwap) | 24h vol   $4.40M | liq  $29.14K | fdv $154.53K | 24h +549.1%
+- Max        (PumpSwap) | 24h vol   $4.34M | liq $175.10K | fdv   $3.67M | 24h +3.8%
+- 2027       (PumpSwap) | 24h vol   $1.26M | liq  $85.12K | fdv $836.51K | 24h -9.3%
+- three      (PumpSwap) | 24h vol $827.85K | liq $200.09K | fdv   $1.30M | 24h +61.0%
+
+04 / OUR NFTS (DATA SUMMARY — SEPARATE FROM COINS)
+- Tezos · 2,227 positions across 2 of 2 wallets. Froggos · 0 fills from 2026-12-29T23:43Z to 2026-12-31T16:28Z. Froggos floor 20 tez · Tezzardz floor 242 tez · Dream Street #35 unlisted. Anybody Street buildings 13 (0 outside).
+- Ethereum (0xcd55…485d) · Turf plots 35 · Invisible Friends #3674 held.
+
+DISCLOSURE: Office Noun created and holds positions in $OFFICENOUN, $OFFICEDESK, and the tracked NFTs, and earns creator fees where applicable. Copycats exist on Robinhood Chain & Base; nothing is bridged. Not financial advice.
+Web Wire: https://frogfinance.fun/wire/2026-12-31/
+NFT Tape: https://frogfinance.fun/daily/2026-12-31/
+Wire RSS: https://frogfinance.fun/wire/feed.xml | JSON: https://frogfinance.fun/wire/feed.json
