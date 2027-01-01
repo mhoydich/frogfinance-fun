@@ -6,6 +6,13 @@
     <description>Outside buyer addresses across four Tezos collections. Updates when the number buying, returning or buying across collections changes. Two consecutive 28-day windows.</description>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://frogfinance.fun/daily/return.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>12 buying · 2 returning · 1 across collections</title>
+      <link>https://frogfinance.fun/daily/2027-01-01/#returning</link>
+      <guid isPermaLink="false">https://frogfinance.fun/daily/2027-01-01/return.json</guid>
+      <pubDate>Fri, 01 Jan 2027 16:44:09 +0000</pubDate>
+      <description>Previously 14 buying, 2 returning and 1 across collections. Of 12 outside addresses buying in the last 28 days, 2 also bought in the prior 28. The busiest address made 30 of 61 purchases. We exclude Office Noun buys and same-operation resales by intermediaries. Counts can change as older purchases leave the window. Office Noun publishes Frog Finance and holds works in these collections. Receipts at https://frogfinance.fun/daily/2027-01-01/return.json</description>
+    </item>
+    <item>
       <title>14 buying · 2 returning · 1 across collections</title>
       <link>https://frogfinance.fun/return/#daily</link>
       <guid isPermaLink="false">https://frogfinance.fun/daily/2026-12-29/return.json</guid>
