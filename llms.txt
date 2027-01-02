@@ -9,8 +9,8 @@ Office Noun collects the works covered here. Not financial advice.
 - [Issue 01: Same hat. Twenty times the price.](https://frogfinance.fun/): a red fishing-hat Froggo sold for 500 tez and its blue-hat twin for 25. Every Froggos sale from December 1 to 28, and how three other Tezos portrait sets traded. Published December 28, 2026.
 - [How many people?](https://frogfinance.fun/crowd/): December 30, 2026. The wallet count is measured. The estimate of 175,000 people trading memecoins a day depends on adjustable assumptions.
 - [Who came back?](https://frogfinance.fun/return/): all 123 sales in our October, November and December 2026 samples of four Tezos portrait sets, with receipts, and which buyer addresses returned.
-- [Daily tape](https://frogfinance.fun/daily/): lowest asks, owners and new sales for Froggos, Tezzardz, Ottez and NEONZ. Newest: No. 04, January 1, 2027.
-- [Morning wire](https://frogfinance.fun/wire/): pump.fun and PumpSwap volume, and pool figures for the coin desks Office Noun runs. Newest: No. 03, January 1, 2027.
+- [Daily tape](https://frogfinance.fun/daily/): lowest asks, owners and new sales for Froggos, Tezzardz, Ottez and NEONZ. Newest: No. 05, January 2, 2027.
+- [Morning wire](https://frogfinance.fun/wire/): pump.fun and PumpSwap volume, and pool figures for the coin desks Office Noun runs. Newest: No. 04, January 2, 2027.
 - [Interactive desk](https://frogfinance.fun/desk/): the two fishing hats and a lunch break on Turf.
 - [Art archive](https://frogfinance.fun/07-production/): 105 portraits, shops and plots with credits and sources.
 - [Both threads](https://frogfinance.fun/02-social/): twenty posts with a plain text view.

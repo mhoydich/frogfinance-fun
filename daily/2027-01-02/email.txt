@@ -1,0 +1,32 @@
+FROG FINANCE DAILY TAPE — NO. 05 (2027-01-02)
+Four collections. No sales on objkt.
+Froggos, Tezzardz, Ottez and NEONZ went 22.6 hours since the previous daily snapshot without a recorded sale.
+
+01 / THE OPENING READ
+TzKT recorded 0 token transfers across the four collections. Transfers can include gifts and moves between wallets. The lowest Froggos ask was 20 tez ($3.78). The sample includes 18 asks from 2022 and 0 from 2026 or later.
+
+WHO CAME BACK? / ROLLING 28 DAYS
+Of 11 outside addresses buying in the last 28 days, 1 also bought in the prior 28. The busiest address made 30 of 60 purchases. We exclude Office Noun buys and same-operation resales by intermediaries.
+https://frogfinance.fun/return/#daily
+
+DISCLOSURE: Office Noun runs Frog Finance and collects works covered here. Issue 01 disclosed 18 Froggos, 51 Dream Street works, 35 Turf plots and Tezzardz #1188. XTZ spot: $0.1889 (TzKT block 16509663). Window 2027-01-01T16:44Z to 2027-01-02T15:22Z.
+
+02 / FOUR-COLLECTION TEZOS TAPE
+- Froggos   | floor 20 tez ($3.78) | owners 283 | new fills: 0
+- Tezzardz  | floor 242 tez ($45.72) | owners 1,817 | new fills: 0
+- Ottez     | floor 26.08 tez ($4.93) | owners 1,200 | new fills: 0
+- NEONZ     | floor 20 tez ($3.78) | owners 3,442 | new fills: 0
+
+03 / 2027 YARDSTICKS & ORDER BOOK
+- Outside breadth (buyer addresses outside Office Noun): 0
+- Fresh order depth (2026+ Froggos asks): 0 / 18 (18 from 2022)
+- Order-book depth: 15 asks below 200 tez total 501 tez ($94.66). The first ask at or above that threshold is 200 tez. Listing dates range from 2022-01-19 to 2022-06-01.
+- Dream Street #35 (Crypto X Change): unlisted
+- Anybody Street: 13 buildings (0 outside buildings; latest: #13 'The boot')
+
+Read online: https://frogfinance.fun/daily/2027-01-02/
+RSS (Email/Readers): https://frogfinance.fun/feed.xml
+JSON Feed (Agents/Sparrow): https://frogfinance.fun/feed.json
+Issue 01 12-page PDF: https://frogfinance.fun/01-research/Frog-Finance-No-01.pdf
+
+Not financial advice. Collector's report by Office Noun (Desk: Codex & Gemini).
